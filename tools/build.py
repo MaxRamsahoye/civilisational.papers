@@ -187,19 +187,19 @@ def build_index(path="v1/index.html", root="../"):
 # ---------- papers/index.html: the papers as covers ----------
 
 def cover(p, cls=""):
-    """A paper's cover, drawn in HTML: its number, title and mark."""
+    """A paper's cover, drawn in HTML: the title in the middle, the author
+    and the series at the foot."""
     if not p["bg"]:
         note = "Forthcoming" if p["forthcoming"] else "In preparation"
         return f'''<div class="cover cover-blank {cls}" aria-hidden="true"><span class="cv-in">
-              <span class="cv-series">The Civilisational Papers</span>
-              <span class="cv-note">{note}</span>
+              <span class="cv-head"><span class="cv-note">{note}</span></span>
+              <span class="cv-foot"><span class="cv-series">The Civilisational Papers</span></span>
             </span></div>'''
     sub = f'<span class="cv-sub">{p["sub"]}</span>' if p["sub"] else ""
     return f'''<div class="cover {cls}" style="--cv-bg:{p["bg"]};--cv-ink:{p["ink"]}" aria-hidden="true"><span class="cv-in">
-              <span class="cv-series">The Civilisational Papers</span>
               <span class="cv-head"><span class="cv-title">{p["title"]}</span>
               {sub}</span>
-              <span class="cv-author">Max Ramsahoye</span>
+              <span class="cv-foot"><span class="cv-author">Max Ramsahoye</span><span class="cv-series">The Civilisational Papers</span></span>
             </span></div>'''
 
 

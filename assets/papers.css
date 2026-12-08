@@ -75,24 +75,26 @@ html[data-theme="dark"] {
 }
 
 .cv-series {
+  display: block;
+  margin-top: 2.4cqw;
   font-family: var(--mono-caps);
-  font-size: 3.4cqw;
+  font-size: 3cqw;
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  opacity: 0.75;
+  opacity: 0.7;
 }
-
 /* the title and subtitle sit in the middle of the cover */
 .cv-head {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin: auto 0;
-  padding: 6cqw 0;
+  justify-content: center;
+  padding: 9cqw;
   text-align: center;
 }
-
 .cv-title {
   display: block;
   font-family: var(--sans);
@@ -113,17 +115,23 @@ html[data-theme="dark"] {
   text-wrap: balance;
 }
 
-.cv-author {
-  margin-top: 0;
+/* the author and the series, at the foot of the cover */
+.cv-foot {
+  margin-top: auto;
   padding-top: 4cqw;
   border-top: 1px solid currentColor;
+  text-align: center;
+}
+
+.cover-blank .cv-foot { border-top-color: var(--rule); }
+
+.cv-author {
+  display: block;
   font-family: var(--mono-caps);
   font-size: 3.6cqw;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  text-align: center;
 }
-
 /* a paper still to come: an empty sheet */
 .cover-blank {
   background: var(--canvas-bg);
@@ -133,13 +141,10 @@ html[data-theme="dark"] {
 }
 
 .cover-blank .cv-note {
-  margin: auto 0;
   font-family: var(--serif);
   font-style: italic;
   font-size: 8cqw;
-  text-align: center;
 }
-
 a:hover > .cover:not(.cover-blank),
 .feature:hover .cover {
   transform: translateY(-4px);
