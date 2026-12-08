@@ -2,8 +2,9 @@
 
     python3 tools/build.py
 
-writes index.html (the catalogue) and papers/index.html (the papers, as
-covers), from tools/index.template.html and tools/papers.template.html.
+writes index.html (the home page: the papers as covers) from
+tools/papers.template.html, and v1/index.html (the first design, the
+catalogue, kept but not linked) from tools/index.template.html.
 To add a paper: add it to SECTIONS (and its mark to marks/), then run this.
 """
 import html
@@ -53,9 +54,10 @@ SECTIONS = [
          "The Mechanics of Meta-Utopia?", "Civilisation Design for Desirable Multi-Cultural Equilibria",
          "Revisiting the libertarian political philosophy of <em>Anarchy, State and Utopia</em> in light of post-AGI cultural dynamics, defensive accelerationism and pluralistic alignment.",
          "#fbe7df", "#a73d22"),
-        ("infrastructural-gaianism", None,
+        ("infrastructural-gaianism", "infrastructuralgaianism",
          "Infrastructural Gaianism &amp; Decentralised Civilisation Design", "From Fresco’s City-Systems to Hall’s Civium",
-         None, None, None),
+         "A systems-change philosophy enacting the complete redesign of society’s foundational technical and economic infrastructure in alignment with sustainability principles.",
+         "#e8eef0", "#191970"),
         ("pax-machina", "forthcoming",
          "Pax Machina", "History Begins Again!", None, None, None),
     ]),
@@ -113,12 +115,19 @@ def template(name):
 
 # ---------- index.html: the catalogue ----------
 
-def mark(slug, size=72, prefix=""):
+# the path from the page being built to the site's root
+R = ""
+
+
+def mark(slug, size=72, prefix=None):
+    prefix = R if prefix is None else prefix
     return (f'<span class="mark"><img class="mk-light" src="{prefix}marks/{slug}.png" alt="" width="{size}" height="{size}">'
             f'<img class="mk-dark" src="{prefix}marks/{slug}-dark.png" alt="" width="{size}" height="{size}"></span>')
 
 
-def build_index():
+def build_index(path="v1/index.html", root="../"):
+    global R
+    R = root
     out_marks, out_sections = [], []
     by_sid = {}
     for p in papers():
@@ -130,8 +139,8 @@ def build_index():
             if p["url"]:
                 out_marks.append(
                     f'      <li style="--i:{len(out_marks)}"><a class="mark" href="#{p["slug"]}" data-label="{plain(p["title"])}" aria-label="{plain(p["title"])}">'
-                    f'<img class="mk-light" src="marks/{p["slug"]}.png" alt="" width="46" height="46">'
-                    f'<img class="mk-dark" src="marks/{p["slug"]}-dark.png" alt="" width="46" height="46"></a></li>')
+                    f'<img class="mk-light" src="{R}marks/{p["slug"]}.png" alt="" width="46" height="46">'
+                    f'<img class="mk-dark" src="{R}marks/{p["slug"]}-dark.png" alt="" width="46" height="46"></a></li>')
                 items.append(f'''        <li id="{p["slug"]}" class="reveal">
           <a class="paper" href="{p["url"]}">
             {mark(p["slug"])}
@@ -169,8 +178,8 @@ def build_index():
     sitemap = "\n".join(f'          <li><a href="#{sid}">{name}</a></li>' for sid, name, _ in SECTIONS)
     page = template("index.template.html")
     page = (page.replace("{{NAV}}", nav).replace("{{MARKS}}", "\n".join(out_marks))
-            .replace("{{SECTIONS}}", "\n\n".join(out_sections)).replace("{{SITEMAP}}", sitemap))
-    write("index.html", page)
+            .replace("{{SECTIONS}}", "\n\n".join(out_sections)).replace("{{SITEMAP}}", sitemap).replace("{{R}}", R))
+    write(path, page)
 
 
 # ---------- papers/index.html: the papers as covers ----------
@@ -188,7 +197,7 @@ def cover(p, cls=""):
               <span class="cv-series">The Civilisational Papers · Nº {p["n"]}</span>
               <span class="cv-title">{p["title"]}</span>
               {sub}
-              <img class="cv-mark" src="../marks/{p["slug"]}.png" alt="" width="96" height="96">
+              <img class="cv-mark" src="{R}marks/{p["slug"]}.png" alt="" width="96" height="96">
               <span class="cv-author">Max Ramsahoye</span>
             </span></div>'''
 
@@ -205,7 +214,9 @@ def read_links(p):
             f'<span class="pp-domain">{p["repo"]}</span></p>')
 
 
-def build_papers():
+def build_papers(path="index.html", root=""):
+    global R
+    R = root
     all_p = list(papers())
     by_slug = {p["slug"]: p for p in all_p}
     f = by_slug[FEATURED]
@@ -265,13 +276,13 @@ def build_papers():
         '          <li><a href="#start">Start here</a></li>',
         '          <li><a href="#all">All papers</a></li>',
         '          <li><a href="#map">How they fit together</a></li>',
-        '          <li><a href="../">The index</a></li>',
     ])
     page = template("papers.template.html")
     page = (page.replace("{{FEATURED}}", featured).replace("{{START}}", "\n".join(start))
             .replace("{{ROWS}}", "\n".join(rows)).replace("{{MAP}}", "\n".join(cols))
-            .replace("{{SITEMAP}}", sitemap).replace("{{COUNT}}", str(sum(1 for p in all_p if p["url"]))))
-    write("papers/index.html", page)
+            .replace("{{SITEMAP}}", sitemap).replace("{{COUNT}}", str(sum(1 for p in all_p if p["url"])))
+            .replace("{{R}}", R))
+    write(path, page)
 
 
 if __name__ == "__main__":
