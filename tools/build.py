@@ -292,7 +292,7 @@ def build_papers(path="index.html", root=""):
     ])
     page = template("papers.template.html")
     page = (page.replace("{{FEATURED}}", featured).replace("{{START}}", "\n".join(start))
-            .replace("{{ROWS}}", "\n\n".join(sections)).replace("{{MAP}}", "\n".join(cols)).replace("{{MAPCOLS}}", str(len(SECTIONS)))
+            .replace("{{ROWS}}", "\n\n".join(sections)).replace("{{MAP}}", "\n".join(cols)).replace("{{MAPCOLS}}", str(len([1 for sid, _, _ in SECTIONS if sid != "early-work"])))
             .replace("{{SITEMAP}}", sitemap).replace("{{COUNT}}", str(sum(1 for p in all_p if p["url"])))
             .replace("{{R}}", R))
     write(path, page)

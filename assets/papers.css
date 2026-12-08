@@ -466,6 +466,21 @@ a:hover > .cover:not(.cover-blank),
   background: var(--canvas-ink);
 }
 
+/* early work sits below the four lines of research, across the full width,
+   off the line that joins them */
+.map-early-work {
+  grid-column: 1 / -1;
+  margin-top: 12px;
+}
+
+.map-early-work::before,
+.map-early-work::after { display: none; }
+
+.map-early-work .map-tiles {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  column-gap: 20px;
+}
+
 .map-num {
   margin: 0;
   font-family: var(--mono-caps);
