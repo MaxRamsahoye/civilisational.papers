@@ -61,7 +61,7 @@ SECTIONS = [
          "A systems-change philosophy enacting the complete redesign of society’s foundational technical and economic infrastructure in alignment with sustainability principles.",
          "#e7ead3", "#3d5214"),
         ("pax-machina", "forthcoming",
-         "Pax Machina", "History Begins Again!", None, None, None),
+         "History Begins Again!", None, None, None, None),
     ]),
     ("early-work", "Early Work", [
         ("capital-ai", "capital.ai",
