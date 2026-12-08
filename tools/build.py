@@ -51,7 +51,7 @@ SECTIONS = [
         ("fundamental-conflict-theory", "forthcoming",
          "Fundamental Conflict Theory", "Generative Conditions of Multi-Polar Dynamics", None, None, None),
     ]),
-    ("civilisation-design", "Civilisation Design", [
+    ("civilisation-design", "Civilisation Design &amp; Transition", [
         ("meta-utopia", "mechanicsofmetautopia.ai",
          "The Mechanics of Meta-Utopia?", "Civilisation Design for Desirable Multi-Cultural Equilibria",
          "Revisiting the libertarian political philosophy of <em>Anarchy, State and Utopia</em> in light of post-AGI cultural dynamics, defensive accelerationism and pluralistic alignment.",
