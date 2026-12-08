@@ -28,11 +28,11 @@
 </head>
 <body>
   <div class="loader" aria-hidden="true">
-    <svg viewBox="0 0 32 32">
-      <rect class="sheet" x="3" y="3" width="17" height="21"/>
-      <rect class="sheet" x="7.5" y="5.5" width="17" height="21"/>
-      <rect class="sheet" x="12" y="8" width="17" height="21"/>
-    </svg>
+    <div class="loader-mark">
+      <span class="sheet"></span>
+      <span class="sheet"></span>
+      <span class="sheet"></span>
+    </div>
   </div>
   <noscript><style>.loader { display: none; }</style></noscript>
   <script>
@@ -45,18 +45,22 @@
         if (nav && nav.type === 'back_forward') { loader.remove(); return; }
       } catch (e) {}
       root.classList.add('hero-wait');
-      var start = performance.now(), MIN = 1500, MAX = 6000, finished = false;
+      var start = performance.now(), MIN = 1350, MAX = 6000, finished = false;
       function finish() {
         if (finished) return;
         finished = true;
         loader.classList.add('loader-complete');
+        // the mark holds a moment, the screen fades away completely, and
+        // only then does the opening rise in
         setTimeout(function () {
-          root.classList.remove('hero-wait');
-          root.classList.add('hero-in');
           loader.classList.add('loader-done');
-          setTimeout(function () { loader.remove(); }, 700);
-          setTimeout(function () { root.classList.remove('hero-in'); }, 3000);
-        }, 550);
+          setTimeout(function () {
+            loader.remove();
+            root.classList.remove('hero-wait');
+            root.classList.add('hero-in');
+            setTimeout(function () { root.classList.remove('hero-in'); }, 3000);
+          }, 420);
+        }, 500);
       }
       var loaded = new Promise(function (r) {
         if (document.readyState === 'complete') r(); else window.addEventListener('load', r);
