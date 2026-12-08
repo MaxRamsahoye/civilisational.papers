@@ -398,7 +398,7 @@ a:hover > .cover:not(.cover-blank),
 
 /* ---------- how the papers fit together ---------- */
 
-.pp-map-section { padding: 128px 0 260px; }
+.pp-map-section { padding: 128px 0 140px; }
 
 .pp-map {
   position: relative;
@@ -495,6 +495,107 @@ a:hover > .cover:not(.cover-blank),
   color: var(--muted);
 }
 
+/* ---------- the author: a midnight band at the end of the page ---------- */
+
+.pp-author {
+  padding: 128px 0 220px;
+  background: var(--band-bg);
+  color: var(--band-ink);
+  --canvas-ink: var(--band-ink);
+  --canvas-bg: var(--band-bg);
+  --muted: color-mix(in srgb, var(--band-ink) 62%, var(--band-bg));
+  --selection-bg: rgba(180, 205, 235, 0.35);
+}
+
+.pp-author-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  column-gap: 72px;
+}
+
+.pp-author-head {
+  position: sticky;
+  top: 40px;
+  align-self: start;
+}
+
+.pp-author-role {
+  margin: 18px 0 0;
+  font-family: var(--mono-caps);
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pp-author-lede {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.32;
+}
+
+.pp-areas {
+  margin: 48px 0 0;
+  border-top: 1px solid color-mix(in srgb, var(--band-ink) 25%, transparent);
+}
+
+.pp-areas > div {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  column-gap: 32px;
+  padding: 24px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--band-ink) 25%, transparent);
+}
+
+.pp-areas dt {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 21px;
+  line-height: 1.25;
+  -webkit-text-stroke: 0.3px currentColor;
+}
+
+.pp-areas dd {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.45;
+}
+
+.pp-author-close {
+  margin: 40px 0 0;
+  font-size: 21px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.pp-author-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 40px 0 0;
+}
+
+.btn-light {
+  background: var(--band-ink);
+  border-color: var(--band-ink);
+  color: var(--band-bg);
+}
+
+.btn-light:hover {
+  background: transparent;
+  color: var(--band-ink);
+}
+
+.btn-light-outline {
+  border-color: var(--band-ink);
+  color: var(--band-ink);
+}
+
+.btn-light-outline:hover {
+  background: var(--band-ink);
+  color: var(--band-bg);
+}
+
 /* ---------- smaller screens ---------- */
 
 @media (max-width: 1180px) {
@@ -506,6 +607,8 @@ a:hover > .cover:not(.cover-blank),
 }
 
 @media (max-width: 960px) {
+  .pp-author-inner { grid-template-columns: minmax(0, 1fr); row-gap: 48px; }
+  .pp-author-head { position: static; }
   .pp-hero {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 72px;
@@ -516,11 +619,14 @@ a:hover > .cover:not(.cover-blank),
 }
 
 @media (max-width: 860px) {
+  .pp-author { padding: 88px 0 140px; }
+  .pp-author-lede { font-size: 23px; }
+  .pp-areas > div { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
   :root { --wrap: calc(100vw - 48px); }
   .pp-lede { font-size: 21px; }
   .pp-band { padding: 80px 0 88px; }
   .pp-all, .pp-map-section { padding-top: 88px; }
-  .pp-map-section { padding-bottom: 180px; }
+  .pp-map-section { padding-bottom: 96px; }
   .pp-row { grid-template-columns: 96px minmax(0, 1fr); column-gap: 22px; padding: 32px 0; }
   .start-item { grid-template-columns: 96px minmax(0, 1fr); column-gap: 22px; }
   .pp-desc, .start-item .pp-desc { font-size: 18px; }
