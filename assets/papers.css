@@ -102,16 +102,8 @@ html[data-theme="dark"] {
   text-wrap: balance;
 }
 
-.cv-mark {
-  display: block;
-  width: 32cqw;
-  height: 32cqw;
-  margin: auto auto 0;
-  object-fit: contain;
-}
-
 .cv-author {
-  margin-top: 8cqw;
+  margin-top: auto;
   padding-top: 4cqw;
   border-top: 1px solid currentColor;
   font-family: var(--mono-caps);

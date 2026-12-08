@@ -197,7 +197,6 @@ def cover(p, cls=""):
               <span class="cv-series">The Civilisational Papers · Nº {p["n"]}</span>
               <span class="cv-title">{p["title"]}</span>
               {sub}
-              <img class="cv-mark" src="{R}marks/{p["slug"]}.png" alt="" width="96" height="96">
               <span class="cv-author">Max Ramsahoye</span>
             </span></div>'''
 
