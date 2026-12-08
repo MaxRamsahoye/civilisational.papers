@@ -197,8 +197,8 @@ def cover(p, cls=""):
     sub = f'<span class="cv-sub">{p["sub"]}</span>' if p["sub"] else ""
     return f'''<div class="cover {cls}" style="--cv-bg:{p["bg"]};--cv-ink:{p["ink"]}" aria-hidden="true"><span class="cv-in">
               <span class="cv-series">The Civilisational Papers</span>
-              <span class="cv-title">{p["title"]}</span>
-              {sub}
+              <span class="cv-head"><span class="cv-title">{p["title"]}</span>
+              {sub}</span>
               <span class="cv-author">Max Ramsahoye</span>
             </span></div>'''
 
