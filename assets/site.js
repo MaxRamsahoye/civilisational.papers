@@ -1,0 +1,84 @@
+// The theme (shared with the article sites through localStorage), the click
+// ripple, the current category in the top menu, and the entries easing in.
+(function () {
+  var root = document.documentElement;
+  var systemDark = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+
+  /* ---------- theme ---------- */
+
+  function currentTheme() {
+    var t;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (t === 'light' || t === 'dark') return t;
+    return systemDark && systemDark.matches ? 'dark' : 'light';
+  }
+
+  function applyTheme(theme, fromSystem) {
+    if (theme === 'dark') root.setAttribute('data-theme', 'dark');
+    else root.removeAttribute('data-theme');
+    if (!fromSystem) try {
+      localStorage.setItem('theme', theme);
+      localStorage.setItem('themeSystem', systemDark && systemDark.matches ? 'dark' : 'light');
+    } catch (e) {}
+  }
+
+  function toggleTheme() {
+    applyTheme(currentTheme() === 'dark' ? 'light' : 'dark');
+  }
+
+  if (systemDark && systemDark.addEventListener) systemDark.addEventListener('change', function () {
+    try { localStorage.removeItem('theme'); } catch (e) {}
+    applyTheme(currentTheme(), true);
+  });
+
+  document.querySelector('.theme-toggle').addEventListener('click', toggleTheme);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    if (e.key === 't' || e.key === 'T') toggleTheme();
+  });
+
+  /* ---------- ripple ---------- */
+
+  document.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0) return;
+    var r = document.createElement('div');
+    r.className = 'click-ripple';
+    r.style.left = e.clientX + 'px';
+    r.style.top = e.clientY + 'px';
+    r.style.color = getComputedStyle(e.target.closest('.site-footer') || document.body).color;
+    document.body.appendChild(r);
+    r.addEventListener('animationend', function () { r.remove(); });
+  });
+
+  /* ---------- entries ease in as they are reached ---------- */
+
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  // a mark in the opening row goes to its paper, which is then shown at once
+  document.querySelectorAll('.marks a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var el = document.querySelector(a.getAttribute('href'));
+      if (el) el.classList.add('in');
+    });
+  });
+  if (location.hash) {
+    var el = document.querySelector(location.hash);
+    if (el) {
+      el.classList.add('in');
+      el.querySelectorAll && el.querySelectorAll('.reveal').forEach(function (x) { x.classList.add('in'); });
+    }
+  }
+})();
