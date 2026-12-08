@@ -396,7 +396,7 @@ a:hover > .cover:not(.cover-blank),
 .pp-map {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
   margin-top: 72px;
   padding-top: 40px;
@@ -407,8 +407,8 @@ a:hover > .cover:not(.cover-blank),
   content: "";
   position: absolute;
   top: 0;
-  left: 10%;
-  right: 10%;
+  left: 12.5%;
+  right: 12.5%;
   border-top: 1px solid var(--canvas-ink);
 }
 
@@ -438,10 +438,6 @@ a:hover > .cover:not(.cover-blank),
   border-radius: 50%;
   background: var(--canvas-ink);
 }
-
-/* the work still to come: dashed */
-.map-forthcoming,
-.map-forthcoming::before { border-style: dashed; }
 
 .map-num {
   margin: 0;
@@ -495,7 +491,7 @@ a:hover > .cover:not(.cover-blank),
 /* ---------- smaller screens ---------- */
 
 @media (max-width: 1180px) {
-  .pp-map { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pp-map { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pp-map::before, .map-col::before, .map-col::after { display: none; }
   .pp-map { padding-top: 0; }
   .start-item { grid-template-columns: 130px minmax(0, 1fr); column-gap: 28px; }

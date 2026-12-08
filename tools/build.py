@@ -12,8 +12,10 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://maxramsahoye.github.io/"
 
-# Each paper: (slug, repo or None, title, subtitle, description,
+# Each paper: (slug, repo, title, subtitle, description,
 #              cover background, cover ink)
+# repo is the paper's GitHub Pages repo, or "forthcoming" for a paper not
+# yet out, or None for one whose site is in preparation.
 # slug names its mark in marks/ (slug.png and slug-dark.png).
 SECTIONS = [
     ("metacrisis", "Metacrisis", [
@@ -29,6 +31,8 @@ SECTIONS = [
          "The Metacrisis", "as Problem Complex, Generative Dynamics and Attractor States",
          "Foundational conceptual engineering – deconfusion, differentiation, decomposition – of the metacrisis frame.",
          "#a50e2d", "#fbf1ea"),
+        ("fundamental-conflict-theory", "forthcoming",
+         "Fundamental Conflict Theory", "Generative Conditions of Multi-Polar Dynamics", None, None, None),
     ]),
     ("metatheory", "Metatheory", [
         ("complex-emergence-model", "complexemergencemodel.systems",
@@ -52,18 +56,14 @@ SECTIONS = [
         ("infrastructural-gaianism", None,
          "Infrastructural Gaianism &amp; Decentralised Civilisation Design", "From Fresco’s City-Systems to Hall’s Civium",
          None, None, None),
+        ("pax-machina", "forthcoming",
+         "Pax Machina", "History Begins Again!", None, None, None),
     ]),
     ("early-work", "Early Work", [
         ("capital-ai", "capital.ai",
          "The Capital-AI", "Capitalism as an Unaligned Artificial Superintelligence",
          "A critical cybernetic theory-fiction of techno-capital acceleration.",
          "#03130a", "#7df59a"),
-    ]),
-    ("forthcoming", "Forthcoming", [
-        ("fundamental-conflict-theory", None,
-         "Fundamental Conflict Theory", "Generative Conditions of Multi-Polar Dynamics", None, None, None),
-        ("pax-machina", None,
-         "Pax Machina", "History Begins Again!", None, None, None),
     ]),
 ]
 
@@ -91,9 +91,12 @@ def papers():
     for sid, name, items in SECTIONS:
         for slug, repo, t, sub, desc, bg, ink in items:
             n += 1
+            forthcoming = repo == "forthcoming"
+            if forthcoming:
+                repo = None
             yield dict(n=n, sid=sid, cat=name, slug=slug, repo=repo, title=t, sub=sub,
                        desc=desc, bg=bg, ink=ink, url=BASE + repo + "/" if repo else None,
-                       forthcoming=sid == "forthcoming")
+                       forthcoming=forthcoming)
 
 
 def write(path, text):
