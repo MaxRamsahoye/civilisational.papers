@@ -596,6 +596,36 @@ a:hover > .cover:not(.cover-blank),
   color: var(--band-bg);
 }
 
+.pp-author-email {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 28px 0 0;
+  font-family: var(--mono-caps);
+  font-size: 16px;
+}
+
+.pp-author-email a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.copy-email {
+  padding: 0;
+  background: none;
+  border: none;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.copy-email:hover { color: var(--band-ink); }
+
 /* ---------- smaller screens ---------- */
 
 @media (max-width: 1180px) {

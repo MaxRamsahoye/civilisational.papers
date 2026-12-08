@@ -40,6 +40,18 @@
     if (e.key === 't' || e.key === 'T') toggleTheme();
   });
 
+  /* ---------- copy the email address ---------- */
+
+  document.querySelectorAll('.copy-email').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var done = function () {
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
+      };
+      if (navigator.clipboard) navigator.clipboard.writeText(btn.dataset.email).then(done, function () {});
+    });
+  });
+
   /* ---------- ripple ---------- */
 
   document.addEventListener('pointerdown', function (e) {
