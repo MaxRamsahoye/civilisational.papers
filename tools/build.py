@@ -255,7 +255,6 @@ def build_papers(path="index.html", root=""):
             rows.append(f'''          <li class="pp-row reveal" id="{p["slug"]}">
             {c}
             <div>
-              {label(p)}
               <h3 class="pp-title">{title}</h3>
               {desc}
               {read_links(p)}
