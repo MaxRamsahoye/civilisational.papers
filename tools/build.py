@@ -194,14 +194,13 @@ def cover(p, cls=""):
         return f'''<div class="cover cover-blank {cls}" aria-hidden="true"><span class="cv-in">
               <span class="cv-corner">Civilisational</span>
               <span class="cv-head"><span class="cv-note">{note}</span></span>
-              <span class="cv-foot"><span class="cv-series">The Civilisational Papers</span></span>
             </span></div>'''
     sub = f'<span class="cv-sub">{p["sub"]}</span>' if p["sub"] else ""
     return f'''<div class="cover {cls}" style="--cv-bg:{p["bg"]};--cv-ink:{p["ink"]}" aria-hidden="true"><span class="cv-in">
               <span class="cv-corner">Civilisational</span>
               <span class="cv-head"><span class="cv-title">{p["title"]}</span>
               {sub}</span>
-              <span class="cv-foot"><span class="cv-author">Max Ramsahoye</span><span class="cv-series">The Civilisational Papers</span></span>
+              <span class="cv-foot"><span class="cv-author">Max Ramsahoye</span></span>
             </span></div>'''
 
 

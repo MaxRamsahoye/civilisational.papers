@@ -74,16 +74,6 @@ html[data-theme="dark"] {
   padding: 9cqw 9cqw 7cqw;
 }
 
-.cv-series {
-  display: block;
-  margin-top: 2.4cqw;
-  font-family: var(--mono-caps);
-  font-size: 3cqw;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  opacity: 0.7;
-}
 /* the title and subtitle sit in the middle of the cover */
 .cv-head {
   position: absolute;
@@ -105,12 +95,14 @@ html[data-theme="dark"] {
   top: 8cqw;
   right: 9cqw;
   font-family: var(--mono-caps);
-  font-size: 3.2cqw;
+  font-size: 3cqw;
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  opacity: 0.75;
-}.cv-title {
+  opacity: 0.7;
+}
+
+.cv-title {
   display: block;
   font-family: var(--sans);
   font-weight: 700;
@@ -137,8 +129,6 @@ html[data-theme="dark"] {
   border-top: 1px solid currentColor;
   text-align: center;
 }
-
-.cover-blank .cv-foot { border-top-color: var(--rule); }
 
 .cv-author {
   display: block;
