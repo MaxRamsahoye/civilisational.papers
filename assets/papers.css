@@ -83,8 +83,9 @@ html[data-theme="dark"] {
   opacity: 0.75;
 }
 
+/* the title sits low on the cover, just above the author's name */
 .cv-title {
-  margin-top: 9cqw;
+  margin-top: auto;
   font-family: var(--sans);
   font-weight: 700;
   font-size: 9.6cqw;
@@ -103,7 +104,7 @@ html[data-theme="dark"] {
 }
 
 .cv-author {
-  margin-top: auto;
+  margin-top: 12cqw;
   padding-top: 4cqw;
   border-top: 1px solid currentColor;
   font-family: var(--mono-caps);
@@ -122,7 +123,7 @@ html[data-theme="dark"] {
 }
 
 .cover-blank .cv-note {
-  margin: auto 0;
+  margin: auto 0 22cqw;
   font-family: var(--serif);
   font-style: italic;
   font-size: 8cqw;

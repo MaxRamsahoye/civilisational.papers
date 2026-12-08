@@ -191,12 +191,12 @@ def cover(p, cls=""):
     if not p["bg"]:
         note = "Forthcoming" if p["forthcoming"] else "In preparation"
         return f'''<div class="cover cover-blank {cls}" aria-hidden="true"><span class="cv-in">
-              <span class="cv-series">The Civilisational Papers · Nº {p["n"]}</span>
+              <span class="cv-series">The Civilisational Papers</span>
               <span class="cv-note">{note}</span>
             </span></div>'''
     sub = f'<span class="cv-sub">{p["sub"]}</span>' if p["sub"] else ""
     return f'''<div class="cover {cls}" style="--cv-bg:{p["bg"]};--cv-ink:{p["ink"]}" aria-hidden="true"><span class="cv-in">
-              <span class="cv-series">The Civilisational Papers · Nº {p["n"]}</span>
+              <span class="cv-series">The Civilisational Papers</span>
               <span class="cv-title">{p["title"]}</span>
               {sub}
               <span class="cv-author">Max Ramsahoye</span>
@@ -204,7 +204,7 @@ def cover(p, cls=""):
 
 
 def label(p):
-    return f'<p class="pp-label">Nº {p["n"]} · {p["cat"]}</p>'
+    return f'<p class="pp-label">{p["cat"]}</p>'
 
 
 def read_links(p):
@@ -263,7 +263,6 @@ def build_papers(path="index.html", root=""):
           </li>''')
         sections.append(f'''      <section class="section pp-section" id="cat-{sid}" aria-labelledby="cat-{sid}-h">
         <div class="section-label">
-          <span class="section-num">{NUMERALS[si]}</span>
           <h3 class="section-name" id="cat-{sid}-h">{name}</h3>
           <span class="section-count">{WORDS[len(ps)]}</span>
         </div>
@@ -279,7 +278,6 @@ def build_papers(path="index.html", root=""):
             f'''            <li><a href="#{p["slug"]}">{cover(p, "cover-xs")}<span>{p["title"]}</span></a></li>'''
             for p in ps)
         cols.append(f'''        <div class="map-col map-{sid}">
-          <p class="map-num">{NUMERALS[si]}</p>
           <h3 class="map-name">{name}</h3>
           <ul class="map-tiles">
 {tiles}
