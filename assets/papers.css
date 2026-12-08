@@ -585,7 +585,6 @@ a:hover > .cover:not(.cover-blank),
   margin: 40px 0 0;
   font-size: 21px;
   line-height: 1.45;
-  color: var(--muted);
 }
 
 .pp-author-links {
