@@ -90,12 +90,27 @@ html[data-theme="dark"] {
   inset: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   padding: 9cqw;
-  text-align: center;
+  text-align: left;
 }
-.cv-title {
+
+/* the blank covers keep their note in the middle */
+.cover-blank .cv-head { align-items: center; }
+
+/* a word in the top right corner of every cover */
+.cv-corner {
+  position: absolute;
+  top: 8cqw;
+  right: 9cqw;
+  font-family: var(--mono-caps);
+  font-size: 3.2cqw;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}.cv-title {
   display: block;
   font-family: var(--sans);
   font-weight: 700;
