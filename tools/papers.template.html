@@ -25,6 +25,51 @@
   <link href="{{R}}assets/papers.css" rel="stylesheet">
 </head>
 <body class="pp">
+  <div class="loader" aria-hidden="true">
+    <div class="loader-mark">
+      <span class="sheet"></span>
+      <span class="sheet"></span>
+      <span class="sheet"></span>
+    </div>
+  </div>
+  <noscript><style>.loader { display: none; }</style></noscript>
+  <script>
+    (function () {
+      var loader = document.querySelector('.loader');
+      var root = document.documentElement;
+      // going back or forward to the page: no loading screen
+      try {
+        var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        if (nav && nav.type === 'back_forward') { loader.remove(); return; }
+      } catch (e) {}
+      root.classList.add('hero-wait');
+      var start = performance.now(), MIN = 1350, MAX = 6000, finished = false;
+      function finish() {
+        if (finished) return;
+        finished = true;
+        loader.classList.add('loader-complete');
+        // the mark holds a moment, the screen fades away completely, and
+        // only then does the opening rise in
+        setTimeout(function () {
+          loader.classList.add('loader-done');
+          setTimeout(function () {
+            loader.remove();
+            root.classList.remove('hero-wait');
+            root.classList.add('hero-in');
+            setTimeout(function () { root.classList.remove('hero-in'); }, 3000);
+          }, 420);
+        }, 500);
+      }
+      var loaded = new Promise(function (r) {
+        if (document.readyState === 'complete') r(); else window.addEventListener('load', r);
+      });
+      var fonts = document.fonts ? document.fonts.ready : Promise.resolve();
+      Promise.all([loaded, fonts]).then(function () {
+        setTimeout(finish, Math.max(0, MIN - (performance.now() - start)));
+      });
+      setTimeout(finish, MAX);
+    })();
+  </script>
 
   <a class="corner-title" href="./">The Civilisational<br>Papers</a>
 
