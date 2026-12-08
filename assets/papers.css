@@ -388,7 +388,7 @@ a:hover > .cover:not(.cover-blank),
 
 /* ---------- how the papers fit together ---------- */
 
-.pp-map-section { padding: 128px 0 140px; }
+.pp-map-section { padding: 128px 0 260px; }
 
 .pp-map {
   position: relative;
@@ -510,7 +510,7 @@ a:hover > .cover:not(.cover-blank),
   .pp-lede { font-size: 21px; }
   .pp-band { padding: 80px 0 88px; }
   .pp-all, .pp-map-section { padding-top: 88px; }
-  .pp-map-section { padding-bottom: 96px; }
+  .pp-map-section { padding-bottom: 180px; }
   .pp-row { grid-template-columns: 96px minmax(0, 1fr); column-gap: 22px; padding: 32px 0; }
   .start-item { grid-template-columns: 96px minmax(0, 1fr); column-gap: 22px; }
   .pp-desc, .start-item .pp-desc { font-size: 18px; }
