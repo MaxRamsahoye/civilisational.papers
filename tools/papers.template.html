@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Papers — The Civilisational Papers</title>
+  <meta name="description" content="The research papers of Max Ramsahoye on the metacrisis, metatheory and civilisation design: where to start, every paper, and how they fit together.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Civilisational Papers">
+  <meta property="og:title" content="Papers — The Civilisational Papers">
+  <meta property="og:url" content="https://maxramsahoye.github.io/thecivilisationalpapers.systems/papers/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <script>
+    try {
+      var sys = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      var t = localStorage.getItem('theme');
+      if (t && localStorage.getItem('themeSystem') !== sys) { t = null; localStorage.removeItem('theme'); }
+      if ((t || sys) === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="../assets/site.css" rel="stylesheet">
+  <link href="../assets/papers.css" rel="stylesheet">
+</head>
+<body class="pp">
+
+  <a class="corner-title" href="../">The Civilisational<br>Papers</a>
+
+  <nav class="top-nav" aria-label="Sections">
+    <a href="#start">Start here</a>
+    <a href="#all">All papers</a>
+    <a href="#map">How they fit together</a>
+  </nav>
+
+  <button class="theme-toggle" type="button" aria-label="Toggle theme (T)">
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+      <circle cx="12" cy="12" r="4.5"/>
+      <line x1="12" y1="2" x2="12" y2="5"/>
+      <line x1="12" y1="19" x2="12" y2="22"/>
+      <line x1="2" y1="12" x2="5" y2="12"/>
+      <line x1="19" y1="12" x2="22" y2="12"/>
+      <line x1="4.5" y1="4.5" x2="6.5" y2="6.5"/>
+      <line x1="17.5" y1="17.5" x2="19.5" y2="19.5"/>
+      <line x1="4.5" y1="19.5" x2="6.5" y2="17.5"/>
+      <line x1="17.5" y1="6.5" x2="19.5" y2="4.5"/>
+    </svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/>
+    </svg>
+  </button>
+
+  <header class="pp-hero">
+    <div class="pp-hero-text">
+      <p class="byline"><a href="https://maxramsahoye.github.io/max/">Max Ramsahoye</a></p>
+      <h1 class="pp-heading">The Papers</h1>
+      <p class="pp-lede">Research on the metacrisis, metatheory and civilisation design. Each paper sets out its argument in full – with its diagrams, concepts and sources – on a site of its own.</p>
+      <p class="pp-lede pp-lede-muted">{{COUNT}} papers so far, with more forthcoming.</p>
+      <p class="pp-buttons">
+        <a class="btn btn-solid" href="#start">Where to start</a>
+        <a class="btn btn-outline" href="#all">All papers</a>
+      </p>
+    </div>
+    <div class="pp-hero-feature">
+        {{FEATURED}}
+    </div>
+  </header>
+
+  <section class="pp-band" id="start" aria-labelledby="start-h">
+    <div class="pp-wrap">
+      <h2 class="pp-h2" id="start-h">New to the papers?<br>Start with these two</h2>
+      <p class="pp-intro">The frame the other papers work within, and the problem they address.</p>
+      <div class="start-grid">
+{{START}}
+      </div>
+    </div>
+  </section>
+
+  <section class="pp-wrap pp-all" id="all" aria-labelledby="all-h">
+    <div class="pp-all-head">
+      <h2 class="pp-h2" id="all-h">All papers</h2>
+      <p class="pp-aside">In the order of the index.</p>
+    </div>
+    <ol class="pp-list">
+{{ROWS}}
+    </ol>
+  </section>
+
+  <section class="pp-wrap pp-map-section" id="map" aria-labelledby="map-h">
+    <h2 class="pp-h2" id="map-h">How the papers fit together</h2>
+    <p class="pp-intro pp-intro-wide">The papers fall under three lines of research – the metacrisis, the metatheory for studying it, and the design of civilisations beyond it – with early work before them and new papers to come.</p>
+    <div class="pp-map">
+{{MAP}}
+    </div>
+    <p class="pp-caption">The papers by line of research. Select a cover to go to its entry.</p>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-head">
+        <p class="footer-title">The Civilisational Papers</p>
+        <p class="footer-author">by <a href="https://maxramsahoye.github.io/max/">Max Ramsahoye</a></p>
+      </div>
+      <nav class="footer-sitemap" aria-label="This page">
+        <p class="sitemap-heading">Papers</p>
+        <ol>
+{{SITEMAP}}
+        </ol>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../assets/site.js"></script>
+</body>
+</html>

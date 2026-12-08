@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Civilisational Papers</title>
+  <meta name="description" content="An index of research articles by Max Ramsahoye on the metacrisis, metatheory and civilisation design.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Civilisational Papers">
+  <meta property="og:title" content="The Civilisational Papers">
+  <meta property="og:description" content="An index of research articles on the metacrisis, metatheory and civilisation design.">
+  <meta property="og:url" content="https://maxramsahoye.github.io/thecivilisationalpapers.systems/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    // the same theme as the article sites: chosen there or here with T, or
+    // else the system setting (a choice holds until the system one changes)
+    try {
+      var sys = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      var t = localStorage.getItem('theme');
+      if (t && localStorage.getItem('themeSystem') !== sys) { t = null; localStorage.removeItem('theme'); }
+      if ((t || sys) === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="assets/site.css" rel="stylesheet">
+</head>
+<body>
+  <div class="loader" aria-hidden="true">
+    <div class="loader-mark">
+      <span class="sheet"></span>
+      <span class="sheet"></span>
+      <span class="sheet"></span>
+    </div>
+  </div>
+  <noscript><style>.loader { display: none; }</style></noscript>
+  <script>
+    (function () {
+      var loader = document.querySelector('.loader');
+      var root = document.documentElement;
+      // going back or forward to the page: no loading screen
+      try {
+        var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        if (nav && nav.type === 'back_forward') { loader.remove(); return; }
+      } catch (e) {}
+      root.classList.add('hero-wait');
+      var start = performance.now(), MIN = 1350, MAX = 6000, finished = false;
+      function finish() {
+        if (finished) return;
+        finished = true;
+        loader.classList.add('loader-complete');
+        // the mark holds a moment, the screen fades away completely, and
+        // only then does the opening rise in
+        setTimeout(function () {
+          loader.classList.add('loader-done');
+          setTimeout(function () {
+            loader.remove();
+            root.classList.remove('hero-wait');
+            root.classList.add('hero-in');
+            setTimeout(function () { root.classList.remove('hero-in'); }, 3000);
+          }, 420);
+        }, 500);
+      }
+      var loaded = new Promise(function (r) {
+        if (document.readyState === 'complete') r(); else window.addEventListener('load', r);
+      });
+      var fonts = document.fonts ? document.fonts.ready : Promise.resolve();
+      Promise.all([loaded, fonts]).then(function () {
+        setTimeout(finish, Math.max(0, MIN - (performance.now() - start)));
+      });
+      setTimeout(finish, MAX);
+    })();
+  </script>
+
+  <a class="corner-title" href="./">The Civilisational<br>Papers</a>
+
+  <nav class="top-nav" aria-label="Categories">
+{{NAV}}
+  </nav>
+
+  <button class="theme-toggle" type="button" aria-label="Toggle theme (T)">
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+      <circle cx="12" cy="12" r="4.5"/>
+      <line x1="12" y1="2" x2="12" y2="5"/>
+      <line x1="12" y1="19" x2="12" y2="22"/>
+      <line x1="2" y1="12" x2="5" y2="12"/>
+      <line x1="19" y1="12" x2="22" y2="12"/>
+      <line x1="4.5" y1="4.5" x2="6.5" y2="6.5"/>
+      <line x1="17.5" y1="17.5" x2="19.5" y2="19.5"/>
+      <line x1="4.5" y1="19.5" x2="6.5" y2="17.5"/>
+      <line x1="17.5" y1="6.5" x2="19.5" y2="4.5"/>
+    </svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/>
+    </svg>
+  </button>
+
+  <header class="opening">
+    <p class="byline"><a href="https://maxramsahoye.github.io/max/">Max Ramsahoye</a></p>
+    <h1 class="site-heading">The Civilisational Papers</h1>
+    <p class="lede">Research articles on the metacrisis, metatheory and civilisation design – each published as a site of its own, with its diagrams, concepts and sources.</p>
+    <ul class="marks" aria-label="The papers">
+{{MARKS}}
+    </ul>
+    <a class="scroll-cue" href="#metacrisis" aria-label="To the papers">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 5 L21 5 L12 21 Z M12 21 L12 12"/></svg>
+    </a>
+  </header>
+
+  <main class="catalogue">
+{{SECTIONS}}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-head">
+        <p class="footer-title">The Civilisational Papers</p>
+        <p class="footer-author">by <a href="https://maxramsahoye.github.io/max/">Max Ramsahoye</a></p>
+      </div>
+      <nav class="footer-sitemap" aria-label="Index">
+        <p class="sitemap-heading">Index</p>
+        <ol>
+{{SITEMAP}}
+        </ol>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/site.js"></script>
+</body>
+</html>
