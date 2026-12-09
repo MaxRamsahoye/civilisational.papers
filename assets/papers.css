@@ -398,20 +398,36 @@ html.hero-in .pp-hero-feature { animation-delay: 0.5s; }
 /* the category breaks, as on the index: a rule, and the category's name
    beside its papers */
 .pp-section { padding: 56px 0 24px; }
-.pp-section:last-child { border-bottom: 1px solid var(--canvas-ink); }
 .pp-section .pp-row:first-child { border-top: 0; padding-top: 0; }
 
 /* ---------- how the papers fit together ---------- */
 
-.pp-map-section { padding: 128px 0 140px; }
+/* a page of its own, a whole screen high, under a line across the page;
+   the schematic drawn at 1.5 times the size of the list (--s) */
+.pp-map-section {
+  --s: 1.5;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin-top: 88px;
+  padding: 96px 0;
+  border-top: 1px solid var(--canvas-ink);
+}
+
+.pp-map-inner { width: min(1500px, 100vw - 80px); }
+
+/* the full 1.5 where the screen is wide enough for it; less on narrower ones */
+@media (max-width: 1700px) { .pp-map-section { --s: 1.3; } }
+@media (max-width: 1440px) { .pp-map-section { --s: 1.12; } }
 
 .pp-map {
   position: relative;
   display: grid;
   grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
-  gap: 20px;
-  margin-top: 72px;
-  padding-top: 40px;
+  gap: calc(20px * var(--s));
+  margin-top: 56px;
+  padding-top: calc(40px * var(--s));
 }
 
 /* a line along the top of the map, a node on it above each column */
@@ -426,7 +442,7 @@ html.hero-in .pp-hero-feature { animation-delay: 0.5s; }
 
 .map-col {
   position: relative;
-  padding: 26px 22px 28px;
+  padding: calc(26px * var(--s)) calc(22px * var(--s)) calc(28px * var(--s));
   border: 1px solid var(--canvas-ink);
   background: var(--canvas-bg);
 }
@@ -434,16 +450,16 @@ html.hero-in .pp-hero-feature { animation-delay: 0.5s; }
 .map-col::before {
   content: "";
   position: absolute;
-  top: -41px;
+  top: calc(-40px * var(--s) - 1px);
   left: 50%;
-  height: 40px;
+  height: calc(40px * var(--s));
   border-left: 1px solid var(--canvas-ink);
 }
 
 .map-col::after {
   content: "";
   position: absolute;
-  top: -45px;
+  top: calc(-40px * var(--s) - 5px);
   left: calc(50% - 4px);
   width: 9px;
   height: 9px;
@@ -478,10 +494,10 @@ html.hero-in .pp-hero-feature { animation-delay: 0.5s; }
 }
 
 .map-name {
-  margin: 6px 0 22px;
+  margin: 6px 0 calc(22px * var(--s));
   font-family: var(--serif);
   font-weight: 700;
-  font-size: 24px;
+  font-size: calc(24px * var(--s));
   line-height: 1.1;
   -webkit-text-stroke: 0.3px currentColor;
 }
@@ -491,18 +507,18 @@ html.hero-in .pp-hero-feature { animation-delay: 0.5s; }
   margin: 0;
   padding: 0;
   display: grid;
-  row-gap: 16px;
+  row-gap: calc(16px * var(--s));
 }
 
 .map-tiles a {
   display: grid;
-  grid-template-columns: 52px minmax(0, 1fr);
-  column-gap: 14px;
+  grid-template-columns: calc(52px * var(--s)) minmax(0, 1fr);
+  column-gap: calc(14px * var(--s));
   align-items: center;
   color: inherit;
   text-decoration: none;
   font-family: var(--sans);
-  font-size: 14px;
+  font-size: calc(14px * var(--s));
   font-weight: 500;
   line-height: 1.25;
 }
@@ -746,8 +762,9 @@ html.hero-in .pp-hero-feature { animation-delay: 0.5s; }
   :root { --wrap: calc(100vw - 48px); }
   .pp-lede { font-size: 21px; }
   .pp-band { padding: 80px 0 88px; }
-  .pp-all, .pp-map-section { padding-top: 88px; }
-  .pp-map-section { padding-bottom: 96px; }
+  .pp-all { padding-top: 88px; }
+  .pp-map-section { --s: 1.1; padding: 72px 0; margin-top: 56px; }
+  .pp-map-inner { width: var(--wrap); }
   .pp-row { grid-template-columns: 96px minmax(0, 1fr); column-gap: 22px; padding: 32px 0; }
   .start-item { grid-template-columns: 96px minmax(0, 1fr); column-gap: 22px; }
   .pp-desc, .start-item .pp-desc { font-size: 18px; }
