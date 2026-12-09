@@ -571,6 +571,11 @@ html.hero-in .pp-hero-feature { animation-delay: 0.5s; }
 /* ---------- the author: a midnight band at the end of the page ---------- */
 
 .pp-author {
+  /* a whole screen high, the content centred in it */
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
   padding: 128px 0 128px;
   background: var(--band-bg);
   color: var(--band-ink);
