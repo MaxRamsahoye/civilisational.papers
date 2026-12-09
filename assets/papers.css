@@ -640,6 +640,27 @@ html.hero-in .pp-hero-feature { animation-delay: 0.5s; }
 
 .copy-email:hover { color: var(--band-ink); }
 
+/* ---------- links turn blue under the pointer, as on the articles ---------- */
+
+.pp-title a,
+.feature-title,
+.map-tiles a span,
+.pp .byline a,
+.pp-author-email a {
+  transition: color 0.2s ease;
+}
+
+.pp-title a:hover,
+.feature:hover .feature-title,
+.map-tiles a:hover span,
+.pp .byline a:hover {
+  color: var(--link-blue);
+}
+
+.pp-author-email a:hover {
+  color: #8ab4f8;
+}
+
 /* ---------- smaller screens ---------- */
 
 @media (max-width: 1180px) {
