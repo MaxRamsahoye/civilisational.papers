@@ -595,7 +595,11 @@ html.hero-in .pp-hero-feature { animation-delay: 0.5s; }
   align-items: start;
 }
 
-.pp-author-body .pp-areas { margin-top: 0; }
+.pp-author-body .pp-areas { margin-top: 22px; }
+
+/* the description just under the name; Civilisation Theory heads the right column */
+.pp-author-intro .pp-author-lede { margin-top: 32px; }
+.pp-author-domains .pp-author-role { margin: 0; }
 
 .pp-author-head { align-items: end; }
 
