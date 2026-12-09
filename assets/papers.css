@@ -264,6 +264,8 @@ html.hero-in .pp-hero-feature { animation-delay: 0.5s; }
 }
 
 .pp-intro-wide { max-width: 820px; }
+.pp-intro-line { max-width: none; color: inherit; }
+@media (min-width: 900px) { .pp-intro-line { white-space: nowrap; } }
 
 .pp-label {
   margin: 0 0 12px;
