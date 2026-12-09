@@ -1,13 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <style>
-    .s { fill: none; stroke: #000; }
-    .f { fill: #000; stroke: #000; }
-    @media (prefers-color-scheme: dark) {
-      .s { fill: none; stroke: #fff; }
-      .f { fill: #fff; stroke: #fff; }
-    }
-  </style>
-  <rect class="s" x="3" y="3" width="17" height="21" stroke-width="2"/>
-  <rect class="s" x="7.5" y="5.5" width="17" height="21" stroke-width="2"/>
-  <rect class="f" x="12" y="8" width="17" height="21" stroke-width="2"/>
+  <rect x="3" y="3" width="17" height="21" fill="none" stroke="#000" stroke-width="2"/>
+  <rect x="7.5" y="5.5" width="17" height="21" fill="none" stroke="#000" stroke-width="2"/>
+  <rect x="12" y="8" width="17" height="21" fill="#000" stroke="#000" stroke-width="2"/>
 </svg>

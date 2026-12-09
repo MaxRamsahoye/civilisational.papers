@@ -16,6 +16,8 @@
   function applyTheme(theme, fromSystem) {
     if (theme === 'dark') root.setAttribute('data-theme', 'dark');
     else root.removeAttribute('data-theme');
+    var icon = document.querySelector('link[rel=icon][data-dark]');
+    if (icon) icon.href = icon.getAttribute(theme === 'dark' ? 'data-dark' : 'data-light');
     if (!fromSystem) try {
       localStorage.setItem('theme', theme);
       localStorage.setItem('themeSystem', systemDark && systemDark.matches ? 'dark' : 'light');

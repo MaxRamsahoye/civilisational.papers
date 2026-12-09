@@ -11,7 +11,7 @@
   <meta property="og:title" content="The Civilisational Papers">
   <meta property="og:description" content="An index of research articles on the metacrisis, metatheory and civilisation design.">
   <meta property="og:url" content="https://maxramsahoye.github.io/civilisational.papers/v1/">
-  <link rel="icon" href="../favicon.svg?v=4" type="image/svg+xml">
+  <link rel="icon" href="../favicon.svg?v=5" type="image/svg+xml" data-light="../favicon.svg?v=5" data-dark="../favicon-dark.svg?v=5">
   <script>
     // the same theme as the article sites: chosen there or here with T, or
     // else the system setting (a choice holds until the system one changes)
@@ -20,6 +20,9 @@
       var t = localStorage.getItem('theme');
       if (t && localStorage.getItem('themeSystem') !== sys) { t = null; localStorage.removeItem('theme'); }
       if ((t || sys) === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      // the tab's icon follows the site's theme: black on light, white on dark
+      var ic = document.querySelector('link[rel=icon]');
+      if (ic && (t || sys) === 'dark') ic.href = ic.getAttribute('data-dark');
     } catch (e) {}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -298,6 +301,6 @@
     </div>
   </footer>
 
-  <script src="../assets/site.js?v=a7e07162"></script>
+  <script src="../assets/site.js?v=e0ae21f5"></script>
 </body>
 </html>
