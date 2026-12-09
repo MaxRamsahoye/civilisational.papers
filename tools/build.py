@@ -39,6 +39,10 @@ SECTIONS = [
          "The Metacrisis", "as Problem Complex, Generative Dynamics and Attractor States",
          "Foundational conceptual engineering – deconfusion, differentiation, decomposition – of the metacrisis frame.",
          "#a50e2d", "#fbf1ea"),
+        ("third-attractor", "https://globalmaximum.substack.com/p/still-in-search-of-the-third-attractor",
+         "Still in Search of the Third Attractor?",
+         "(Democratic, Decentralised, Defensive) Dystopia-resistant Surveillance System Design as a Missing Socio-Technical Project",
+         None, "#f1e8f3", "#6b2160"),
     ]),
     ("civilisational-mechanics", "Civilisational Mechanics", [
         ("capitalist-self-destruction", "world.systems",
@@ -99,8 +103,13 @@ def papers():
             forthcoming = bool(repo) and repo.startswith("forthcoming")
             if forthcoming:
                 repo = repo.partition(":")[2] or None
+            if repo and repo.startswith("http"):   # an essay published elsewhere
+                url = repo
+                repo = repo.split("/")[2]
+            else:
+                url = BASE + repo + "/" if repo else None
             yield dict(n=n, sid=sid, cat=name, slug=slug, repo=repo, title=t, sub=sub,
-                       desc=desc, bg=bg, ink=ink, url=BASE + repo + "/" if repo else None,
+                       desc=desc, bg=bg, ink=ink, url=url,
                        forthcoming=forthcoming)
 
 
@@ -122,7 +131,13 @@ def template(name):
 R = ""
 
 
+def has_mark(slug):
+    return os.path.exists(os.path.join(ROOT, "marks", slug + ".png"))
+
+
 def mark(slug, size=72, prefix=None):
+    if not has_mark(slug):
+        return '<span class="mark-empty" aria-hidden="true"></span>'
     prefix = R if prefix is None else prefix
     return (f'<span class="mark"><img class="mk-light" src="{prefix}marks/{slug}.png" alt="" width="{size}" height="{size}">'
             f'<img class="mk-dark" src="{prefix}marks/{slug}-dark.png" alt="" width="{size}" height="{size}"></span>')
@@ -139,7 +154,7 @@ def build_index(path="v1/index.html", root="../"):
         items = []
         for p in by_sid[sid]:
             th = title_html(p["title"], p["sub"])
-            if p["url"] and not p["forthcoming"]:
+            if p["url"] and not p["forthcoming"] and has_mark(p["slug"]):
                 out_marks.append(
                     f'      <li style="--i:{len(out_marks)}"><a class="mark" href="#{p["slug"]}" data-label="{plain(p["title"])}" aria-label="{plain(p["title"])}">'
                     f'<img class="mk-light" src="{R}marks/{p["slug"]}.png" alt="" width="46" height="46">'
