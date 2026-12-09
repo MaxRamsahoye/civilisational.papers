@@ -28,6 +28,7 @@ html[data-theme="dark"] {
   text-transform: uppercase;
   text-decoration: none;
   border: 1px solid var(--canvas-ink);
+  border-radius: 4px;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
