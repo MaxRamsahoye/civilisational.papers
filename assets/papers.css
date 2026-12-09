@@ -122,21 +122,6 @@ html[data-theme="dark"] {
   text-wrap: balance;
 }
 
-/* the author and the series, at the foot of the cover */
-.cv-foot {
-  margin-top: auto;
-  padding-top: 4cqw;
-  border-top: 1px solid currentColor;
-  text-align: center;
-}
-
-.cv-author {
-  display: block;
-  font-family: var(--mono-caps);
-  font-size: 3.6cqw;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
 /* a paper still to come: an empty sheet */
 .cover-blank {
   background: var(--canvas-bg);
