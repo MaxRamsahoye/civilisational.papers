@@ -175,7 +175,7 @@ a:hover > .cover:not(.cover-blank),
   justify-content: center;
   width: 34px;
   height: 34px;
-  margin: 28px 0 0 -2px;
+  margin: 52px 0 0 -2px;
   color: var(--canvas-ink);
   transition: transform 0.3s ease;
 }
@@ -222,6 +222,7 @@ a:hover > .cover:not(.cover-blank),
   font-weight: 500;
   line-height: 1.3;
   font-style: italic;
+  margin-top: 44px;
 }
 
 .pp-buttons {
