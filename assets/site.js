@@ -141,4 +141,49 @@
   if (upBtn) upBtn.addEventListener('click', function () {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
+
+  /* ---------- the schematic: drawn in when it comes into view, then cycling ---------- */
+
+  var map = document.querySelector('.pp-map');
+  if (map && 'IntersectionObserver' in window) {
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var cols = Array.prototype.slice.call(map.querySelectorAll('.map-col'));
+    var lit = -1, timer = null, visible = false, hovering = false, drawn = false;
+    var light = function (n) {
+      cols.forEach(function (c, k) { c.classList.toggle('is-lit', k === n); });
+      lit = n;
+    };
+    var step = function () { light((lit + 1) % cols.length); };
+    var manual = false;   // a domain chosen by hand holds until it is chosen again
+    var run = function () {
+      var go = drawn && visible && !hovering && !manual && !still;
+      if (go && !timer) { step(); timer = setInterval(step, 2400); }
+      if (!go && timer) { clearInterval(timer); timer = null; }
+    };
+    cols.forEach(function (c, k) {
+      c.addEventListener('click', function (e) {
+        if (e.target.closest('.map-tiles a')) return;   // a paper's link goes to its entry
+        if (manual && lit === k) { manual = false; light(-1); }
+        else { manual = true; light(k); }
+        drawn = true;
+        run();
+      });
+    });
+    if (!still) map.classList.add('map-pending');
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        visible = e.isIntersecting;
+        if (visible && map.classList.contains('map-pending')) {
+          map.classList.remove('map-pending');
+          // the boxes are in after about two seconds; the cycle starts then
+          setTimeout(function () { map.classList.add('map-drawn'); drawn = true; run(); }, 2000);
+        } else if (visible && still) {
+          drawn = true;
+        }
+        run();
+      });
+    }, { threshold: 0.35 }).observe(map);
+    map.addEventListener('mouseenter', function () { hovering = true; run(); });
+    map.addEventListener('mouseleave', function () { hovering = false; run(); });
+  }
 })();

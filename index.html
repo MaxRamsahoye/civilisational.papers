@@ -20,9 +20,9 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,500&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
   <link href="assets/site.css?v=f743e1c2" rel="stylesheet">
-  <link href="assets/papers.css?v=a6c95235" rel="stylesheet">
+  <link href="assets/papers.css?v=f88030e5" rel="stylesheet">
 </head>
 <body class="pp">
   <div class="loader" aria-hidden="true">
@@ -97,6 +97,11 @@
       <h1 class="pp-heading">The <em>Civilisational</em> Papers</h1>
       <p class="pp-lede">Research on metatheory, the metacrisis, civilisational mechanics &amp; civilisation design and transition.</p>
       <p class="pp-lede pp-lede-muted">A collection of 12 papers</p>
+      <a class="scroll-down" href="#start" aria-label="Scroll down">
+        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round">
+          <polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/>
+        </svg>
+      </a>
     </div>
     <div class="pp-hero-feature">
         <a class="feature" href="https://maxramsahoye.github.io/world.systems/" style="--accent:#d9352b;--accent-d:#e67a73">
@@ -109,11 +114,6 @@
           <span class="feature-title">The Capitalist Self-Destruction Hypothesis <span class="arrow">→</span></span>
         </a>
     </div>
-    <a class="scroll-down" href="#start" aria-label="Scroll down">
-      <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round">
-        <polygon points="14,18.922 20.328,9.078 14,12.031 7.672,9.078"/>
-      </svg>
-    </a>
   </header>
 
   <section class="pp-band" id="start" aria-labelledby="start-h">
@@ -342,7 +342,8 @@
     <h2 class="pp-h2" id="map-h">Research Paradigm Schematic</h2>
     <p class="pp-intro pp-intro-wide">The papers are situated across four interrelated domains of research – metatheory, the metacrisis, civilisational mechanics &amp; civilisation design and transition.</p>
     <div class="pp-map" style="--cols:4">
-        <div class="map-col map-metatheory">
+        <div class="map-col map-metatheory" style="--i:0">
+          <button class="map-node" type="button" aria-label="Select Metatheory"></button>
           <h3 class="map-name">Metatheory</h3>
           <ul class="map-tiles">
             <li style="--accent:#0f6239;--accent-d:#6da087"><a href="#civilisation-research-paradigm"><div class="cover cover-xs" style="--cv-bg:#e5efe9;--cv-ink:#0f6239" aria-hidden="true"><span class="cv-in">
@@ -362,7 +363,8 @@
             </span></div><span>The Complex Emergence Model</span></a></li>
           </ul>
         </div>
-        <div class="map-col map-metacrisis">
+        <div class="map-col map-metacrisis" style="--i:1">
+          <button class="map-node" type="button" aria-label="Select Metacrisis"></button>
           <h3 class="map-name">Metacrisis</h3>
           <ul class="map-tiles">
             <li style="--accent:#a50e2d;--accent-d:#d18393"><a href="#metacrisis"><div class="cover cover-xs" style="--cv-bg:#a50e2d;--cv-ink:#fbf1ea" aria-hidden="true"><span class="cv-in">
@@ -382,7 +384,8 @@
             </span></div><span>The Capital-AI</span></a></li>
           </ul>
         </div>
-        <div class="map-col map-civilisational-mechanics">
+        <div class="map-col map-civilisational-mechanics" style="--i:2">
+          <button class="map-node" type="button" aria-label="Select Macrohistory &amp; Civilisational Mechanics"></button>
           <h3 class="map-name">Macrohistory &amp; Civilisational Mechanics</h3>
           <ul class="map-tiles">
             <li style="--accent:#d9352b;--accent-d:#e67a73"><a href="#capitalist-self-destruction"><div class="cover cover-xs" style="--cv-bg:#000000;--cv-ink:#d9352b;--cv-bg-d:#ffffff" aria-hidden="true"><span class="cv-in">
@@ -401,7 +404,8 @@
             </span></div><span>Fundamental Conflict Theory</span></a></li>
           </ul>
         </div>
-        <div class="map-col map-civilisation-design">
+        <div class="map-col map-civilisation-design" style="--i:3">
+          <button class="map-node" type="button" aria-label="Select Civilisation Design &amp; Transition"></button>
           <h3 class="map-name">Civilisation Design &amp; Transition</h3>
           <ul class="map-tiles">
             <li><a href="#pax-machina"><div class="cover cover-blank cover-xs" aria-hidden="true"><span class="cv-in">
@@ -483,6 +487,6 @@
     </svg>
   </button>
 
-  <script src="assets/site.js?v=c656a274"></script>
+  <script src="assets/site.js?v=506c9f9a"></script>
 </body>
 </html>

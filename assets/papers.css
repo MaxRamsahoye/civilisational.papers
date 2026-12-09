@@ -161,17 +161,14 @@ a:hover > .cover:not(.cover-blank),
   position: relative;
 }
 
-/* the down arrow, at the foot of the opening screen: the up arrow turned over */
+/* the down arrow, under the line that counts the papers: the up arrow turned over */
 .scroll-down {
-  position: absolute;
-  bottom: 30px;
-  left: 50%;
-  width: 34px;
-  height: 34px;
-  margin-left: -17px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin: 28px 0 0 -2px;
   color: var(--canvas-ink);
   transition: transform 0.3s ease;
 }
@@ -179,8 +176,7 @@ a:hover > .cover:not(.cover-blank),
 .scroll-down svg { width: 32px; height: 32px; }
 .scroll-down:hover { transform: translateY(3px); }
 
-html.hero-wait .scroll-down { opacity: 0; }
-html.hero-in .scroll-down { animation: hero-fade 0.8s ease 0.8s both; }
+
 
 .pp-heading {
   margin: 0 0 34px;
@@ -198,7 +194,17 @@ html.hero-in .scroll-down { animation: hero-fade 0.8s ease 0.8s both; }
   line-height: 1.36;
 }
 
-.pp-lede-muted { color: var(--muted); }
+/* the count, set like the site's name in the corner */
+.pp-lede-muted {
+  color: var(--muted);
+  font-family: var(--mono-caps);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-style: italic;
+}
 
 .pp-buttons {
   display: flex;
@@ -978,4 +984,58 @@ body.corners-on-band .progress-ring { color: var(--band-ink); }
   font-size: 16px;
   letter-spacing: 0;
   text-transform: none;
+}
+
+/* ---------- the schematic draws itself in: the line across from the
+   middle, the nodes, the drops, then the four boxes in turn. Once in, it
+   cycles: one domain at a time turns over (ink ground, page-coloured type)
+   and the node above it swells. ---------- */
+
+.pp-map::before { transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+.map-col::before { transform-origin: top; transition: transform 0.4s ease calc(0.55s + var(--i, 0) * 0.08s); }
+.map-col::after { transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) calc(0.45s + var(--i, 0) * 0.08s); }
+.map-col {
+  transition: opacity 0.6s ease calc(0.8s + var(--i, 0) * 0.12s),
+              transform 0.6s cubic-bezier(0.25, 0.1, 0.25, 1) calc(0.8s + var(--i, 0) * 0.12s),
+              background-color 0.5s ease, color 0.5s ease;
+}
+
+.pp-map.map-pending::before { transform: scaleX(0); }
+.pp-map.map-pending .map-col::before { transform: scaleY(0); }
+.pp-map.map-pending .map-col::after { transform: scale(0); }
+.pp-map.map-pending .map-col { opacity: 0; transform: translateY(18px); }
+
+/* once drawn, colour changes and the node take no delay */
+.pp-map.map-drawn .map-col { transition: background-color 0.5s ease, color 0.5s ease; }
+.pp-map.map-drawn .map-col::after { transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1); }
+
+.pp-map .map-col.is-lit {
+  background: var(--canvas-ink);
+  color: var(--canvas-bg);
+}
+
+.pp-map .map-col.is-lit::after { transform: scale(1.9); }
+
+/* a domain can be chosen by hand: by its node or anywhere on its box */
+.pp-map.map-drawn .map-col { cursor: pointer; }
+.map-node {
+  position: absolute;
+  top: calc(-40px * var(--s) - 18px);
+  left: calc(50% - 13px);
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  z-index: 1;
+}
+.map-node:focus-visible { outline: 1px solid var(--canvas-ink); outline-offset: 2px; }
+.map-col:hover::after { transform: scale(1.5); }
+.pp-map .map-col.is-lit:hover::after { transform: scale(1.9); }
+@media (max-width: 1180px) { .map-node { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-map::before, .map-col, .map-col::before, .map-col::after { transition: none !important; }
 }

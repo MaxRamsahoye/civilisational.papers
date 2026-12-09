@@ -345,7 +345,8 @@ def build_papers(path="index.html", root=""):
         tiles = "\n".join(
             f'''            <li{accent_style(p)}><a href="#{p["slug"]}">{cover(p, "cover-xs")}<span>{p["title"]}</span></a></li>'''
             for p in ps)
-        cols.append(f'''        <div class="map-col map-{sid}">
+        cols.append(f'''        <div class="map-col map-{sid}" style="--i:{si}">
+          <button class="map-node" type="button" aria-label="Select {plain(name)}"></button>
           <h3 class="map-name">{name}</h3>
           <ul class="map-tiles">
 {tiles}
