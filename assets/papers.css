@@ -452,6 +452,9 @@ html.hero-in .pp-hero-feature { animation-delay: 0.5s; }
    off the line that joins them */
 .map-early-work {
   grid-column: 1 / -1;
+  justify-self: start;
+  width: max-content;
+  max-width: 100%;
   margin-top: 12px;
 }
 
@@ -459,7 +462,7 @@ html.hero-in .pp-hero-feature { animation-delay: 0.5s; }
 .map-early-work::after { display: none; }
 
 .map-early-work .map-tiles {
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(0, max-content));
   column-gap: 20px;
 }
 
