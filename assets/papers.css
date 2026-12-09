@@ -538,6 +538,8 @@ html.hero-in .pp-hero-feature { animation-delay: 0.5s; }
   row-gap: 72px;
 }
 
+/* first row: the name on the left; links and email as a bar over the four areas */
+.pp-author-head,
 .pp-author-body {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
@@ -546,6 +548,30 @@ html.hero-in .pp-hero-feature { animation-delay: 0.5s; }
 }
 
 .pp-author-body .pp-areas { margin-top: 0; }
+
+.pp-author-head { align-items: end; }
+
+.pp-author-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 36px;
+}
+
+.pp-author-contact .pp-author-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  margin: 0;
+}
+
+.pp-author-contact .pp-author-links li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.pp-author-contact .pp-author-email { margin: 0; }
 
 .pp-author-role {
   margin: 18px 0 0;
@@ -702,6 +728,7 @@ html.hero-in .pp-hero-feature { animation-delay: 0.5s; }
 
 @media (max-width: 960px) {
   .pp-author-inner { row-gap: 48px; }
+  .pp-author-head,
   .pp-author-body { grid-template-columns: minmax(0, 1fr); row-gap: 48px; }
   .pp-hero {
     grid-template-columns: minmax(0, 1fr);
