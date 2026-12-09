@@ -64,11 +64,17 @@ html[data-theme="dark"] {
   color: var(--cv-ink);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 10px 30px -12px rgba(0, 0, 0, 0.28);
   overflow: hidden;
-  transition: transform 0.35s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.35s ease;
+  transition: transform 0.35s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.35s ease,
+              background-color 0.5s ease;
 }
 
 /* a few covers change background in the dark theme */
 html[data-theme="dark"] .cover { background: var(--cv-bg-d, var(--cv-bg)); }
+
+/* and, in the schematic, when their box turns over, so they never sink into it:
+   black to white on the light theme, white to black on the dark */
+.map-col.is-lit .cover[style*="--cv-bg-d"] { background: var(--cv-bg-d); }
+html[data-theme="dark"] .map-col.is-lit .cover[style*="--cv-bg-d"] { background: var(--cv-bg); }
 
 /* the cover's contents, sized to the cover (its width is the container) */
 .cv-in {
