@@ -640,9 +640,12 @@ html.hero-in .pp-hero-feature { animation-delay: 0.5s; }
 
 .copy-email:hover { color: var(--band-ink); }
 
+.pp-domain-link { text-decoration: none; }
+
 /* ---------- links turn blue under the pointer, as on the articles ---------- */
 
 .pp-title a,
+.pp-domain-link,
 .feature-title,
 .map-tiles a span,
 .pp .byline a,
@@ -651,6 +654,7 @@ html.hero-in .pp-hero-feature { animation-delay: 0.5s; }
 }
 
 .pp-title a:hover,
+.pp-domain-link:hover,
 .feature:hover .feature-title,
 .map-tiles a:hover span,
 .pp .byline a:hover {
