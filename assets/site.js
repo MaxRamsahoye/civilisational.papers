@@ -160,14 +160,24 @@
       if (go && !timer) { step(); timer = setInterval(step, 2400); }
       if (!go && timer) { clearInterval(timer); timer = null; }
     };
+    // pointing at a domain (its box or its node) chooses it; the cycle
+    // waits while the pointer is on the schematic and resumes from there.
+    // On touch screens a tap chooses a domain and holds it; a second tap
+    // on it lets the cycle go on.
     cols.forEach(function (c, k) {
-      c.addEventListener('click', function (e) {
-        if (e.target.closest('.map-tiles a')) return;   // a paper's link goes to its entry
-        if (manual && lit === k) { manual = false; light(-1); }
+      c.addEventListener('mouseenter', function () { light(k); });
+      c.addEventListener('pointerup', function (e) {
+        if (e.pointerType === 'mouse' || e.target.closest('.map-tiles a')) return;
+        if (manual && lit === k) { manual = false; }
         else { manual = true; light(k); }
         drawn = true;
         run();
       });
+    });
+    var node = map.querySelectorAll('.map-node');
+    Array.prototype.forEach.call(node, function (b, k) {
+      b.addEventListener('focus', function () { hovering = true; light(k); run(); });
+      b.addEventListener('blur', function () { hovering = false; run(); });
     });
     if (!still) map.classList.add('map-pending');
     new IntersectionObserver(function (entries) {
