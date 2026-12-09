@@ -588,7 +588,7 @@ html.hero-in .pp-hero-feature { animation-delay: 0.5s; }
   gap: 14px;
 }
 
-.pp-author-contact .pp-author-email { margin: 0; }
+.pp-author-intro .pp-author-email { margin: 56px 0 0; }
 
 .pp-author-role {
   margin: 18px 0 0;
@@ -870,7 +870,6 @@ html.hide-scrollbar::-webkit-scrollbar { display: none; }
 /* ---------- from All papers down: the site's name in the top right
    corner and a reading-progress ring in the top left ---------- */
 
-.fixed-bar,
 .fixed-title,
 .progress-ring {
   position: fixed;
@@ -880,21 +879,14 @@ html.hide-scrollbar::-webkit-scrollbar { display: none; }
   transition: opacity 0.6s ease, color 0.3s ease, background-color 0.3s ease;
 }
 
-/* a strip of the page's colour behind them, so the content passes under */
-.fixed-bar {
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 86px;
-  z-index: 39;
-  background: var(--canvas-bg);
-}
 
 .fixed-title {
-  top: 34px;
+  top: 32px;
   right: 40px;
   font-family: var(--mono-caps);
-  font-size: 14px;
+  font-size: 18px;
+  line-height: 1.15;
+  text-align: right;
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -915,23 +907,20 @@ html.hide-scrollbar::-webkit-scrollbar { display: none; }
 .progress-ring-track { stroke: currentColor; opacity: 0.15; }
 .progress-ring-fill { stroke: currentColor; }
 
-body.past-all .fixed-bar,
 body.past-all .fixed-title,
 body.past-all .progress-ring { opacity: 1; }
-body.corners-on-band .fixed-bar { background: var(--band-bg); }
 body.past-all .fixed-title { pointer-events: auto; }
 
 body.corners-on-band .fixed-title,
 body.corners-on-band .progress-ring { color: var(--band-ink); }
 
 @media (max-width: 600px) {
-  .fixed-bar { height: 68px; }
-  .fixed-title { top: 26px; right: 24px; font-size: 12px; }
+  .fixed-title { top: 28px; right: 24px; font-size: 16px; }
   .progress-ring { top: 22px; left: 24px; width: 24px; height: 24px; }
 }
 
-/* entries reached from the schematic land below the strip */
-.pp-row, .pp-section, .pp-map-section { scroll-margin-top: 110px; }
+/* entries reached from the schematic land a little below the top */
+.pp-row, .pp-section, .pp-map-section { scroll-margin-top: 40px; }
 
 /* a paper still being written: WIP, unboxed, in the top right of its entry */
 .entry-text { position: relative; }
@@ -947,4 +936,15 @@ body.corners-on-band .progress-ring { color: var(--band-ink); }
   font-weight: 500;
   letter-spacing: 0.12em;
   line-height: 1;
+}
+
+/* a note inside a button, in the serif's italic */
+.btn-note {
+  margin-left: 6px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 16px;
+  letter-spacing: 0;
+  text-transform: none;
 }
