@@ -585,10 +585,24 @@ html.hero-in .pp-hero-feature { animation-delay: 0.5s; }
 }
 
 .pp-author-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 14px 20px;
+  align-items: center;
   margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pp-author-links li { display: contents; }
+
+.pp-author-links .btn { justify-self: stretch; text-align: center; }
+
+.pp-author-link-desc {
+  font-family: var(--mono-caps);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .btn-light {
