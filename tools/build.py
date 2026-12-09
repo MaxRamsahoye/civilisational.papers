@@ -42,7 +42,7 @@ SECTIONS = [
         ("third-attractor", "https://globalmaximum.substack.com/p/still-in-search-of-the-third-attractor",
          "Still in Search of the Third Attractor?",
          "(Democratic, Decentralised, Defensive) Dystopia-resistant Surveillance System Design as a Missing Socio-Technical Project",
-         None, "#f1e8f3", "#6b2160"),
+         "Navigating between the attractor states of catastrophe and dystopia – surveying structured transparency, active shields and verifiable compute as routes to a third, and the unified project still missing to build them.", "#f1e8f3", "#6b2160"),
     ]),
     ("civilisational-mechanics", "Civilisational Mechanics", [
         ("capitalist-self-destruction", "world.systems",
