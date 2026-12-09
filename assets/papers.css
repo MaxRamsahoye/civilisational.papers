@@ -518,7 +518,7 @@ html.hero-in .pp-hero-feature { animation-delay: 0.5s; }
 /* ---------- the author: a midnight band at the end of the page ---------- */
 
 .pp-author {
-  padding: 128px 0 220px;
+  padding: 128px 0 128px;
   background: var(--band-bg);
   color: var(--band-ink);
   --canvas-ink: var(--band-ink);
@@ -707,7 +707,7 @@ html.hero-in .pp-hero-feature { animation-delay: 0.5s; }
 }
 
 @media (max-width: 860px) {
-  .pp-author { padding: 88px 0 140px; }
+  .pp-author { padding: 88px 0 88px; }
   .pp-author-lede { font-size: 23px; }
   .pp-areas > div { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
   :root { --wrap: calc(100vw - 48px); }
