@@ -18,6 +18,21 @@
       if ((t || sys) === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
     } catch (e) {}
   </script>
+  <script>
+    // a refresh opens the page at the top, wherever it was left: the browser
+    // does not restore the scroll position, and an #anchor is dropped
+    try {
+      var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      if (nav && nav.type === 'reload') {
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+        window.scrollTo(0, 0);
+        addEventListener('load', function () { window.scrollTo(0, 0); });
+      } else if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'auto';
+      }
+    } catch (e) {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,500&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
