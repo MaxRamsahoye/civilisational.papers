@@ -203,6 +203,39 @@ def cover(p, cls=""):
             </span></div>'''
 
 
+def _rgb(h):
+    h = h.lstrip("#")
+    return [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+
+
+def _hex(c):
+    return "#" + "".join(f"{round(max(0, min(1, v)) * 255):02x}" for v in c)
+
+
+def _lum(c):
+    f = lambda v: v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
+    r, g, b = map(f, c)
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def _sat(c):
+    return max(c) - min(c)
+
+
+def accent_style(p):
+    """The paper's own colour (the more saturated of its cover colours), made
+    readable on white (--accent) and on black (--accent-d)."""
+    if not p["bg"]:
+        return ""
+    c = max((_rgb(p["bg"]), _rgb(p["ink"])), key=_sat)
+    light, dark = c, c
+    while (1.05) / (_lum(light) + 0.05) < 4.5:
+        light = [v * 0.94 for v in light]
+    while (_lum(dark) + 0.05) / 0.05 < 7:
+        dark = [v + (1 - v) * 0.08 for v in dark]
+    return f' style="--accent:{_hex(light)};--accent-d:{_hex(dark)}"'
+
+
 def label(p):
     return f'<p class="pp-label">{p["cat"]}</p>'
 
@@ -225,7 +258,7 @@ def build_papers(path="index.html", root=""):
     by_slug = {p["slug"]: p for p in all_p}
     f = by_slug[FEATURED]
 
-    featured = f'''<a class="feature" href="{f["url"]}">
+    featured = f'''<a class="feature" href="{f["url"]}"{accent_style(f)}>
           {cover(f, "cover-lg")}
           <span class="feature-label">Featured paper</span>
           <span class="feature-title">{f["title"]} <span class="arrow">→</span></span>
@@ -234,7 +267,7 @@ def build_papers(path="index.html", root=""):
     start = []
     for slug in START_WITH:
         p = by_slug[slug]
-        start.append(f'''        <article class="start-item">
+        start.append(f'''        <article class="start-item"{accent_style(p)}>
           <a class="cover-link" href="{p["url"]}" tabindex="-1">{cover(p, "cover-sm")}</a>
           <div>
             {label(p)}
@@ -255,7 +288,7 @@ def build_papers(path="index.html", root=""):
             c = cover(p, "cover-sm")
             if p["url"]:
                 c = f'<a class="cover-link" href="{p["url"]}" tabindex="-1">{c}</a>'
-            rows.append(f'''          <li class="pp-row reveal" id="{p["slug"]}">
+            rows.append(f'''          <li class="pp-row reveal" id="{p["slug"]}"{accent_style(p)}>
             {c}
             <div>
               <h3 class="pp-title">{title}</h3>
@@ -277,7 +310,7 @@ def build_papers(path="index.html", root=""):
     for si, (sid, name, items) in enumerate(SECTIONS):
         ps = [p for p in all_p if p["sid"] == sid]
         tiles = "\n".join(
-            f'''            <li><a href="#{p["slug"]}">{cover(p, "cover-xs")}<span>{p["title"]}</span></a></li>'''
+            f'''            <li{accent_style(p)}><a href="#{p["slug"]}">{cover(p, "cover-xs")}<span>{p["title"]}</span></a></li>'''
             for p in ps)
         cols.append(f'''        <div class="map-col map-{sid}">
           <h3 class="map-name">{name}</h3>

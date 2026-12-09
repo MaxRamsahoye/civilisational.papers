@@ -725,3 +725,36 @@ html.hero-in .pp-hero-feature { animation-delay: 0.5s; }
 @media (max-width: 560px) {
   .pp-map { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ---------- under the pointer, a paper takes its own colour ---------- */
+
+[style*="--accent"] { --hover: var(--accent); }
+html[data-theme="dark"] [style*="--accent"] { --hover: var(--accent-d); }
+
+.pp-row .pp-title a,
+.start-item .pp-title a,
+.pp-row .btn-outline,
+.start-item .btn-outline {
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.pp-row:hover .pp-title a,
+.start-item:hover .pp-title a,
+.pp-row:hover .pp-domain-link,
+.feature:hover .feature-title,
+.map-tiles li:hover a span {
+  color: var(--hover, var(--link-blue));
+}
+
+.pp-row:hover .btn-outline,
+.start-item:hover .btn-outline {
+  border-color: var(--hover, var(--canvas-ink));
+  color: var(--hover, var(--canvas-ink));
+}
+
+.pp-row .btn-outline:hover,
+.start-item .btn-outline:hover {
+  background: var(--hover, var(--canvas-ink));
+  border-color: var(--hover, var(--canvas-ink));
+  color: var(--canvas-bg);
+}
