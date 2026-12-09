@@ -80,6 +80,9 @@ SECTIONS = [
 FEATURED = "capitalist-self-destruction"
 START_WITH = ["civilisation-research-paradigm", "metacrisis"]
 
+# papers still being written: marked WIP beside their Read button
+WIP = {"civilisation-research-paradigm", "metacrisis", "technological-transitions"}
+
 NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"]
 WORDS = {1: "One paper", 2: "Two papers", 3: "Three papers", 4: "Four papers"}
 ARROW = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9 L9 3 M4 3 H9 V8"/></svg>'
@@ -262,7 +265,8 @@ def read_links(p):
     if not p["url"]:
         note = "Forthcoming" if p["forthcoming"] else "Site in preparation"
         return f'<p class="pp-actions"><span class="tag">{note}</span></p>'
-    return (f'<p class="pp-actions"><a class="btn btn-outline" href="{p["url"]}">Read</a>'
+    wip = '<span class="tag tag-wip">WIP</span>' if p["slug"] in WIP else ""
+    return (f'<p class="pp-actions"><a class="btn btn-outline" href="{p["url"]}">Read</a>{wip}'
             f'<span class="pp-domain">{p["repo"]}</span></p>')
 
 
