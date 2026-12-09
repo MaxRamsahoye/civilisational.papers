@@ -401,8 +401,9 @@ html.hero-in .pp-hero-feature { animation-delay: 0.5s; }
 /* the commentary: a section on each cluster, above the lists */
 .ls-commentary {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 72px;
   row-gap: 40px;
-  max-width: 820px;
   margin-top: 56px;
 }
 
@@ -417,7 +418,7 @@ html.hero-in .pp-hero-feature { animation-delay: 0.5s; }
 
 .ls-note p {
   margin: 0;
-  font-size: 21px;
+  font-size: 19px;
   line-height: 1.5;
 }
 
@@ -467,7 +468,8 @@ html.hero-in .pp-hero-feature { animation-delay: 0.5s; }
 .ls-list cite { font-style: italic; }
 
 @media (max-width: 960px) {
-  .ls-clusters { grid-template-columns: minmax(0, 1fr); row-gap: 56px; }
+  .ls-clusters,
+  .ls-commentary { grid-template-columns: minmax(0, 1fr); row-gap: 56px; }
 }
 
 @media (max-width: 600px) {
