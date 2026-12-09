@@ -389,6 +389,8 @@ html.hero-in .pp-hero-feature { animation-delay: 0.5s; }
 /* ---------- research positioning: the landscape the papers sit in ---------- */
 
 /* a page of its own, a whole screen high, the content centred in it */
+.pp-landscape[hidden] { display: none; }
+
 .pp-landscape {
   display: flex;
   flex-direction: column;
