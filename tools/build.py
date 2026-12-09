@@ -7,6 +7,7 @@ tools/papers.template.html, and v1/index.html (the first design, the
 catalogue, kept but not linked) from tools/index.template.html.
 To add a paper: add it to SECTIONS (and its mark to marks/), then run this.
 """
+import hashlib
 import html
 import re
 import os
@@ -126,8 +127,15 @@ def write(path, text):
 
 
 def template(name):
+    """A page template, its stylesheets and script stamped with a hash of
+    their contents, so browsers fetch them afresh whenever they change."""
     with open(os.path.join(ROOT, "tools", name)) as f:
-        return f.read()
+        page = f.read()
+    for asset in ("site.css", "papers.css", "site.js"):
+        with open(os.path.join(ROOT, "assets", asset), "rb") as a:
+            v = hashlib.sha1(a.read()).hexdigest()[:8]
+        page = page.replace("assets/" + asset + '"', "assets/" + asset + "?v=" + v + '"')
+    return page
 
 
 # ---------- index.html: the catalogue ----------
