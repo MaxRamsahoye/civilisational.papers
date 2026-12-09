@@ -8,6 +8,7 @@ catalogue, kept but not linked) from tools/index.template.html.
 To add a paper: add it to SECTIONS (and its mark to marks/), then run this.
 """
 import html
+import re
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -40,7 +41,7 @@ SECTIONS = [
          "Foundational conceptual engineering – deconfusion, differentiation, decomposition – of the metacrisis frame.",
          "#a50e2d", "#fbf1ea"),
         ("third-attractor", "https://globalmaximum.substack.com/p/still-in-search-of-the-third-attractor",
-         "Still in Search of the Third Attractor?",
+         "Still <em>In Search of the Third Attractor</em>?",
          "Human Capability Control &amp; Value Alignment",
          "Literature review of candidates for a viable world-system that avoids both decentralised destruction and centralised control: from dystopia-resistant surveillance system design to a new economics aligned across multiple scales.", "#d9352b", "#fff3ea"),
         ("capital-ai", "capital.ai",
@@ -87,7 +88,7 @@ ARROW = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width
 
 
 def plain(s):
-    return html.escape(html.unescape(s))
+    return html.escape(html.unescape(re.sub(r"<[^>]+>", "", s)))
 
 
 def title_html(t, sub):
