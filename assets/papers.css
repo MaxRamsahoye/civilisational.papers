@@ -180,8 +180,21 @@ a:hover > .cover:not(.cover-blank),
   transition: transform 0.3s ease;
 }
 
-.scroll-down svg { width: 32px; height: 32px; }
-.scroll-down:hover { transform: translateY(3px); }
+.scroll-down svg {
+  width: 32px;
+  height: 32px;
+  animation: arrow-nudge 2.4s ease-in-out infinite;
+}
+
+/* a slow downward nudge inviting the scroll, as the articles' arrows have */
+@keyframes arrow-nudge {
+  0%, 55%, 100% { transform: translateY(0); }
+  25% { transform: translateY(6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-down svg { animation: none; }
+}
 
 
 
