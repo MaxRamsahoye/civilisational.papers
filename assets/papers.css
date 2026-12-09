@@ -758,3 +758,59 @@ html[data-theme="dark"] [style*="--accent"] { --hover: var(--accent-d); }
   border-color: var(--hover, var(--canvas-ink));
   color: var(--canvas-bg);
 }
+
+/* ---------- reading progress along the right edge, in place of the
+   browser's scrollbar (which the page hides), and the up arrow ---------- */
+
+html.hide-scrollbar { scrollbar-width: none; }
+html.hide-scrollbar::-webkit-scrollbar { display: none; }
+
+.progress-edge {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 4px;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  z-index: 40;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.1);
+  /* inverts what lies beneath: black on the page, light over the band */
+  mix-blend-mode: difference;
+}
+
+.progress-edge-fill {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+.scroll-top-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 37px;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--canvas-ink);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, color 0.3s ease;
+  z-index: 42;
+}
+
+.scroll-top-btn.visible { opacity: 1; pointer-events: auto; }
+.scroll-top-btn.over-band { color: var(--band-ink); }
+.scroll-top-btn svg { width: 32px; height: 32px; }
+
+@media (max-width: 600px) {
+  .scroll-top-btn { right: 21px; }
+}

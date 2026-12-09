@@ -93,4 +93,30 @@
       el.querySelectorAll && el.querySelectorAll('.reveal').forEach(function (x) { x.classList.add('in'); });
     }
   }
+
+  /* ---------- reading progress along the right edge, and the up arrow ---------- */
+
+  var edgeFill = document.querySelector('.progress-edge-fill');
+  var upBtn = document.querySelector('.scroll-top-btn');
+  var band = document.querySelector('.pp-author');
+  if (edgeFill || upBtn) {
+    var onScroll = function () {
+      var doc = document.documentElement;
+      var top = doc.scrollTop || document.body.scrollTop;
+      var scrollable = doc.scrollHeight - doc.clientHeight;
+      var pct = scrollable > 0 ? Math.min(1, Math.max(0, top / scrollable)) : 0;
+      if (edgeFill) edgeFill.style.transform = 'scaleY(' + pct + ')';
+      if (upBtn) {
+        upBtn.classList.toggle('visible', top > window.innerHeight * 0.8);
+        var b = upBtn.getBoundingClientRect();
+        upBtn.classList.toggle('over-band', !!band && band.getBoundingClientRect().top < b.top + b.height / 2);
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    onScroll();
+  }
+  if (upBtn) upBtn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 })();
