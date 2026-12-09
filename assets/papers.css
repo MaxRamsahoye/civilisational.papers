@@ -865,3 +865,69 @@ html.hide-scrollbar::-webkit-scrollbar { display: none; }
 @media (max-width: 600px) {
   .scroll-top-btn { right: 21px; }
 }
+
+/* ---------- from All papers down: the site's name in the top right
+   corner and a reading-progress ring in the top left ---------- */
+
+.fixed-bar,
+.fixed-title,
+.progress-ring {
+  position: fixed;
+  z-index: 40;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease, color 0.3s ease, background-color 0.3s ease;
+}
+
+/* a strip of the page's colour behind them, so the content passes under */
+.fixed-bar {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 86px;
+  z-index: 39;
+  background: var(--canvas-bg);
+}
+
+.fixed-title {
+  top: 34px;
+  right: 40px;
+  font-family: var(--mono-caps);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--canvas-ink);
+  text-decoration: none;
+}
+
+.progress-ring {
+  top: 29px;
+  left: 40px;
+  width: 28px;
+  height: 28px;
+  transform: rotate(-90deg);
+  color: var(--canvas-ink);
+}
+
+.progress-ring circle { fill: none; stroke-width: 2.5; }
+.progress-ring-track { stroke: currentColor; opacity: 0.15; }
+.progress-ring-fill { stroke: currentColor; }
+
+body.past-all .fixed-bar,
+body.past-all .fixed-title,
+body.past-all .progress-ring { opacity: 1; }
+body.corners-on-band .fixed-bar { background: var(--band-bg); }
+body.past-all .fixed-title { pointer-events: auto; }
+
+body.corners-on-band .fixed-title,
+body.corners-on-band .progress-ring { color: var(--band-ink); }
+
+@media (max-width: 600px) {
+  .fixed-bar { height: 68px; }
+  .fixed-title { top: 26px; right: 24px; font-size: 12px; }
+  .progress-ring { top: 22px; left: 24px; width: 24px; height: 24px; }
+}
+
+/* entries reached from the schematic land below the strip */
+.pp-row, .pp-section, .pp-map-section { scroll-margin-top: 110px; }

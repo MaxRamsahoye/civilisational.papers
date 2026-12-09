@@ -116,6 +116,28 @@
     window.addEventListener('resize', onScroll);
     onScroll();
   }
+  // from All papers down: the site's name top right and the progress ring
+  // top left, counting from the top of All papers to the end of the page
+  var allSec = document.getElementById('all');
+  var ringFill = document.querySelector('.progress-ring-fill');
+  if (allSec && ringFill) {
+    var LEN = 2 * Math.PI * ringFill.r.baseVal.value;
+    ringFill.style.strokeDasharray = LEN + ' ' + LEN;
+    var onRing = function () {
+      var doc = document.documentElement;
+      var top = doc.scrollTop || document.body.scrollTop;
+      var start = allSec.getBoundingClientRect().top + top;
+      var end = doc.scrollHeight - doc.clientHeight;
+      var pct = end > start ? Math.min(1, Math.max(0, (top - start) / (end - start))) : 0;
+      ringFill.style.strokeDashoffset = LEN * (1 - pct);
+      document.body.classList.toggle('past-all', top >= start - 1);
+      document.body.classList.toggle('corners-on-band', !!band && band.getBoundingClientRect().top < 60);
+    };
+    window.addEventListener('scroll', onRing, { passive: true });
+    window.addEventListener('resize', onRing);
+    onRing();
+  }
+
   if (upBtn) upBtn.addEventListener('click', function () {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
