@@ -388,7 +388,15 @@ html.hero-in .pp-hero-feature { animation-delay: 0.5s; }
 
 /* ---------- research positioning: the landscape the papers sit in ---------- */
 
-.pp-landscape { padding: 120px 0 136px; }
+/* a page of its own, a whole screen high, the content centred in it */
+.pp-landscape {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 120px 0 136px;
+}
 
 /* the commentary: a section on each cluster, above the lists */
 .ls-commentary {
