@@ -9,6 +9,7 @@
 
 html[data-theme="dark"] {
   --sepia: #141414;
+  --band-bg: #141414;
 }
 
 .pp-wrap {
@@ -1029,4 +1030,11 @@ body.corners-on-band .progress-ring { color: var(--band-ink); }
 
 @media (prefers-reduced-motion: reduce) {
   .pp-map::before, .map-col, .map-col::before, .map-col::after { transition: none !important; }
+}
+
+/* in the dark theme the band is grey; the loader's top sheet keeps the midnight
+   blue so it still shows against the black */
+html[data-theme="dark"] .loader.loader-complete .sheet:nth-child(3) {
+  background: #0d1330;
+  border-color: #0d1330;
 }
