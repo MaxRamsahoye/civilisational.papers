@@ -931,3 +931,19 @@ body.corners-on-band .progress-ring { color: var(--band-ink); }
 
 /* entries reached from the schematic land below the strip */
 .pp-row, .pp-section, .pp-map-section { scroll-margin-top: 110px; }
+
+/* a paper still being written: WIP, unboxed, in the top right of its entry */
+.entry-text { position: relative; }
+.pp-row .entry-text:has(.wip) .pp-title,
+.entry-text:has(.wip) .pp-label { padding-right: 64px; }
+
+.wip {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-family: var(--mono-caps);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1;
+}

@@ -82,7 +82,7 @@ START_WITH = ["civilisation-research-paradigm", "metacrisis"]
 # covers that change background in the dark theme
 DARK_BG = {"capitalist-self-destruction": "#ffffff"}
 
-# papers still being written: marked WIP beside their Read button
+# papers still being written: marked WIP in the top right of their entry
 WIP = {"civilisation-research-paradigm", "metacrisis", "technological-transitions"}
 
 NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"]
@@ -257,6 +257,10 @@ def accent_style(p):
     return f' style="--accent:{_hex(light)};--accent-d:{_hex(dark)}"'
 
 
+def wip(p):
+    return '<span class="wip">WIP</span>' if p["slug"] in WIP else ""
+
+
 def label(p):
     return f'<p class="pp-label">{p["cat"]}</p>'
 
@@ -268,8 +272,7 @@ def read_links(p):
     if not p["url"]:
         note = "Forthcoming" if p["forthcoming"] else "Site in preparation"
         return f'<p class="pp-actions"><span class="tag">{note}</span></p>'
-    wip = '<span class="tag tag-wip">WIP</span>' if p["slug"] in WIP else ""
-    return (f'<p class="pp-actions"><a class="btn btn-outline" href="{p["url"]}">Read</a>{wip}'
+    return (f'<p class="pp-actions"><a class="btn btn-outline" href="{p["url"]}">Read</a>'
             f'<span class="pp-domain">{p["repo"]}</span></p>')
 
 
@@ -291,7 +294,7 @@ def build_papers(path="index.html", root=""):
         p = by_slug[slug]
         start.append(f'''        <article class="start-item"{accent_style(p)}>
           <a class="cover-link" href="{p["url"]}" tabindex="-1">{cover(p, "cover-sm")}</a>
-          <div>
+          <div class="entry-text">{wip(p)}
             {label(p)}
             <h3 class="pp-title"><a href="{p["url"]}">{title_html(p["title"], p["sub"])}</a></h3>
             <p class="pp-desc">{p["desc"]}</p>
@@ -312,7 +315,7 @@ def build_papers(path="index.html", root=""):
                 c = f'<a class="cover-link" href="{p["url"]}" tabindex="-1">{c}</a>'
             rows.append(f'''          <li class="pp-row reveal" id="{p["slug"]}"{accent_style(p)}>
             {c}
-            <div>
+            <div class="entry-text">{wip(p)}
               <h3 class="pp-title">{title}</h3>
               {desc}
               {read_links(p)}
