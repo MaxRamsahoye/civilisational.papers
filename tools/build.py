@@ -79,6 +79,9 @@ SECTIONS = [
 FEATURED = "capitalist-self-destruction"
 START_WITH = ["civilisation-research-paradigm", "metacrisis"]
 
+# covers that change background in the dark theme
+DARK_BG = {"capitalist-self-destruction": "#ffffff"}
+
 # papers still being written: marked WIP beside their Read button
 WIP = {"civilisation-research-paradigm", "metacrisis", "technological-transitions"}
 
@@ -213,7 +216,8 @@ def cover(p, cls=""):
               <span class="cv-head"><span class="cv-note">{note}</span></span>
             </span></div>'''
     sub = f'<span class="cv-sub">{p["sub"]}</span>' if p["sub"] else ""
-    return f'''<div class="cover {cls}" style="--cv-bg:{p["bg"]};--cv-ink:{p["ink"]}" aria-hidden="true"><span class="cv-in">
+    dark = f';--cv-bg-d:{DARK_BG[p["slug"]]}' if p["slug"] in DARK_BG else ""
+    return f'''<div class="cover {cls}" style="--cv-bg:{p["bg"]};--cv-ink:{p["ink"]}{dark}" aria-hidden="true"><span class="cv-in">
               <span class="cv-corner">Civilisational</span>
               <span class="cv-head"><span class="cv-title">{p["title"]}</span>
               {sub}</span>

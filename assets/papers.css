@@ -65,6 +65,9 @@ html[data-theme="dark"] {
   transition: transform 0.35s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.35s ease;
 }
 
+/* a few covers change background in the dark theme */
+html[data-theme="dark"] .cover { background: var(--cv-bg-d, var(--cv-bg)); }
+
 /* the cover's contents, sized to the cover (its width is the container) */
 .cv-in {
   position: absolute;
