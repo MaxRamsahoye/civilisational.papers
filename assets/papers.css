@@ -1031,7 +1031,7 @@ html.hide-scrollbar::-webkit-scrollbar { display: none; }
   top: 32px;
   right: 40px;
   font-family: var(--mono-caps);
-  font-size: 18px;
+  font-size: 20px;
   line-height: 1.15;
   text-align: right;
   /* the tracking after each line's last letter would push the lines off
@@ -1065,7 +1065,7 @@ body.corners-on-band .fixed-title,
 body.corners-on-band .progress-ring { color: var(--band-ink); }
 
 @media (max-width: 600px) {
-  .fixed-title { top: 28px; right: 24px; font-size: 16px; }
+  .fixed-title { top: 28px; right: 24px; font-size: 17.5px; }
   .progress-ring { top: 22px; left: 24px; width: 24px; height: 24px; }
 }
 
