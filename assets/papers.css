@@ -545,8 +545,14 @@ html.hero-in .pp-hero-feature { animation-delay: 0.5s; }
   line-height: 1.25;
 }
 
-/* in the schematic, only the cover moves under the pointer */
+/* in the schematic, under the pointer the cover lifts and the title
+   beside it is underlined */
 .map-tiles a:hover .cover { transform: translateY(-3px); }
+.map-tiles a:hover > span {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
 
 .cover-xs { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1), 0 4px 10px -4px rgba(0, 0, 0, 0.3); }
 
