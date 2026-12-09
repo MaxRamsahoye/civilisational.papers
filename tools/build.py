@@ -43,7 +43,7 @@ SECTIONS = [
         ("third-attractor", "https://globalmaximum.substack.com/p/still-in-search-of-the-third-attractor",
          "Still <em>In Search of the Third Attractor</em>?",
          "Human Capability Control &amp; Value Alignment",
-         "Literature review of candidates for a viable world-system that avoids both decentralised destruction and centralised control: from dystopia-resistant surveillance system design to a new economics aligned across multiple scales.", "#d9352b", "#fff3ea"),
+         "Literature review of candidates for a viable world-system that avoids both decentralised destruction and centralised control: from dystopia-resistant surveillance system design to a new economics aligning all agents across all scales.", "#d9352b", "#fff3ea"),
         ("capital-ai", "capital.ai",
          "The Capital-AI", "Capitalism as an Unaligned Artificial Superintelligence",
          "A critical cybernetic theory-fiction of techno-capital acceleration.",
