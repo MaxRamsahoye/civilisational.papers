@@ -527,17 +527,21 @@ html.hero-in .pp-hero-feature { animation-delay: 0.5s; }
   --selection-bg: rgba(180, 205, 235, 0.35);
 }
 
+/* two rows: the name, links and email; then the description beside the four areas */
 .pp-author-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 72px;
+}
+
+.pp-author-body {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   column-gap: 72px;
+  align-items: start;
 }
 
-.pp-author-head {
-  position: sticky;
-  top: 40px;
-  align-self: start;
-}
+.pp-author-body .pp-areas { margin-top: 0; }
 
 .pp-author-role {
   margin: 18px 0 0;
@@ -695,8 +699,8 @@ html.hero-in .pp-hero-feature { animation-delay: 0.5s; }
 }
 
 @media (max-width: 960px) {
-  .pp-author-inner { grid-template-columns: minmax(0, 1fr); row-gap: 48px; }
-  .pp-author-head { position: static; }
+  .pp-author-inner { row-gap: 48px; }
+  .pp-author-body { grid-template-columns: minmax(0, 1fr); row-gap: 48px; }
   .pp-hero {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 72px;
