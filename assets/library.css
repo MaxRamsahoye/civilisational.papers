@@ -152,7 +152,7 @@ body.lib {
 .lib-timer {
   position: relative;
   width: 96px;
-  height: 1px;
+  height: 3px;
   margin-left: 10px;
   background: var(--rule);
 }
@@ -216,12 +216,13 @@ body.lib {
   transform-style: preserve-3d;
 }
 
-/* the note: a hairline the width of the group, its number and name below */
+/* the note: a hairline the width of the group, its number and name below on
+   one line; a long name widens its group, the books keeping to the left */
 .lib-note {
   display: flex;
   gap: 10px;
-  width: 0;
   min-width: 100%;
+  white-space: nowrap;
   margin: 22px 0 0;
   padding-top: 10px;
   border-top: 1px solid var(--canvas-ink);
@@ -243,7 +244,7 @@ body.lib {
 .lib-item {
   position: relative;
   flex: 0 0 auto;
-  width: calc(var(--book-w) * 0.54);
+  width: calc(var(--book-w) * 0.6);
   transform-style: preserve-3d;
   pointer-events: none;
 }
@@ -268,7 +269,7 @@ body.lib {
   pointer-events: auto;
   transform-style: preserve-3d;
   transform-origin: 0 100%;
-  transform: perspective(var(--persp)) translateY(0) rotateY(62deg);
+  transform: perspective(var(--persp)) translateY(0) rotateY(55deg);
   transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.4s ease;
 }
 
@@ -321,7 +322,7 @@ html[data-theme="dark"] .lib-book:not(.is-blank) .cover { background: var(--cv-b
 /* pointing at a paper turns it a little towards you and lifts it */
 .lib-book:hover,
 .lib-book:focus-visible {
-  transform: perspective(var(--persp)) translateY(-14px) rotateY(40deg);
+  transform: perspective(var(--persp)) translateY(-14px) rotateY(34deg);
   outline: none;
 }
 
@@ -329,7 +330,7 @@ html[data-theme="dark"] .lib-book:not(.is-blank) .cover { background: var(--cv-b
 
 /* the paper that is off the shelf leaves only its outline behind */
 .lib-book.is-out {
-  transform: perspective(var(--persp)) translateY(-6px) rotateY(62deg);
+  transform: perspective(var(--persp)) translateY(-6px) rotateY(55deg);
 }
 
 .lib-book.is-out > * { visibility: hidden; }
@@ -387,4 +388,28 @@ html[data-theme="dark"] .lib-book:not(.is-blank) .cover { background: var(--cv-b
 
 @media (prefers-reduced-motion: reduce) {
   .lib-book, .lib-entry > * { transition: none; }
+}
+
+/* ---------- under the pointer, the paper takes its own colour, as on the main page ---------- */
+
+.lib-title,
+.lib-entry .pp-domain,
+.lib-entry .btn-outline {
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.lib-stage:hover .lib-entry .lib-title,
+.lib-stage:hover .lib-entry .pp-domain {
+  color: var(--hover, var(--canvas-ink));
+}
+
+.lib-stage:hover .lib-entry .btn-outline {
+  border-color: var(--hover, var(--canvas-ink));
+  color: var(--hover, var(--canvas-ink));
+}
+
+.lib-entry .btn-outline:hover {
+  background: var(--hover, var(--canvas-ink));
+  border-color: var(--hover, var(--canvas-ink));
+  color: var(--canvas-bg);
 }

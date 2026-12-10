@@ -60,11 +60,11 @@ SECTIONS = [
          "The civilisation-wide diffusion of a new tech stack is not predetermined by competitive pressures, but is <em>enacted</em> by the power-elite’s response to them.",
          "#e7ebf6", "#1f357f"),
         ("fundamental-conflict-theory", "forthcoming:fundamentalconflict.global",
-         "Fundamental Conflict Theory", "Generative Conditions of Multi-Polar Dynamics", None, None, None),
+         "Fundamental Conflict Theory", "Generative Conditions of Multi-Polar Dynamics", None, "#1d2a3a", "#f2c14e"),
     ]),
     ("civilisation-design", "Civilisation Design &amp; Transition", [
         ("pax-machina", "forthcoming:historybeginsagain.ai",
-         "History Begins Again!", None, None, None, None),
+         "History Begins Again!", None, None, "#f2c230", "#1a1a1a"),
         ("meta-utopia", "mechanicsofmetautopia.ai",
          "The Mechanics of Meta-Utopia?", "Civilisation Design for Desirable Multi-Cultural Equilibria",
          "Revisiting the libertarian political philosophy of <em>Anarchy, State and Utopia</em> in light of post-AGI cultural dynamics, defensive accelerationism and pluralistic alignment.",
@@ -266,6 +266,10 @@ def accent_style(p):
 
 
 def wip(p):
+    """A label in the entry's top right corner: a work in progress, or a
+    paper still to come."""
+    if p["forthcoming"]:
+        return '<span class="wip">Forthcoming</span>'
     return '<span class="wip">WIP</span>' if p["slug"] in WIP else ""
 
 
@@ -275,7 +279,7 @@ def label(p):
 
 def read_links(p):
     if p["forthcoming"] and p["url"]:
-        return (f'<p class="pp-actions"><span class="tag">Forthcoming</span>'
+        return (f'<p class="pp-actions">'
                 f'<a class="pp-domain pp-domain-link" href="{p["url"]}">{p["repo"]}</a></p>')
     if not p["url"]:
         note = "Forthcoming" if p["forthcoming"] else "Site in preparation"
@@ -392,12 +396,12 @@ def build_library(path="library/index.html", root="../"):
           </button>
         </li>''')
         sub = f'<p class="lib-sub">{p["sub"]}</p>' if p["sub"] else ""
-        desc = p["desc"] or ("Forthcoming." if p["forthcoming"] else "In preparation.")
+        desc = p["desc"] or ("" if p["forthcoming"] else "In preparation.")
         entries.append(f'''        <article class="lib-entry" data-i="{i}"{accent_style(p)}{"" if i == 0 else " hidden"}>
           {wip(p)}<p class="pp-label">{p["cat"]}</p>
           <h2 class="lib-title">{p["title"]}</h2>
           {sub}
-          <p class="lib-desc">{desc}</p>
+          {f'<p class="lib-desc">{desc}</p>' if desc else ""}
           {read_links(p)}
         </article>''')
     # the books in their categories, each group annotated underneath
