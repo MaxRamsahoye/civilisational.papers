@@ -64,7 +64,12 @@ SECTIONS = [
     ]),
     ("civilisation-design", "Civilisation Design &amp; Transition", [
         ("pax-machina", "forthcoming:historybeginsagain.ai",
-         "History Begins Again!", None, None, "#0e5a5a", "#e9f6f1"),
+         "History Begins Again!", None,
+         "Since Fukuyama’s declaration of ‘the end of history’, it has been widely assumed that a "
+         "civilisation coordinated by parliaments and markets would constitute ‘the best of all possible "
+         "world-systems’. As we enter the ‘age of AGI’ however, fundamentally new forms of decision-making "
+         "and resource-allocation will become possible, beyond these legacy institutions.",
+         "#0e5a5a", "#e9f6f1"),
         ("meta-utopia", "mechanicsofmetautopia.ai",
          "The Mechanics of Meta-Utopia?", "Civilisation Design for Desirable Multi-Cultural Equilibria",
          "Revisiting the libertarian political philosophy of <em>Anarchy, State and Utopia</em> in light of post-AGI cultural dynamics, defensive accelerationism and pluralistic alignment.",
@@ -81,6 +86,17 @@ FEATURED = "capitalist-self-destruction"
 START_WITH = ["civilisation-research-paradigm", "metacrisis"]
 
 # covers that change background in the dark theme
+# a subtitle for the cover alone, where the paper's own subtitle is already
+# its description in the lists
+COVER_SUB = {
+    "pax-machina": "Since Fukuyama’s declaration of ‘the end of history’, it has been widely assumed that a "
+                   "civilisation coordinated by parliaments and markets would constitute ‘the best of all possible "
+                   "world-systems’. As we enter the ‘age of AGI’ however, fundamentally new forms of decision-making "
+                   "and resource-allocation will become possible, beyond these legacy institutions.",
+    "technological-transitions": "The civilisation-wide diffusion of a new tech stack is not predetermined "
+                                 "by competitive pressures, but is <em>enacted</em> by the power-elite’s response to them",
+}
+
 DARK_BG = {"capitalist-self-destruction": "#ffffff"}
 
 # papers still being written: marked WIP in the top right of their entry
@@ -223,7 +239,8 @@ def cover(p, cls=""):
               <span class="cv-corner">Civilisational</span>
               <span class="cv-head"><span class="cv-note">{note}</span></span>
             </span></div>'''
-    sub = f'<span class="cv-sub">{p["sub"]}</span>' if p["sub"] else ""
+    sub_text = p["sub"] or COVER_SUB.get(p["slug"])
+    sub = f'<span class="cv-sub">{sub_text}</span>' if sub_text else ""
     dark = f';--cv-bg-d:{DARK_BG[p["slug"]]}' if p["slug"] in DARK_BG else ""
     return f'''<div class="cover {cls}" style="--cv-bg:{p["bg"]};--cv-ink:{p["ink"]}{dark}" aria-hidden="true"><span class="cv-in">
               <span class="cv-corner">Civilisational</span>

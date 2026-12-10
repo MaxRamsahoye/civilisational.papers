@@ -133,6 +133,9 @@ html[data-theme="dark"] .map-col.is-lit .cover[style*="--cv-bg-d"] { background:
   text-wrap: balance;
 }
 
+/* emphasis inside the italic subtitle stands upright */
+.cv-sub em { font-style: normal; }
+
 /* a paper still to come: an empty sheet */
 .cover-blank {
   background: var(--canvas-bg);
