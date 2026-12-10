@@ -1065,11 +1065,6 @@ body.past-all .fixed-title { pointer-events: auto; }
 body.corners-on-band .fixed-title,
 body.corners-on-band .progress-ring { color: var(--band-ink); }
 
-@media (max-width: 600px) {
-  .fixed-title { top: 28px; right: 24px; font-size: 19px; }
-  .progress-ring { top: 22px; left: 24px; width: 24px; height: 24px; }
-}
-
 /* entries reached from the schematic land a little below the top */
 .pp-row, .pp-section, .pp-map-section { scroll-margin-top: 40px; }
 
@@ -1148,4 +1143,11 @@ body.corners-on-band .progress-ring { color: var(--band-ink); }
 
 @media (prefers-reduced-motion: reduce) {
   .pp-map::before, .map-col, .map-col::before, .map-col::after { transition: none !important; }
+}
+
+/* on phones and small tablets the margins are too narrow for them: they
+   would sit on the content, so they are left out */
+@media (max-width: 960px) {
+  .fixed-title,
+  .progress-ring { display: none; }
 }
