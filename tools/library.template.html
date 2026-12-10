@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" class="hide-scrollbar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library · The Civilisational Papers</title>
+  <meta name="description" content="The Civilisational Papers on a shelf: every paper by Max Ramsahoye, its title, subtitle and what it argues.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Civilisational Papers">
+  <meta property="og:title" content="Library · The Civilisational Papers">
+  <meta property="og:url" content="https://maxramsahoye.github.io/civilisational.papers/library/">
+  <link rel="icon" href="{{R}}favicon.svg?v=5" type="image/svg+xml" data-light="{{R}}favicon.svg?v=5" data-dark="{{R}}favicon-dark.svg?v=5">
+  <script>
+    try {
+      var sys = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      var t = localStorage.getItem('theme');
+      if (t && localStorage.getItem('themeSystem') !== sys) { t = null; localStorage.removeItem('theme'); }
+      if ((t || sys) === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      // the tab's icon follows the site's theme: black on light, white on dark
+      var ic = document.querySelector('link[rel=icon]');
+      if (ic && (t || sys) === 'dark') ic.href = ic.getAttribute('data-dark');
+    } catch (e) {}
+  </script>
+  <script>
+    // a refresh opens the page at the top, wherever it was left: the browser
+    // does not restore the scroll position, and an #anchor is dropped
+    try {
+      var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      if (nav && nav.type === 'reload') {
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+        window.scrollTo(0, 0);
+        addEventListener('load', function () { window.scrollTo(0, 0); });
+      } else if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'auto';
+      }
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,500&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <link href="{{R}}assets/site.css" rel="stylesheet">
+  <link href="{{R}}assets/papers.css" rel="stylesheet">
+  <link href="{{R}}assets/library.css" rel="stylesheet">
+</head>
+<body class="pp lib">
+  <a class="corner-title" href="{{R}}">The<br>Civilisational<br>Papers</a>
+  {{NAV}}
+  <button class="theme-toggle" type="button" aria-label="Toggle theme (T)">
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+      <circle cx="12" cy="12" r="4.5"/>
+      <line x1="12" y1="2" x2="12" y2="5"/>
+      <line x1="12" y1="19" x2="12" y2="22"/>
+      <line x1="2" y1="12" x2="5" y2="12"/>
+      <line x1="19" y1="12" x2="22" y2="12"/>
+      <line x1="4.5" y1="4.5" x2="6.5" y2="6.5"/>
+      <line x1="17.5" y1="17.5" x2="19.5" y2="19.5"/>
+      <line x1="4.5" y1="19.5" x2="6.5" y2="17.5"/>
+      <line x1="17.5" y1="6.5" x2="19.5" y2="4.5"/>
+    </svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/>
+    </svg>
+  </button>
+
+  <main class="lib-main">
+    <h1 class="visually-hidden">Library</h1>
+    <section class="lib-stage" aria-live="polite">
+      <div class="lib-hold"><div class="lib-slot" aria-hidden="true"></div></div>
+      <div class="lib-detail">
+{{ENTRIES}}
+        <div class="lib-controls">
+          <button class="lib-step lib-prev" type="button" aria-label="Previous paper">
+            <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round"><polygon points="9.078,14 18.922,7.672 15.969,14 18.922,20.328"/></svg>
+          </button>
+          <span class="lib-count"><span class="lib-count-n">01</span> / {{COUNT}}</span>
+          <button class="lib-step lib-next" type="button" aria-label="Next paper">
+            <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round"><polygon points="18.922,14 9.078,7.672 12.031,14 9.078,20.328"/></svg>
+          </button>
+          <span class="lib-timer" aria-hidden="true"><span class="lib-timer-fill"></span></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="lib-shelf" aria-label="The shelf: every paper">
+      <div class="lib-unit">
+        <ol class="lib-row">
+{{BOOKS}}
+        </ol>
+        <div class="lib-plank" aria-hidden="true"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{R}}assets/site.js"></script>
+  <script src="{{R}}assets/library.js"></script>
+</body>
+</html>

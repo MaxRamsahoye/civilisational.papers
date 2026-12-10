@@ -131,7 +131,7 @@ def template(name):
     their contents, so browsers fetch them afresh whenever they change."""
     with open(os.path.join(ROOT, "tools", name)) as f:
         page = f.read()
-    for asset in ("site.css", "papers.css", "site.js"):
+    for asset in ("site.css", "papers.css", "site.js", "library.css", "library.js"):
         with open(os.path.join(ROOT, "assets", asset), "rb") as a:
             v = hashlib.sha1(a.read()).hexdigest()[:8]
         page = page.replace("assets/" + asset + '"', "assets/" + asset + "?v=" + v + '"')
@@ -362,6 +362,47 @@ def build_papers(path="index.html", root=""):
     page = (page.replace("{{FEATURED}}", featured).replace("{{START}}", "\n".join(start))
             .replace("{{ROWS}}", "\n\n".join(sections)).replace("{{MAP}}", "\n".join(cols)).replace("{{MAPCOLS}}", str(len([1 for sid, _, _ in SECTIONS if sid != "early-work"])))
             .replace("{{SITEMAP}}", sitemap).replace("{{COUNT}}", str(len(all_p)))
+            .replace("{{NAV}}", top_nav("papers")).replace("{{R}}", R))
+    write(path, page)
+
+
+def top_nav(here):
+    """The menu at the top of the page: the papers and the library."""
+    links = [("papers", "Papers", "{{R}}" if R else "./"), ("library", "Library", "{{R}}library/")]
+    return ('<nav class="top-nav site-nav" aria-label="Pages">' + "".join(
+        f'<a href="{href}"{' class="is-here" aria-current="page"' if key == here else ""}>{name}</a>'
+        for key, name, href in links) + "</nav>")
+
+
+# ---------- library/index.html: the papers on a shelf ----------
+
+def build_library(path="library/index.html", root="../"):
+    global R
+    R = root
+    all_p = list(papers())
+    books, entries = [], []
+    for i, p in enumerate(all_p):
+        tint = (f' style="--cv-bg:{p["bg"]};--cv-ink:{p["ink"]}'
+                + (f';--cv-bg-d:{DARK_BG[p["slug"]]}' if p["slug"] in DARK_BG else "") + '"') if p["bg"] else ""
+        blank = "" if p["bg"] else " is-blank"
+        books.append(f'''        <li class="lib-item" style="--k:{i}">
+          <button class="lib-book{blank}" type="button" data-i="{i}"{tint} aria-label="{plain(p["title"])}">
+            <span class="lib-spine"></span>
+            {cover(p, "cover-shelf")}
+          </button>
+        </li>''')
+        sub = f'<p class="lib-sub">{p["sub"]}</p>' if p["sub"] else ""
+        desc = p["desc"] or ("Forthcoming." if p["forthcoming"] else "In preparation.")
+        entries.append(f'''        <article class="lib-entry" data-i="{i}"{accent_style(p)}{"" if i == 0 else " hidden"}>
+          {wip(p)}<p class="pp-label">{p["cat"]}</p>
+          <h2 class="lib-title">{p["title"]}</h2>
+          {sub}
+          <p class="lib-desc">{desc}</p>
+          {read_links(p)}
+        </article>''')
+    page = template("library.template.html")
+    page = (page.replace("{{BOOKS}}", "\n".join(books)).replace("{{ENTRIES}}", "\n".join(entries))
+            .replace("{{COUNT}}", f"{len(all_p):02d}").replace("{{NAV}}", top_nav("library"))
             .replace("{{R}}", R))
     write(path, page)
 
@@ -369,3 +410,4 @@ def build_papers(path="index.html", root=""):
 if __name__ == "__main__":
     build_index()
     build_papers()
+    build_library()
