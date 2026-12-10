@@ -30,7 +30,7 @@ body.lib {
 /* under the site's name, top left: whose papers these are */
 .lib-byline {
   position: absolute;
-  top: 116px;
+  top: 128px;
   left: 40px;
   z-index: 10;
   margin: 0;
@@ -45,7 +45,7 @@ body.lib {
 .lib-byline a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 
 @media (max-width: 860px) {
-  .lib-byline { top: 100px; left: 24px; font-size: 19px; }
+  .lib-byline { top: 110px; left: 24px; font-size: 19px; }
 }
 
 /* ---------- the stage: the chosen paper and what it is ---------- */
@@ -401,7 +401,7 @@ html[data-theme="dark"] .lib-book:not(.is-blank) .cover { background: var(--cv-b
     --card-w: min(56vw, 260px);
     height: auto;
     min-height: 100svh;
-    padding-top: 156px;
+    padding-top: 166px;
   }
   .lib-stage {
     grid-template-columns: minmax(0, 1fr);

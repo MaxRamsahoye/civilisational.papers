@@ -64,7 +64,7 @@ SECTIONS = [
     ]),
     ("civilisation-design", "Civilisation Design &amp; Transition", [
         ("pax-machina", "forthcoming:historybeginsagain.ai",
-         "History Begins Again!", None,
+         "History Begins Again!", "The End of ‘the End of History’ in the Age of AGI",
          "Since Fukuyama’s declaration of ‘the end of history’, it has been widely assumed that a "
          "civilisation coordinated by parliaments and markets would constitute ‘the best of all possible "
          "world-systems’. As we enter the ‘age of AGI’ however, fundamentally new forms of decision-making "
@@ -89,10 +89,6 @@ START_WITH = ["civilisation-research-paradigm", "metacrisis"]
 # a subtitle for the cover alone, where the paper's own subtitle is already
 # its description in the lists
 COVER_SUB = {
-    "pax-machina": "Since Fukuyama’s declaration of ‘the end of history’, it has been widely assumed that a "
-                   "civilisation coordinated by parliaments and markets would constitute ‘the best of all possible "
-                   "world-systems’. As we enter the ‘age of AGI’ however, fundamentally new forms of decision-making "
-                   "and resource-allocation will become possible, beyond these legacy institutions.",
     "technological-transitions": "The civilisation-wide diffusion of a new tech stack is not predetermined "
                                  "by competitive pressures, but is <em>enacted</em> by the power-elite’s response to them",
 }
