@@ -82,6 +82,13 @@ body.lib {
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08), 0 30px 60px -24px rgba(0, 0, 0, 0.45);
 }
 
+/* under the pointer it lifts, as the covers do on the main page, along with
+   the colour the stage's text takes */
+.lib-stage:hover .lib-card .cover {
+  transform: translateY(-4px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08), 0 38px 70px -24px rgba(0, 0, 0, 0.5);
+}
+
 .lib-card.is-flying { z-index: 30; position: fixed; inset: auto; }
 
 /* the paper's details, one at a time */
