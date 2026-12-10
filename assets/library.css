@@ -60,10 +60,11 @@ body.lib {
   align-items: center;
 }
 
-/* the card stands on the same line as the controls beside it, so it keeps
-   clear of the byline above whatever the length of the entry */
+/* the card stands in the middle of the stage, beside the entry; the margin
+   above keeps it clear of the byline on short screens */
 .lib-hold {
-  align-self: end;
+  align-self: center;
+  margin-top: clamp(0px, calc(960px - 100vh), 24px);
   position: relative;
   width: var(--card-w);
   aspect-ratio: 3 / 4;
@@ -411,6 +412,7 @@ html[data-theme="dark"] .lib-book:not(.is-blank) .cover { background: var(--cv-b
     justify-items: start;
   }
   .lib-detail { max-width: none; }
+  .lib-hold { margin-top: 0; }
   .lib-entries > .lib-entry { align-self: start; }
   .lib-entry .wip { position: static; display: block; margin-bottom: 14px; }
   .lib-controls { margin-top: 32px; }
