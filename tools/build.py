@@ -64,7 +64,7 @@ SECTIONS = [
     ]),
     ("civilisation-design", "Civilisation Design &amp; Transition", [
         ("pax-machina", "forthcoming:historybeginsagain.ai",
-         "History Begins Again!", None, None, "#f2c230", "#1a1a1a"),
+         "History Begins Again!", None, None, "#0e5a5a", "#e9f6f1"),
         ("meta-utopia", "mechanicsofmetautopia.ai",
          "The Mechanics of Meta-Utopia?", "Civilisation Design for Desirable Multi-Cultural Equilibria",
          "Revisiting the libertarian political philosophy of <em>Anarchy, State and Utopia</em> in light of post-AGI cultural dynamics, defensive accelerationism and pluralistic alignment.",

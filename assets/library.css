@@ -27,6 +27,27 @@ body.lib {
   padding: 118px 0 0;
 }
 
+/* under the site's name, top left: whose papers these are */
+.lib-byline {
+  position: absolute;
+  top: 116px;
+  left: 40px;
+  z-index: 10;
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 21px;
+  line-height: 1.2;
+  color: var(--canvas-ink);
+}
+
+.lib-byline a { color: inherit; text-decoration: none; }
+.lib-byline a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+@media (max-width: 860px) {
+  .lib-byline { top: 100px; left: 24px; font-size: 19px; }
+}
+
 /* ---------- the stage: the chosen paper and what it is ---------- */
 
 .lib-stage {
@@ -373,7 +394,7 @@ html[data-theme="dark"] .lib-book:not(.is-blank) .cover { background: var(--cv-b
     --card-w: min(56vw, 260px);
     height: auto;
     min-height: 100svh;
-    padding-top: 136px;
+    padding-top: 156px;
   }
   .lib-stage {
     grid-template-columns: minmax(0, 1fr);
@@ -381,6 +402,8 @@ html[data-theme="dark"] .lib-book:not(.is-blank) .cover { background: var(--cv-b
     justify-items: start;
   }
   .lib-detail { max-width: none; }
+  .lib-entries > .lib-entry { align-self: start; }
+  .lib-entry .wip { position: static; display: block; margin-bottom: 14px; }
   .lib-controls { margin-top: 32px; }
   .lib-shelf { padding-top: 48px; margin-top: 24px; }
   .lib-unit { margin: 0; padding: 0 24px; }
