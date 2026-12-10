@@ -18,8 +18,8 @@ body.lib {
 }
 
 .lib-main {
-  --book-w: min(8.6vw, 12.4vh, 150px);
-  --card-w: min(25vw, 34vh, 380px);
+  --book-w: min(8.6vw, 11.6vh, 150px);
+  --card-w: min(25vw, 32vh, 380px);
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -51,8 +51,7 @@ body.lib {
 /* ---------- the stage: the chosen paper and what it is ---------- */
 
 .lib-stage {
-  flex: 1 1 auto;
-  min-height: 0;
+  flex: 1 0 auto;
   width: var(--wrap);
   margin: 0 auto;
   display: grid;
@@ -61,7 +60,10 @@ body.lib {
   align-items: center;
 }
 
+/* the card stands on the same line as the controls beside it, so it keeps
+   clear of the byline above whatever the length of the entry */
 .lib-hold {
+  align-self: end;
   position: relative;
   width: var(--card-w);
   aspect-ratio: 3 / 4;
@@ -142,7 +144,7 @@ body.lib {
 
 .lib-desc {
   margin: clamp(16px, 2.6vh, 26px) 0 0;
-  font-size: 20px;
+  font-size: clamp(17px, 2.25vh, 20px);
   line-height: 1.45;
 }
 
@@ -199,7 +201,7 @@ body.lib {
   position: relative;
   flex: 0 0 auto;
   width: 100%;
-  padding: 28px 0 24px;
+  padding: clamp(32px, 5vh, 56px) 0 clamp(32px, 5.6vh, 64px);
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: none;
