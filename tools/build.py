@@ -368,7 +368,7 @@ def build_papers(path="index.html", root=""):
 
 def top_nav(here):
     """The menu at the top of the page: the papers and the library."""
-    links = [("papers", "Papers", "{{R}}" if R else "./"), ("library", "Library", "{{R}}library/")]
+    links = [("papers", "Main", "{{R}}" if R else "./"), ("library", "Library", "{{R}}library/")]
     return ('<nav class="top-nav site-nav" aria-label="Pages">' + "".join(
         f'<a href="{href}"{' class="is-here" aria-current="page"' if key == here else ""}>{name}</a>'
         for key, name, href in links) + "</nav>")
@@ -400,8 +400,21 @@ def build_library(path="library/index.html", root="../"):
           <p class="lib-desc">{desc}</p>
           {read_links(p)}
         </article>''')
+    # the books in their categories, each group annotated underneath
+    groups, g = [], None
+    for p, b in zip(all_p, books):
+        if g is None or g[0] != p["sid"]:
+            g = (p["sid"], p["cat"], [])
+            groups.append(g)
+        g[2].append(b)
+    shelf = "\n".join(f'''        <li class="lib-group" data-g="{sid}">
+          <ol class="lib-books">
+{chr(10).join(bs)}
+          </ol>
+          <p class="lib-note"><span class="lib-note-n">{k + 1:02d}</span><span class="lib-note-name">{cat}</span></p>
+        </li>''' for k, (sid, cat, bs) in enumerate(groups))
     page = template("library.template.html")
-    page = (page.replace("{{BOOKS}}", "\n".join(books)).replace("{{ENTRIES}}", "\n".join(entries))
+    page = (page.replace("{{BOOKS}}", shelf).replace("{{ENTRIES}}", "\n".join(entries))
             .replace("{{COUNT}}", f"{len(all_p):02d}").replace("{{NAV}}", top_nav("library"))
             .replace("{{R}}", R))
     write(path, page)

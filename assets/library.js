@@ -14,7 +14,7 @@
 
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var FLY = 760;          // ms a card takes to travel
-  var CYCLE = 6500;       // ms each paper is shown when cycling
+  var CYCLE = 5000;       // ms each paper is shown when cycling
   var HOLD = 14000;       // ms a paper chosen by hand is held before cycling on
   var EASE = 'cubic-bezier(0.22, 0.7, 0.18, 1)';
   var cur = -1, card = null, detailTimer = null;
@@ -41,7 +41,7 @@
     var to = box(slot);
     var s = from.h / to.h;
     return 'translate(' + (from.x - to.x) + 'px,' + (from.y - to.y) + 'px) scale(' + s + ') ' +
-           'perspective(' + (900 / s) + 'px) rotateY(42deg)';
+           'perspective(' + (books[i].offsetWidth * 7 / s) + 'px) rotateY(48deg)';
   }
 
   function showDetail(i, delay) {
@@ -100,6 +100,8 @@
     // the chosen card leaves the shelf and lands on the stage
     books[i].classList.add('is-out');
     books.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+    var group = books[i].closest('.lib-group');
+    document.querySelectorAll('.lib-group').forEach(function (g) { g.classList.toggle('is-current', g === group); });
     card = makeCard(i);
     card.style.zIndex = 2;
     slot.appendChild(card);

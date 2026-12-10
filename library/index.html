@@ -41,11 +41,11 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,500&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
   <link href="../assets/site.css?v=4e013010" rel="stylesheet">
   <link href="../assets/papers.css?v=28ff7cd2" rel="stylesheet">
-  <link href="../assets/library.css?v=b92a80d6" rel="stylesheet">
+  <link href="../assets/library.css?v=60f7eb06" rel="stylesheet">
 </head>
 <body class="pp lib">
   <a class="corner-title" href="../">The<br>Civilisational<br>Papers</a>
-  <nav class="top-nav site-nav" aria-label="Pages"><a href="../">Papers</a><a href="../library/" class="is-here" aria-current="page">Library</a></nav>
+  <nav class="top-nav site-nav" aria-label="Pages"><a href="../">Main</a><a href="../library/" class="is-here" aria-current="page">Library</a></nav>
   <button class="theme-toggle" type="button" aria-label="Toggle theme (T)">
     <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
       <circle cx="12" cy="12" r="4.5"/>
@@ -68,6 +68,7 @@
     <section class="lib-stage" aria-live="polite">
       <div class="lib-hold"><div class="lib-slot" aria-hidden="true"></div></div>
       <div class="lib-detail">
+        <div class="lib-entries">
         <article class="lib-entry" data-i="0" style="--accent:#0f6239;--accent-d:#6da087">
           <span class="wip">WIP</span><p class="pp-label">Metatheory</p>
           <h2 class="lib-title">The Civilisation Research Paradigm</h2>
@@ -152,6 +153,7 @@
           <p class="lib-desc">A systems-change philosophy enacting the complete redesign of society’s foundational technical and economic infrastructure in alignment with sustainability principles.</p>
           <p class="pp-actions"><a class="btn btn-outline" href="https://maxramsahoye.github.io/infrastructuralgaianism.design/">Read</a><span class="pp-domain">infrastructuralgaianism.design</span></p>
         </article>
+        </div>
         <div class="lib-controls">
           <button class="lib-step lib-prev" type="button" aria-label="Previous paper">
             <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round"><polygon points="9.078,14 18.922,7.672 15.969,14 18.922,20.328"/></svg>
@@ -168,6 +170,8 @@
     <section class="lib-shelf" aria-label="The shelf: every paper">
       <div class="lib-unit">
         <ol class="lib-row">
+        <li class="lib-group" data-g="metatheory">
+          <ol class="lib-books">
         <li class="lib-item" style="--k:0">
           <button class="lib-book" type="button" data-i="0" style="--cv-bg:#e5efe9;--cv-ink:#0f6239" aria-label="The Civilisation Research Paradigm">
             <span class="lib-spine"></span>
@@ -198,6 +202,11 @@
             </span></div>
           </button>
         </li>
+          </ol>
+          <p class="lib-note"><span class="lib-note-n">01</span><span class="lib-note-name">Metatheory</span></p>
+        </li>
+        <li class="lib-group" data-g="metacrisis">
+          <ol class="lib-books">
         <li class="lib-item" style="--k:3">
           <button class="lib-book" type="button" data-i="3" style="--cv-bg:#a50e2d;--cv-ink:#fbf1ea" aria-label="The Metacrisis">
             <span class="lib-spine"></span>
@@ -228,6 +237,11 @@
             </span></div>
           </button>
         </li>
+          </ol>
+          <p class="lib-note"><span class="lib-note-n">02</span><span class="lib-note-name">Metacrisis</span></p>
+        </li>
+        <li class="lib-group" data-g="civilisational-mechanics">
+          <ol class="lib-books">
         <li class="lib-item" style="--k:6">
           <button class="lib-book" type="button" data-i="6" style="--cv-bg:#000000;--cv-ink:#d9352b;--cv-bg-d:#ffffff" aria-label="The Capitalist Self-Destruction Hypothesis">
             <span class="lib-spine"></span>
@@ -257,6 +271,11 @@
             </span></div>
           </button>
         </li>
+          </ol>
+          <p class="lib-note"><span class="lib-note-n">03</span><span class="lib-note-name">Macrohistory &amp; Civilisational Mechanics</span></p>
+        </li>
+        <li class="lib-group" data-g="civilisation-design">
+          <ol class="lib-books">
         <li class="lib-item" style="--k:9">
           <button class="lib-book is-blank" type="button" data-i="9" aria-label="History Begins Again!">
             <span class="lib-spine"></span>
@@ -286,13 +305,15 @@
             </span></div>
           </button>
         </li>
+          </ol>
+          <p class="lib-note"><span class="lib-note-n">04</span><span class="lib-note-name">Civilisation Design &amp; Transition</span></p>
+        </li>
         </ol>
-        <div class="lib-plank" aria-hidden="true"></div>
       </div>
     </section>
   </main>
 
   <script src="../assets/site.js?v=e0ae21f5"></script>
-  <script src="../assets/library.js?v=96eb8fa9"></script>
+  <script src="../assets/library.js?v=ea92946b"></script>
 </body>
 </html>

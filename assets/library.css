@@ -13,18 +13,18 @@
 
 /* the page is a single screen: the stage above, the shelf below */
 body.lib {
-  height: 100vh;
-  height: 100svh;
-  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100svh;
 }
 
 .lib-main {
-  --book-w: min(8.6vw, 16vh, 150px);
-  --card-w: min(25vw, 36vh, 380px);
+  --book-w: min(8.6vw, 12.4vh, 150px);
+  --card-w: min(25vw, 34vh, 380px);
   display: flex;
   flex-direction: column;
-  height: 100%;
-  padding: 128px 0 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 118px 0 0;
 }
 
 /* ---------- the stage: the chosen paper and what it is ---------- */
@@ -69,8 +69,13 @@ body.lib {
   max-width: 640px;
 }
 
+/* every entry sits in the same place, the hidden ones still taking up their
+   room, so the block is as tall as the longest and the controls never move */
+.lib-entries { display: grid; }
+.lib-entries > .lib-entry { grid-area: 1 / 1; align-self: center; }
+
 .lib-entry { position: relative; }
-.lib-entry[hidden] { display: none; }
+.lib-entry[hidden] { display: block; visibility: hidden; }
 
 .lib-entry > * {
   transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -92,7 +97,7 @@ body.lib {
   margin: 0;
   font-family: var(--sans);
   font-weight: 700;
-  font-size: clamp(30px, 3.4vw, 50px);
+  font-size: clamp(28px, min(3.4vw, 5.4vh), 50px);
   line-height: 1.06;
   letter-spacing: -0.025em;
   text-wrap: balance;
@@ -102,13 +107,13 @@ body.lib {
   margin: 14px 0 0;
   font-family: var(--serif);
   font-style: italic;
-  font-size: clamp(22px, 2vw, 28px);
+  font-size: clamp(20px, min(2vw, 3.2vh), 28px);
   line-height: 1.25;
   text-wrap: balance;
 }
 
 .lib-desc {
-  margin: 26px 0 0;
+  margin: clamp(16px, 2.6vh, 26px) 0 0;
   font-size: 20px;
   line-height: 1.45;
 }
@@ -120,7 +125,7 @@ body.lib {
   display: flex;
   align-items: center;
   gap: 14px;
-  margin-top: 44px;
+  margin-top: clamp(24px, 4vh, 44px);
   font-family: var(--mono-caps);
   font-size: 12px;
   font-weight: 500;
@@ -166,12 +171,10 @@ body.lib {
   position: relative;
   flex: 0 0 auto;
   width: 100%;
-  padding: 56px 0 44px;
+  padding: 28px 0 24px;
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: none;
-  perspective: 1500px;
-  perspective-origin: 50% 0%;
 }
 
 .lib-shelf::-webkit-scrollbar { display: none; }
@@ -187,14 +190,55 @@ body.lib {
 
 .lib-row {
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   margin: 0;
-  padding: 0 calc(var(--book-w) * 0.9) 0 calc(var(--book-w) * 0.5);
+  padding: 0;
   list-style: none;
   transform-style: preserve-3d;
-  transform: rotateX(10deg);
-  transform-origin: 50% 100%;
 }
+
+/* the papers of one category, with a note underneath naming it */
+.lib-group {
+  display: flex;
+  flex-direction: column;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.lib-group + .lib-group { margin-left: calc(var(--book-w) * 0.42); }
+
+.lib-books {
+  display: flex;
+  align-items: flex-end;
+  margin: 0;
+  padding: 0 calc(var(--book-w) * 0.12) 0 0;
+  list-style: none;
+  transform-style: preserve-3d;
+}
+
+/* the note: a hairline the width of the group, its number and name below */
+.lib-note {
+  display: flex;
+  gap: 10px;
+  width: 0;
+  min-width: 100%;
+  margin: 22px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--canvas-ink);
+  font-family: var(--mono-caps);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--canvas-ink);
+  transition: border-color 0.3s ease;
+}
+
+.lib-note-n { font-variant-numeric: tabular-nums; }
+
+/* the category of the paper on the stage: its hairline drawn heavier */
+.lib-group.is-current .lib-note { border-top-width: 2px; padding-top: 9px; }
 
 .lib-item {
   position: relative;
@@ -207,6 +251,9 @@ body.lib {
 /* each paper stands turned away, its spine towards the viewer's left */
 .lib-book {
   --th: calc(var(--book-w) * 0.1);
+  /* each book carries its own perspective, so every one is seen at the
+     same angle, wherever it stands on the shelf */
+  --persp: calc(var(--book-w) * 7);
   --cv-bg: var(--canvas-bg);
   position: relative;
   display: block;
@@ -221,7 +268,7 @@ body.lib {
   pointer-events: auto;
   transform-style: preserve-3d;
   transform-origin: 0 100%;
-  transform: rotateY(48deg);
+  transform: perspective(var(--persp)) translateY(0) rotateY(48deg);
   transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.4s ease;
 }
 
@@ -274,7 +321,7 @@ html[data-theme="dark"] .lib-book:not(.is-blank) .cover { background: var(--cv-b
 /* pointing at a paper turns it a little towards you and lifts it */
 .lib-book:hover,
 .lib-book:focus-visible {
-  transform: rotateY(28deg) translateY(-14px);
+  transform: perspective(var(--persp)) translateY(-14px) rotateY(28deg);
   outline: none;
 }
 
@@ -282,7 +329,7 @@ html[data-theme="dark"] .lib-book:not(.is-blank) .cover { background: var(--cv-b
 
 /* the paper that is off the shelf leaves only its outline behind */
 .lib-book.is-out {
-  transform: rotateY(48deg) translateY(-6px);
+  transform: perspective(var(--persp)) translateY(-6px) rotateY(48deg);
 }
 
 .lib-book.is-out > * { visibility: hidden; }
@@ -293,33 +340,6 @@ html[data-theme="dark"] .lib-book:not(.is-blank) .cover { background: var(--cv-b
   inset: 0;
   border: 1px dashed var(--canvas-ink);
   opacity: 0.35;
-}
-
-/* the shelf itself: its top seen from above, and a hairline front edge */
-.lib-plank {
-  position: relative;
-  height: 26px;
-  margin: -1px -40px 0;
-  pointer-events: none;
-}
-
-.lib-plank::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 4px;
-  background: linear-gradient(to bottom, color-mix(in srgb, var(--canvas-ink) 9%, var(--canvas-bg)),
-                                          color-mix(in srgb, var(--canvas-ink) 3%, var(--canvas-bg)));
-  clip-path: polygon(2% 0, 98% 0, 100% 100%, 0 100%);
-}
-
-.lib-plank::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 4px;
-  background: var(--canvas-ink);
 }
 
 /* ---------- the top menu ---------- */
