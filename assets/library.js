@@ -15,7 +15,7 @@
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var FLY = 760;          // ms a card takes to travel
   var CYCLE = 2500;       // ms each paper is shown when cycling
-  var HOLD = 14000;       // ms a paper chosen by hand is held before cycling on
+  var HOLD = 5000;        // ms a paper chosen by hand is held before cycling on
   var EASE = 'cubic-bezier(0.22, 0.7, 0.18, 1)';
   var cur = -1, card = null, detailTimer = null;
 
@@ -136,7 +136,9 @@
     requestAnimationFrame(tick);
   }
 
-  [shelf, stage].forEach(function (el) {
+  // only reading the stage pauses the cycle: the pointer resting on the
+  // shelf after a paper is chosen there does not hold it up
+  [stage].forEach(function (el) {
     el.addEventListener('mouseenter', function () { hovering = true; });
     el.addEventListener('mouseleave', function () { hovering = false; });
   });
