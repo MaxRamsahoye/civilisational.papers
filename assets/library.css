@@ -265,7 +265,7 @@ body.lib {
 .lib-item {
   position: relative;
   flex: 0 0 auto;
-  width: calc(var(--book-w) * 0.6);
+  width: calc(var(--book-w) * 0.78);
   transform-style: preserve-3d;
   pointer-events: none;
 }
@@ -290,7 +290,7 @@ body.lib {
   pointer-events: auto;
   transform-style: preserve-3d;
   transform-origin: 0 100%;
-  transform: perspective(var(--persp)) translateY(0) rotateY(55deg);
+  transform: perspective(var(--persp)) translateY(0) rotateY(38deg);
   transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.4s ease;
 }
 
@@ -343,7 +343,7 @@ html[data-theme="dark"] .lib-book:not(.is-blank) .cover { background: var(--cv-b
 /* pointing at a paper turns it a little towards you and lifts it */
 .lib-book:hover,
 .lib-book:focus-visible {
-  transform: perspective(var(--persp)) translateY(-14px) rotateY(34deg);
+  transform: perspective(var(--persp)) translateY(-14px) rotateY(20deg);
   outline: none;
 }
 
@@ -351,7 +351,7 @@ html[data-theme="dark"] .lib-book:not(.is-blank) .cover { background: var(--cv-b
 
 /* the paper that is off the shelf leaves only its outline behind */
 .lib-book.is-out {
-  transform: perspective(var(--persp)) translateY(-6px) rotateY(55deg);
+  transform: perspective(var(--persp)) translateY(-6px) rotateY(38deg);
 }
 
 .lib-book.is-out > * { visibility: hidden; }

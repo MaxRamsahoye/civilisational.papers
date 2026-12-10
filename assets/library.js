@@ -41,7 +41,7 @@
     var to = box(slot);
     var s = from.h / to.h;
     return 'translate(' + (from.x - to.x) + 'px,' + (from.y - to.y) + 'px) scale(' + s + ') ' +
-           'perspective(' + (books[i].offsetWidth * 7 / s) + 'px) rotateY(55deg)';
+           'perspective(' + (books[i].offsetWidth * 7 / s) + 'px) rotateY(38deg)';
   }
 
   function showDetail(i, delay) {
