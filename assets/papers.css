@@ -563,9 +563,9 @@ html.hero-in .pp-hero-feature { animation-delay: 0.5s; }
 /* ---------- how the papers fit together ---------- */
 
 /* a page of its own, a whole screen high, under a line across the page;
-   the schematic drawn at 1.25 times the size of the list (--s) */
+   the schematic drawn at 1.44 times the size of the list (--s) */
 .pp-map-section {
-  --s: 1.25;
+  --s: 1.44;
   display: flex;
   align-items: center;
   min-height: 100vh;
@@ -575,17 +575,17 @@ html.hero-in .pp-hero-feature { animation-delay: 0.5s; }
   border-top: 1px solid var(--canvas-ink);
 }
 
-.pp-map-inner { width: min(1380px, 100vw - 80px); }
+.pp-map-inner { width: min(1590px, 100vw - 80px); }
 
-/* the full 1.25 where the screen is wide enough for it; less on narrower ones */
-@media (max-width: 1440px) { .pp-map-section { --s: 1.12; } }
+/* the full 1.44 where the screen is wide enough for it; less on narrower ones */
+@media (max-width: 1680px) { .pp-map-section { --s: 1.29; } }
 
 .pp-map {
   position: relative;
   display: grid;
   grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
   gap: calc(20px * var(--s));
-  margin-top: 104px;
+  margin-top: 152px;
   padding-top: calc(40px * var(--s));
 }
 
@@ -930,8 +930,8 @@ html.hero-in .pp-hero-feature { animation-delay: 0.5s; }
   .pp-lede { font-size: 21px; }
   .pp-band { padding: 80px 0 88px; }
   .pp-all { padding-top: 120px; }
-  .pp-map-section { --s: 1.1; padding: 72px 0 120px; margin-top: 56px; }
-  .pp-map { margin-top: 64px; }
+  .pp-map-section { --s: 1.26; padding: 72px 0 120px; margin-top: 56px; }
+  .pp-map { margin-top: 88px; }
   .pp-map-inner { width: var(--wrap); }
   .pp-row { grid-template-columns: 96px minmax(0, 1fr); column-gap: 22px; padding: 32px 0; }
   .start-item { grid-template-columns: 96px minmax(0, 1fr); column-gap: 22px; }
