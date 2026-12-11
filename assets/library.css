@@ -411,17 +411,20 @@ html[data-theme="dark"] .lib-book:not(.is-blank) .cover { background: var(--cv-b
   transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.lib-stage:hover .lib-entry .lib-title,
-.lib-stage:hover .lib-entry .pp-domain {
+/* (not while the pointer is on the arrows below it, which only move between papers) */
+.lib-stage:hover:not(:has(.lib-controls:hover)) .lib-entry .lib-title,
+.lib-stage:hover:not(:has(.lib-controls:hover)) .lib-entry .pp-domain {
   color: var(--hover, var(--canvas-ink));
 }
 
-.lib-stage:hover .lib-entry .btn-outline {
+.lib-stage:hover:not(:has(.lib-controls:hover)) .lib-entry .btn-outline {
   border-color: var(--hover, var(--canvas-ink));
   color: var(--hover, var(--canvas-ink));
 }
 
-.lib-entry .btn-outline:hover {
+/* a button under the pointer fills with the colour, its label in white, as on
+   the main page (written to outrank the rule above, which would colour the label too) */
+.lib-stage:hover:not(:has(.lib-controls:hover)) .lib-entry .btn-outline:hover {
   background: var(--hover, var(--canvas-ink));
   border-color: var(--hover, var(--canvas-ink));
   color: var(--canvas-bg);
