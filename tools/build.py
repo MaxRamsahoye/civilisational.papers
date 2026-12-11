@@ -389,11 +389,19 @@ def build_papers(path="index.html", root=""):
 
 
 def top_nav(here):
-    """The menu at the top of the page: the papers and the library."""
-    links = [("papers", "Main", "{{R}}" if R else "./"), ("library", "Library", "{{R}}library/")]
-    return ('<nav class="top-nav site-nav" aria-label="Pages">' + "".join(
-        f'<a href="{href}"{' class="is-here" aria-current="page"' if key == here else ""}>{name}</a>'
-        for key, name, href in links) + "</nav>")
+    """The menu at the top of the page: the main page, two of its sections
+    (the schematic and the author), and the library."""
+    main = "{{R}}" if R else "./"
+    links = [("papers", "Main", main, ""),
+             ("map", "Schematic", ("{{R}}" if R else "") + "#map", " nav-section"),
+             ("author", "Author", ("{{R}}" if R else "") + "#author", " nav-section"),
+             ("library", "Library", "{{R}}library/", "")]
+    out = []
+    for key, name, href, cls in links:
+        cur = ' aria-current="page"' if key == here else ""
+        c = (" is-here" if cur else "") + cls
+        out.append(f'<a href="{href}"{f' class="{c.strip()}"' if c else ""}{cur}>{name}</a>')
+    return '<nav class="top-nav site-nav" aria-label="Pages">' + "".join(out) + "</nav>"
 
 
 # ---------- library/index.html: the papers on a shelf ----------

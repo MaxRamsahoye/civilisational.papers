@@ -1197,3 +1197,28 @@ html[data-theme="dark"] .cover.cover-xs:not(.cover-blank) {
 
 /* the author's name a little higher above the page's title, the title staying where it is */
 .pp-hero .byline { margin-top: -14px; margin-bottom: 42px; }
+
+/* ---------- the top menu, on both pages ---------- */
+
+.site-nav a.is-here { border-bottom-color: currentColor; }
+
+/* on smaller screens it moves to the top right, beside the theme toggle */
+@media (max-width: 1180px) {
+  .site-nav {
+    display: flex;
+    left: auto;
+    right: 88px;
+    transform: none;
+    top: 33px;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 860px) {
+  .site-nav { right: 64px; top: 29px; font-size: 15px; gap: 18px; }
+}
+
+/* on phones only the two pages, so it keeps clear of the site's name */
+@media (max-width: 560px) {
+  .site-nav .nav-section { display: none; }
+}

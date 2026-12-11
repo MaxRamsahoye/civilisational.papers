@@ -374,28 +374,7 @@ html[data-theme="dark"] .lib-book:not(.is-blank) .cover { background: var(--cv-b
   opacity: 0.35;
 }
 
-/* ---------- the top menu ---------- */
-
-.site-nav a.is-here {
-  border-bottom-color: currentColor;
-}
-
 /* ---------- smaller screens: the stage stacks, the shelf scrolls ---------- */
-
-@media (max-width: 1180px) {
-  .site-nav {
-    display: flex;
-    left: auto;
-    right: 88px;
-    transform: none;
-    top: 33px;
-    gap: 24px;
-  }
-}
-
-@media (max-width: 860px) {
-  .site-nav { right: 64px; top: 29px; font-size: 15px; gap: 18px; }
-}
 
 @media (max-width: 760px), (max-height: 560px) {
   body.lib { height: auto; overflow: visible; }
