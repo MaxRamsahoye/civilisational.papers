@@ -18,6 +18,31 @@
   var HOLD = 5000;        // ms a paper chosen by hand is held before cycling on
   var EASE = 'cubic-bezier(0.22, 0.7, 0.18, 1)';
   var cur = -1, card = null, detailTimer = null;
+  var SITE_TITLE = 'The Civilisational Papers', baseTitle = 'Library · ' + SITE_TITLE;
+  var copyBtn = document.querySelector('.lib-copy');
+
+  // each paper has its own address, library/<slug>/, a page of its own that
+  // opens the library on that paper (and carries its own link preview)
+  function slugOf(i) { return books[i].getAttribute('data-slug'); }
+  function linkOf(i) { return new URL(slugOf(i) + '/', document.baseURI).href; }
+  function indexOf(slug) {
+    for (var k = 0; k < books.length; k++) if (slugOf(k) === slug) return k;
+    return -1;
+  }
+
+  // the address bar follows a paper chosen by hand; while the shelf cycles
+  // by itself it shows the library
+  function setAddress(i) {
+    try {
+      if (i === null) {
+        history.replaceState(null, '', new URL('./', document.baseURI).href);
+        document.title = baseTitle;
+      } else {
+        history.replaceState(null, '', linkOf(i));
+        document.title = books[i].getAttribute('aria-label') + ' · ' + SITE_TITLE;
+      }
+    } catch (e) {}
+  }
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
 
@@ -74,8 +99,10 @@
     shelf.scrollTo({ left: target, behavior: reduced ? 'auto' : 'smooth' });
   }
 
-  function select(i, animate) {
+  function select(i, animate, byHand) {
     i = (i + books.length) % books.length;
+    if (byHand !== undefined) setAddress(byHand ? i : null);
+    if (copyBtn) copyBtn.textContent = 'Copy link';
     if (i === cur) return;
     var prev = cur, old = card;
     cur = i;
@@ -130,7 +157,7 @@
     if (elapsed >= limit) {
       elapsed = 0;
       limit = CYCLE;
-      select(cur + 1, true);
+      select(cur + 1, true, false);
     }
     if (timerFill) timerFill.style.transform = 'scaleX(' + Math.min(1, elapsed / limit) + ')';
     requestAnimationFrame(tick);
@@ -146,31 +173,54 @@
   /* ---------- choosing by hand ---------- */
 
   books.forEach(function (b, k) {
-    b.addEventListener('click', function () { hold(); select(k, true); });
+    b.addEventListener('click', function () { hold(); select(k, true, true); });
   });
 
   var prevBtn = document.querySelector('.lib-prev');
   var nextBtn = document.querySelector('.lib-next');
-  if (prevBtn) prevBtn.addEventListener('click', function () { hold(); select(cur - 1, true); });
-  if (nextBtn) nextBtn.addEventListener('click', function () { hold(); select(cur + 1, true); });
+  if (prevBtn) prevBtn.addEventListener('click', function () { hold(); select(cur - 1, true, true); });
+  if (nextBtn) nextBtn.addEventListener('click', function () { hold(); select(cur + 1, true, true); });
+
+  // copy the address of the paper on the stage
+  if (copyBtn) copyBtn.addEventListener('click', function () {
+    var url = linkOf(cur);
+    var done = function () { copyBtn.textContent = 'Copied'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, function () { window.prompt('Copy this link:', url); });
+    } else {
+      window.prompt('Copy this link:', url);
+    }
+  });
 
   document.addEventListener('keydown', function (e) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.key === 'ArrowRight') { hold(); select(cur + 1, true); e.preventDefault(); }
-    if (e.key === 'ArrowLeft') { hold(); select(cur - 1, true); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { hold(); select(cur + 1, true, true); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { hold(); select(cur - 1, true, true); e.preventDefault(); }
   });
 
   // the stage's card follows the page when it is resized
   window.addEventListener('resize', function () { if (cur >= 0) bringIntoView(cur); });
 
-  select(0, false);
+  // the paper to open on: the page's own (library/<slug>/), or one named
+  // after a # (library/#slug), or else the first
+  var start = indexOf(document.body.getAttribute('data-start') || '');
+  if (start < 0 && location.hash) {
+    start = indexOf(decodeURIComponent(location.hash.slice(1)));
+    if (start >= 0) setAddress(start);
+  }
+  var linked = start >= 0;
+  if (!linked) start = 0;
+  // a paper reached by its own link stays on the stage until another is chosen
+  if (linked) { elapsed = 0; limit = Infinity; }
+
+  select(start, false);
   // the first paper comes down from the shelf once the page has settled
   if (!reduced) {
     if (card) card.remove();
     card = null;
-    books[0].classList.remove('is-out');
+    books[start].classList.remove('is-out');
     cur = -1;
-    setTimeout(function () { select(0, true); }, 500);
+    setTimeout(function () { select(start, true); }, 500);
     requestAnimationFrame(tick);
   }
 })();

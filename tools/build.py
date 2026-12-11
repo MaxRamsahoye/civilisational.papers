@@ -406,9 +406,48 @@ def top_nav(here):
 
 # ---------- library/index.html: the papers on a shelf ----------
 
-def build_library(path="library/index.html", root="../"):
+SITE = BASE + "civilisational.papers/"
+
+
+def og_version(rel):
+    """A short hash of an image, so link previews refresh when it changes."""
+    full = os.path.join(ROOT, rel)
+    if not os.path.exists(full):
+        return "0"
+    with open(full, "rb") as f:
+        return hashlib.sha1(f.read()).hexdigest()[:8]
+
+
+def meta(title, desc, url, image, alt):
+    """The page's title, description and link-preview tags."""
+    img = f"{SITE}{image}?v={og_version(image)}"
+    return f'''  <title>{title}</title>
+  <meta name="description" content="{desc}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Civilisational Papers">
+  <meta property="og:title" content="{title}">
+  <meta property="og:url" content="{url}">
+  <meta property="og:description" content="{desc}">
+  <meta property="og:image" content="{img}">
+  <meta property="og:image:secure_url" content="{img}">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{alt}">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{title}">
+  <meta name="twitter:description" content="{desc}">
+  <meta name="twitter:image" content="{img}">
+  <link rel="canonical" href="{url}">'''
+
+
+def build_library():
+    """The library, and a page of its own for each paper: library/<slug>/,
+    the same shelf opened on that paper, with the paper's own link preview.
+    Every one of them takes library/ as its base, so their links are the same."""
     global R
-    R = root
+    R = "../"
     all_p = list(papers())
     books, entries = [], []
     for i, p in enumerate(all_p):
@@ -416,14 +455,14 @@ def build_library(path="library/index.html", root="../"):
                 + (f';--cv-bg-d:{DARK_BG[p["slug"]]}' if p["slug"] in DARK_BG else "") + '"') if p["bg"] else ""
         blank = "" if p["bg"] else " is-blank"
         books.append(f'''        <li class="lib-item" style="--k:{i}">
-          <button class="lib-book{blank}" type="button" data-i="{i}"{tint} aria-label="{plain(p["title"])}">
+          <button class="lib-book{blank}" type="button" data-i="{i}" data-slug="{p["slug"]}"{tint} aria-label="{plain(p["title"])}">
             <span class="lib-spine"></span>
             {cover(p, "cover-shelf")}
           </button>
         </li>''')
         sub = f'<p class="lib-sub">{p["sub"]}</p>' if p["sub"] else ""
         desc = p["desc"] or ("" if p["forthcoming"] else "In preparation.")
-        entries.append(f'''        <article class="lib-entry" data-i="{i}"{accent_style(p)}{"" if i == 0 else " hidden"}>
+        entries.append(f'''        <article class="lib-entry" data-i="{i}"{accent_style(p)}{{{{HIDDEN{i}}}}}>
           {wip(p)}<p class="pp-label">{p["cat"]}</p>
           <h2 class="lib-title">{p["title"]}</h2>
           {sub}
@@ -443,11 +482,29 @@ def build_library(path="library/index.html", root="../"):
           </ol>
           <p class="lib-note"><span class="lib-note-n">{k + 1:02d}</span><span class="lib-note-name">{cat}</span></p>
         </li>''' for k, (sid, cat, bs) in enumerate(groups))
-    page = template("library.template.html")
-    page = (page.replace("{{BOOKS}}", shelf).replace("{{ENTRIES}}", "\n".join(entries))
+    base = (template("library.template.html")
+            .replace("{{BOOKS}}", shelf).replace("{{ENTRIES}}", "\n".join(entries))
             .replace("{{COUNT}}", f"{len(all_p):02d}").replace("{{NAV}}", top_nav("library"))
             .replace("{{R}}", R))
-    write(path, page)
+
+    def page(start, basehref, head):
+        out = base.replace("{{BASEHREF}}", basehref).replace("{{META}}", head).replace("{{START}}", start)
+        shown = next((i for i, p in enumerate(all_p) if p["slug"] == start), 0)
+        for i in range(len(all_p)):
+            out = out.replace("{{HIDDEN%d}}" % i, "" if i == shown else " hidden")
+        return out
+
+    lib_desc = "Every paper by Max Ramsahoye on a shelf: research on civilisational mechanics, design and transition."
+    write("library/index.html", page("", "./", meta(
+        "Library · The Civilisational Papers", lib_desc, SITE + "library/", "og.png",
+        "The Civilisational Papers by Max Ramsahoye: the papers' covers on a shelf.")))
+    for p in all_p:
+        title = plain(p["title"]) + (" " + plain(p["sub"]) if p["sub"] and plain(p["title"]).endswith(("?", "!"))
+                                     else (": " + plain(p["sub"]) if p["sub"] else ""))
+        desc = plain(p["desc"] or ("Forthcoming." if p["forthcoming"] else "In preparation.")).replace('"', "&quot;")
+        write(f"library/{p['slug']}/index.html", page(p["slug"], "../", meta(
+            f"{title} · The Civilisational Papers", desc, f"{SITE}library/{p['slug']}/",
+            f"og/{p['slug']}.png", f"The cover of {plain(p['title'])}, by Max Ramsahoye.")))
 
 
 if __name__ == "__main__":

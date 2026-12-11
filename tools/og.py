@@ -1,0 +1,90 @@
+"""Link-preview images, 1200 x 630: one for the site (og.png) and one for each
+paper (og/<slug>.png), drawn in a browser from the papers' own covers.
+
+    python3 tools/og.py && python3 tools/build.py
+
+Needs Node with Playwright (it runs tools/og.js). The build stamps each image's
+hash into its page, so previews refresh when an image changes."""
+import os, subprocess, sys, tempfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build
+
+ROOT = build.ROOT
+ASSETS = "file://" + os.path.join(ROOT, "assets") + "/"
+
+HEAD = f"""<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,500&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+<link href="{ASSETS}site.css" rel="stylesheet"><link href="{ASSETS}papers.css" rel="stylesheet">
+<style>
+html, body {{ margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #fff; color: #000; }}
+.og {{ position: relative; width: 1200px; height: 630px; }}
+/* the site: its name, and the papers on a shelf */
+.site {{ position: absolute; left: 72px; top: 64px; font-family: var(--mono-caps); font-weight: 500;
+  font-size: 46px; line-height: 1.12; letter-spacing: .06em; text-transform: uppercase; }}
+.by {{ position: absolute; left: 72px; top: 250px; font-family: var(--serif); font-style: italic; font-size: 36px; }}
+.lede {{ position: absolute; left: 72px; top: 310px; font-family: var(--serif); font-size: 30px; }}
+.shelf {{ position: absolute; left: 72px; right: 0; bottom: 56px; display: flex; align-items: flex-end; }}
+.bk {{ flex: 0 0 auto; width: 88px; transform-style: preserve-3d; }}
+.bk .cover {{ width: 112px; transform-origin: 0 100%; transform: perspective(784px) rotateY(38deg); box-shadow: none; }}
+.bk .cover-blank {{ background: #fff; }}
+.rule {{ position: absolute; left: 72px; right: 72px; bottom: 44px; height: 2px; background: #000; }}
+/* a paper: its cover on the left, its title on the right */
+.pc {{ position: absolute; left: 72px; top: 50px; width: 376px; }}
+.pc .cover {{ width: 100%; box-shadow: 0 2px 4px rgba(0,0,0,.08), 0 30px 60px -24px rgba(0,0,0,.45); }}
+.txt {{ position: absolute; left: 520px; right: 72px; top: 56px; bottom: 60px; display: flex; flex-direction: column; }}
+.name {{ font-family: var(--mono-caps); font-weight: 500; font-size: 22px; line-height: 1.15;
+  letter-spacing: .06em; text-transform: uppercase; }}
+.cat {{ margin-top: auto; font-family: var(--mono-caps); font-weight: 500; font-size: 16px;
+  letter-spacing: .12em; text-transform: uppercase; }}
+.t {{ margin-top: 16px; font-family: var(--sans); font-weight: 700; font-size: 52px; line-height: 1.04;
+  letter-spacing: -.025em; text-wrap: balance; }}
+.s {{ margin-top: 18px; font-family: var(--serif); font-style: italic; font-size: 32px; line-height: 1.18; text-wrap: balance; }}
+.foot {{ margin-top: auto; font-family: var(--serif); font-style: italic; font-size: 30px; }}
+.tag {{ position: absolute; right: 72px; top: 58px; font-family: var(--mono-caps); font-weight: 500; font-size: 16px;
+  letter-spacing: .12em; text-transform: uppercase; }}
+</style></head><body>"""
+
+
+def site_card(ps):
+    covers = "\n".join(f'<div class="bk">{build.cover(p)}</div>' for p in ps)
+    return HEAD + f"""<div class="og">
+<div class="site">The<br>Civilisational<br>Papers</div>
+<div class="by">by Max Ramsahoye</div>
+<div class="lede">Research on civilisational <em>mechanics</em>, <em>design</em> and <em>transition</em>.</div>
+<div class="shelf">{covers}</div><div class="rule"></div></div></body></html>"""
+
+
+def paper_card(p):
+    tag = "Forthcoming" if p["forthcoming"] else ("WIP" if p["slug"] in build.WIP else "")
+    sub = f'<div class="s">{p["sub"]}</div>' if p["sub"] else ""
+    tag = f'<div class="tag">{tag}</div>' if tag else ""
+    return HEAD + f"""<div class="og">
+<div class="pc">{build.cover(p, "cover-lg")}</div>
+<div class="txt">
+  <div class="name">The Civilisational Papers</div>
+  <div class="cat">{p["cat"]}</div>
+  <div class="t">{p["title"]}</div>
+  {sub}
+  <div class="foot">by Max Ramsahoye</div>
+</div>{tag}</div></body></html>"""
+
+
+def main():
+    build.R = ""
+    ps = list(build.papers())
+    os.makedirs(os.path.join(ROOT, "og"), exist_ok=True)
+    jobs = [(site_card(ps), os.path.join(ROOT, "og.png"))]
+    jobs += [(paper_card(p), os.path.join(ROOT, "og", p["slug"] + ".png")) for p in ps]
+    work = tempfile.mkdtemp()
+    args = []
+    for k, (doc, out) in enumerate(jobs):
+        src = os.path.join(work, f"{k}.html")
+        with open(src, "w") as f:
+            f.write(doc)
+        args += [src, out]
+    subprocess.run(["node", os.path.join(ROOT, "tools", "og.js"), *args], check=True)
+
+
+if __name__ == "__main__":
+    main()

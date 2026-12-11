@@ -442,3 +442,22 @@ html[data-theme="dark"] .lib-book .cover { box-shadow: none; }
 html[data-theme="dark"] .lib-book::after {
   background: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.16), transparent 70%);
 }
+
+/* copy the address of the paper on the stage, at the end of the controls */
+.lib-copy {
+  margin-left: auto;
+  padding: 0;
+  background: none;
+  border: none;
+  font-family: var(--mono-caps);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--canvas-ink);
+  cursor: var(--cursor-link);
+  border-bottom: 1px solid transparent;
+}
+
+.lib-copy:hover { border-bottom-color: currentColor; }
+.lib-copy:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
