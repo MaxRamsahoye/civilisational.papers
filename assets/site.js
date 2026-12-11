@@ -69,7 +69,15 @@
           btn.textContent = 'Copied';
           setTimeout(function () { btn.textContent = label; }, 1600);
         };
-        if (navigator.clipboard) navigator.clipboard.writeText(btn.dataset.copy).then(done, function () {});
+        // the citation goes with its italics where the clipboard takes HTML,
+        // and as plain text everywhere else
+        var html = btn.dataset.copyHtml;
+        if (html && window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+          navigator.clipboard.write([new ClipboardItem({
+            'text/plain': new Blob([btn.dataset.copy], { type: 'text/plain' }),
+            'text/html': new Blob([html], { type: 'text/html' })
+          })]).then(done, function () { navigator.clipboard.writeText(btn.dataset.copy).then(done, function () {}); });
+        } else if (navigator.clipboard) navigator.clipboard.writeText(btn.dataset.copy).then(done, function () {});
       });
     });
   });

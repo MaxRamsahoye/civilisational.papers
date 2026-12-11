@@ -322,34 +322,38 @@ def _bib(s):
 
 
 def citation(p):
-    """The paper's citation, in author-date style, and as a BibTeX entry."""
+    """The paper's citation, as plain text, as HTML (the venue in italics) and
+    as a BibTeX entry:  Max Ramsahoye “Title” The Civilisational Papers (2026) Working Paper
+    ending Working Paper for a work in progress, Forthcoming for one to come."""
     year = CITE_YEAR.get(p["slug"], DEFAULT_YEAR)
-    wip = p["slug"] in WIP
-    where = "Global Maxima (Substack)" if "substack.com" in (p["url"] or "") else "The Civilisational Papers"
-    plain_text = (f"Ramsahoye, Max. {year}. “{full_title(p)}.” "
-                  + ("Working paper, " if wip else "") + f"{where}. {p['url']}")
+    status = "Forthcoming" if p["forthcoming"] else ("Working Paper" if p["slug"] in WIP else "")
+    # the essay on the Substack was published there, in Global Maxima
+    where = "Global Maxima" if "substack.com" in (p["url"] or "") else "The Civilisational Papers"
+    tail = f" {status}" if status else ""
+    plain_text = f"Max Ramsahoye “{full_title(p)}” {where} ({year}){tail}"
+    html_text = (f"Max Ramsahoye “{html.escape(full_title(p))}” <em>{html.escape(where)}</em> ({year}){tail}")
     words = re.findall(r"[a-z0-9]+", text(p["title"]).lower())
     first = next((w for w in words if w not in ("the", "a", "an", "of", "still", "in")), words[0])
     bib = (f"@misc{{ramsahoye{year}{first},\n"
-           f"  author       = {{Ramsahoye, Max}},\n"
+           f"  author       = {{Max Ramsahoye}},\n"
            f"  title        = {{{{{_bib(full_title(p))}}}}},\n"
+           f"  howpublished = {{\\emph{{{_bib(where)}}}}},\n"
            f"  year         = {{{year}}},\n"
-           f"  howpublished = {{{_bib(where)}}},\n"
-           f"  url          = {{{p['url']}}},\n"
-           + ("  note         = {Working paper},\n" if wip else "")
+           + (f"  note         = {{{status}}},\n" if status else "")
+           + (f"  url          = {{{p['url']}}},\n" if p["url"] else "")
            + "}")
-    return plain_text, bib
+    return plain_text, html_text, bib
 
 
 def cite_button(p):
     """Cite: a panel with the paper's citation, to copy as it is or as BibTeX."""
-    plain_text, bib = citation(p)
+    plain_text, html_text, bib = citation(p)
     esc = lambda s: html.escape(s, quote=True)
     return (f'<details class="cite"><summary class="btn btn-outline">Cite</summary>'
             f'<div class="cite-panel" role="group" aria-label="Cite {esc(text(p["title"]))}">'
-            f'<p class="cite-text">{esc(plain_text)}</p>'
+            f'<p class="cite-text">{html_text}</p>'
             f'<p class="cite-copy">'
-            f'<button type="button" data-copy="{esc(plain_text)}">Copy citation</button>'
+            f'<button type="button" data-copy="{esc(plain_text)}" data-copy-html="{esc(html_text)}">Copy citation</button>'
             f'<button type="button" data-copy="{esc(bib)}">Copy BibTeX</button>'
             f'</p></div></details>')
 
@@ -364,7 +368,8 @@ def read_links(p):
         return (f'<p class="pp-actions">'
                 f'<a class="pp-domain pp-domain-link" href="{p["url"]}">{p["repo"]}</a></p>')
     if not p["url"] and p["forthcoming"]:
-        return ""   # its corner label already says it is forthcoming
+        # nothing to read yet, but it can be cited as forthcoming
+        return f'<div class="pp-actions"><span class="pp-btns">{cite_button(p)}</span></div>'
     if not p["url"]:
         note = "Site in preparation"
         return f'<p class="pp-actions"><span class="tag">{note}</span></p>'
