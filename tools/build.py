@@ -62,7 +62,7 @@ SECTIONS = [
          "#e7ebf6", "#1f357f"),
         ("fundamental-conflict-theory", "forthcoming",
          "Fundamental Conflict Theory", "Generative Conditions of Multi-Polar Dynamics",
-         "Since its inception, civilisation has been in a ‘state of war’, now with potentially existential consequences. Conflict, and civilisation’s division into rival units, emerges from material scarcity and cultural divergence: competition over matter and over minds. Exiting these conditions is the precondition for the macrosecurity of civilisation as a whole.",
+         "Since its inception, civilisation has been in a ‘state of war’, now with potentially existential consequences. Conflict, and civilisation’s division into rival units, emerges from material scarcity and cultural divergence: competition over matter and over minds. Exiting these conditions is imperative for the macrosecurity of civilisation as a whole.",
          "#1d2a3a", "#f2c14e"),
     ]),
     ("civilisation-design", "Civilisation Design &amp; Transition", [
