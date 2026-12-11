@@ -384,6 +384,9 @@ html.hero-in .pp-hero-feature { animation-delay: 0.5s; }
 
 .pp-actions .btn { padding: 11px 18px 10px; font-size: 12px; }
 
+/* Read, and beside it the paper as a PDF, where its site has one */
+.pp-btns { display: inline-flex; gap: 10px; }
+
 .pp-domain {
   min-width: 0;
   overflow-wrap: anywhere;

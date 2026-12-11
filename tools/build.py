@@ -293,6 +293,11 @@ def label(p):
     return f'<p class="pp-label">{p["cat"]}</p>'
 
 
+# the papers whose sites have their own PDF page, at <site>/pdf/
+HAS_PDF = {"civilisation-research-paradigm", "multi-scale-ethics", "complex-emergence-model", "metacrisis",
+           "capital-ai", "capitalist-self-destruction", "technological-transitions", "meta-utopia"}
+
+
 def read_links(p):
     if p["forthcoming"] and p["url"]:
         return (f'<p class="pp-actions">'
@@ -302,7 +307,9 @@ def read_links(p):
     if not p["url"]:
         note = "Site in preparation"
         return f'<p class="pp-actions"><span class="tag">{note}</span></p>'
-    return (f'<p class="pp-actions"><a class="btn btn-outline" href="{p["url"]}">Read</a>'
+    pdf = (f'<a class="btn btn-outline" href="{p["url"]}pdf/" aria-label="{plain(p["title"])} as a PDF">PDF</a>'
+           if p["slug"] in HAS_PDF else "")
+    return (f'<p class="pp-actions"><span class="pp-btns"><a class="btn btn-outline" href="{p["url"]}">Read</a>{pdf}</span>'
             f'<span class="pp-domain">{p["repo"]}</span></p>')
 
 
