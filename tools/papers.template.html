@@ -67,10 +67,15 @@
     (function () {
       var loader = document.querySelector('.loader');
       var root = document.documentElement;
-      // going back or forward to the page: no loading screen
+      // going back or forward to the page, or arriving from another page of
+      // the site (the menu): no loading screen, only on first arrival
       try {
         var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
         if (nav && nav.type === 'back_forward') { loader.remove(); return; }
+        var ref = document.referrer && new URL(document.referrer);
+        var base = location.pathname.replace(/[^/]*$/, '');
+        if (nav && nav.type === 'navigate' && ref && ref.origin === location.origin &&
+            ref.pathname.indexOf(base) === 0) { loader.remove(); return; }
       } catch (e) {}
       root.classList.add('hero-wait');
       var start = performance.now(), MIN = 1350, MAX = 6000, finished = false;
