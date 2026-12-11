@@ -728,7 +728,7 @@ html.hero-in .pp-hero-feature { animation-delay: 0.5s; }
 .pp-author-head,
 .pp-author-body {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   column-gap: 72px;
   align-items: start;
 }
