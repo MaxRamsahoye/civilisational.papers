@@ -523,7 +523,7 @@ html.hero-in .pp-hero-feature { animation-delay: 0.5s; }
 
 /* ---------- all papers ---------- */
 
-.pp-all { padding: 128px 0 40px; }
+.pp-all { padding: 176px 0 40px; }
 
 .pp-all-head {
   display: flex;
@@ -929,7 +929,7 @@ html.hero-in .pp-hero-feature { animation-delay: 0.5s; }
   :root { --wrap: calc(100vw - 48px); }
   .pp-lede { font-size: 21px; }
   .pp-band { padding: 80px 0 88px; }
-  .pp-all { padding-top: 88px; }
+  .pp-all { padding-top: 120px; }
   .pp-map-section { --s: 1.1; padding: 72px 0 120px; margin-top: 56px; }
   .pp-map { margin-top: 64px; }
   .pp-map-inner { width: var(--wrap); }
