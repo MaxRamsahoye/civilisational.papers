@@ -8,6 +8,7 @@ catalogue, kept but not linked) from tools/index.template.html.
 To add a paper: add it to SECTIONS (and its mark to marks/), then run this.
 """
 import hashlib
+import json
 import html
 import re
 import os
@@ -385,6 +386,8 @@ def build_papers(path="index.html", root=""):
             .replace("{{ROWS}}", "\n\n".join(sections)).replace("{{MAP}}", "\n".join(cols)).replace("{{MAPCOLS}}", str(len([1 for sid, _, _ in SECTIONS if sid != "early-work"])))
             .replace("{{SITEMAP}}", sitemap).replace("{{COUNT}}", str(len(all_p)))
             .replace("{{NAV}}", top_nav("papers")).replace("{{R}}", R))
+    if path == "index.html":
+        page = page.replace("{{JSONLD}}", collection_ld(all_p, SITE, "The Civilisational Papers", MAIN_DESC))
     write(path, page)
 
 
@@ -407,6 +410,8 @@ def top_nav(here):
 # ---------- library/index.html: the papers on a shelf ----------
 
 SITE = BASE + "civilisational.papers/"
+MAIN_DESC = ("The research papers of Max Ramsahoye on metatheory, the metacrisis, civilisational mechanics, "
+             "and civilisation design and transition: where to start, every paper, and how they fit together.")
 
 
 def og_version(rel):
@@ -440,6 +445,74 @@ def meta(title, desc, url, image, alt):
   <meta name="twitter:description" content="{desc}">
   <meta name="twitter:image" content="{img}">
   <link rel="canonical" href="{url}">'''
+
+
+# ---------- for search engines: what each page is, and a sitemap ----------
+
+AUTHOR = {"@type": "Person", "@id": BASE + "max/#person", "name": "Max Ramsahoye", "url": BASE + "max/"}
+COLLECTION = {"@type": "Collection", "@id": SITE + "#collection", "name": "The Civilisational Papers", "url": SITE}
+
+
+def text(s):
+    """Plain text with no markup or entities, for JSON."""
+    return html.unescape(re.sub(r"<[^>]+>", "", s))
+
+
+def json_ld(data):
+    """A schema.org description of the page, for search engines."""
+    text = json.dumps({"@context": "https://schema.org", **data}, ensure_ascii=False, indent=1)
+    return '  <script type="application/ld+json">\n' + text.replace("</", "<\\/") + "\n  </script>"
+
+
+def article(p, full=True):
+    """A paper as a schema.org ScholarlyArticle. Its page in the library is
+    where it is described; its own site, where there is one, is where it is read."""
+    page = f"{SITE}library/{p['slug']}/"
+    a = {"@type": "ScholarlyArticle", "@id": page + "#paper", "headline": text(p["title"]),
+         "url": p["url"] or page, "author": AUTHOR}
+    if p["sub"]:
+        a["alternativeHeadline"] = text(p["sub"])
+    if not full:
+        return a
+    if p["desc"]:
+        a["abstract"] = text(p["desc"])
+    a.update({"genre": text(p["cat"]), "inLanguage": "en-GB", "isPartOf": {"@id": COLLECTION["@id"]},
+              "mainEntityOfPage": page, "image": f"{SITE}og/{p['slug']}.png"})
+    status = "Forthcoming" if p["forthcoming"] else ("Work in progress" if p["slug"] in WIP else "")
+    if status:
+        a["creativeWorkStatus"] = status
+    return a
+
+
+def collection_ld(all_p, url, name, desc):
+    """A page that lists the papers: the collection, and its papers in order."""
+    return json_ld({"@graph": [
+        {"@type": "WebSite", "@id": SITE + "#site", "name": "The Civilisational Papers", "url": SITE,
+         "inLanguage": "en-GB", "author": AUTHOR, "publisher": AUTHOR},
+        {**COLLECTION, "author": AUTHOR, "description": desc,
+         "hasPart": [{"@id": f"{SITE}library/{p['slug']}/#paper"} for p in all_p]},
+        {"@type": "CollectionPage", "@id": url, "url": url, "name": name, "description": desc,
+         "isPartOf": {"@id": SITE + "#site"}, "about": {"@id": COLLECTION["@id"]},
+         "mainEntity": {"@type": "ItemList", "numberOfItems": len(all_p), "itemListElement": [
+             {"@type": "ListItem", "position": k + 1, "url": f"{SITE}library/{p['slug']}/", "item": article(p, False)}
+             for k, p in enumerate(all_p)]}},
+    ]})
+
+
+def breadcrumbs(p):
+    trail = [("The Civilisational Papers", SITE), ("Library", SITE + "library/"),
+             (text(p["title"]), f"{SITE}library/{p['slug']}/")]
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": k + 1, "name": n, "item": u} for k, (n, u) in enumerate(trail)]}
+
+
+def build_sitemap():
+    """sitemap.xml: the main page, the library and each paper's page in it.
+    Submit it once in Google Search Console (and Bing Webmaster Tools)."""
+    urls = [SITE, SITE + "library/"] + [f"{SITE}library/{p['slug']}/" for p in papers()]
+    body = "\n".join(f"  <url><loc>{u}</loc></url>" for u in urls)
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n'
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "\n</urlset>\n")
 
 
 def build_library():
@@ -497,17 +570,20 @@ def build_library():
     lib_desc = "Every paper by Max Ramsahoye on a shelf: research on civilisational mechanics, design and transition."
     write("library/index.html", page("", "./", meta(
         "Library · The Civilisational Papers", lib_desc, SITE + "library/", "og.png",
-        "The Civilisational Papers by Max Ramsahoye: the papers' covers on a shelf.")))
+        "The Civilisational Papers by Max Ramsahoye: the papers' covers on a shelf.")
+        + "\n" + collection_ld(all_p, SITE + "library/", "Library · The Civilisational Papers", lib_desc)))
     for p in all_p:
         title = plain(p["title"]) + (" " + plain(p["sub"]) if p["sub"] and plain(p["title"]).endswith(("?", "!"))
                                      else (": " + plain(p["sub"]) if p["sub"] else ""))
         desc = plain(p["desc"] or ("Forthcoming." if p["forthcoming"] else "In preparation.")).replace('"', "&quot;")
         write(f"library/{p['slug']}/index.html", page(p["slug"], "../", meta(
             f"{title} · The Civilisational Papers", desc, f"{SITE}library/{p['slug']}/",
-            f"og/{p['slug']}.png", f"The cover of {plain(p['title'])}, by Max Ramsahoye.")))
+            f"og/{p['slug']}.png", f"The cover of {plain(p['title'])}, by Max Ramsahoye.")
+            + "\n" + json_ld(article(p)) + "\n" + json_ld(breadcrumbs(p))))
 
 
 if __name__ == "__main__":
     build_index()
     build_papers()
     build_library()
+    build_sitemap()
