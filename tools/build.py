@@ -830,6 +830,9 @@ def build_glossary():
                 raise SystemExit(f"glossary-map.json has no entry {map_id}: run tools/glossary.py")
             ts.append({"term": name, "defs": [{"def": d, "from": []}]})
         groups.append((heading, ts))
+    # and last, the papers themselves: each with its subtitle and description
+    groups.append(("The Papers", [{"term": p["title"], "sub": p["sub"],
+                                   "defs": [{"def": p["desc"], "from": []}]} for p in papers() if p["desc"]]))
     glossary_page("glossary/index.html", "../", groups, everything=terms)
     glossary_page("glossary/v2/index.html", "../../", [(None, [by_key[k.lower()] for k in GLOSSARY_SELECTED])],
                   everything=terms, hidden=True)
@@ -855,7 +858,8 @@ def glossary_page(path, root, terms, everything, full=False, hidden=False):
                 srcs.append(f'<a class="gl-src" href="{p["url"]}lexicon/#{f_["id"]}"{accent_style(p)}>{p["title"]}</a>')
             # the saved glossary of every concept names the paper each definition is from
             src_line = f'<p class="gl-from">{"".join(srcs)}</p>' if full else ""
-            defs.append(f'<dd><p class="gl-def">{d["def"]}</p>{src_line}</dd>')
+            sub = f'<p class="gl-sub">{t["sub"]}</p>' if t.get("sub") else ""
+            defs.append(f'<dd>{sub}<p class="gl-def">{d["def"]}</p>{src_line}</dd>')
             ld_terms.append({"@type": "DefinedTerm", "name": text(t["term"]), "description": text(d["def"]),
                              "url": f"{url}#{tid}"})
         return (f'        <div class="gl-term" id="{tid}">\n'

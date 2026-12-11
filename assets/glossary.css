@@ -127,6 +127,15 @@
   line-height: 1.42;
 }
 
+/* a paper's subtitle, above its description */
+.gl-sub {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 22px;
+  line-height: 1.3;
+}
+
 /* the paper (or papers) whose definition it is, in the paper's colour */
 .gl-from {
   display: flex;
