@@ -685,6 +685,11 @@ GLOSSARY_V3 = [
               ("Civilisational Structures &amp; Scales of Agency", None)]),
 ]
 
+# Map definitions shortened here: each ends at the text given
+GLOSSARY_ENDS = {
+    "metamodernism": "multiple perspectives.",
+}
+
 # definitions for concepts the Map has no entry for: The Complex Emergence
 # Model's definition of civilisational structures, with its scales of agency
 GLOSSARY_WRITTEN = {
@@ -735,6 +740,11 @@ def build_glossary():
                 d = GLOSSARY_WRITTEN[name]
             elif map_id in from_map:
                 d = from_map[map_id]["def"]
+                end = GLOSSARY_ENDS.get(map_id)
+                if end:
+                    if end not in d:
+                        raise SystemExit(f"The Map's definition of {map_id} no longer has: {end}")
+                    d = d[:d.index(end) + len(end)]
             else:
                 raise SystemExit(f"glossary-map.json has no entry {map_id}: run tools/glossary.py")
             ts.append({"term": name, "defs": [{"def": d, "from": []}]})

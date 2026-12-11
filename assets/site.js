@@ -153,9 +153,10 @@
     window.addEventListener('resize', onScroll);
     onScroll();
   }
-  // from All papers down: the site's name top right and the progress ring
-  // top left, counting from the top of All papers to the end of the page
-  var allSec = document.getElementById('all');
+  // from All papers down (on the glossary, from its first concepts): the
+  // site's name top right and the progress ring top left, counting from
+  // there to the end of the page
+  var allSec = document.getElementById('all') || document.querySelector('.gl-letter');
   var ringFill = document.querySelector('.progress-ring-fill');
   if (allSec && ringFill) {
     var LEN = 2 * Math.PI * ringFill.r.baseVal.value;

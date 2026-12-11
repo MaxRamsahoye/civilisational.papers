@@ -68,6 +68,19 @@
     <p class="gl-none" hidden>No term matches.</p>
   </main>
 
+  <!-- from the first concepts down: the site's name top right, reading progress top left -->
+  <a class="fixed-title" href="{{R}}" tabindex="-1">The<br>Civilisational<br>Papers</a>
+  <svg class="progress-ring" viewBox="0 0 30 30" aria-hidden="true">
+    <circle class="progress-ring-track" cx="15" cy="15" r="13"/>
+    <circle class="progress-ring-fill" cx="15" cy="15" r="13"/>
+  </svg>
+  <div class="progress-edge" aria-hidden="true"><div class="progress-edge-fill"></div></div>
+  <button class="scroll-top-btn" type="button" aria-label="Scroll to top">
+    <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round">
+      <polygon points="14,9.078 20.328,18.922 14,15.969 7.672,18.922"/>
+    </svg>
+  </button>
+
   <script src="{{R}}assets/site.js"></script>
   <script>
     // find a term: as you type, only the terms (and their letters) that match stay

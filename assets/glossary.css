@@ -1,7 +1,9 @@
 /* ---------- the glossary: the concepts the papers define, A to Z ---------- */
 
+/* the column keeps clear of the site's name (top right) and the progress
+   ring (top left), which stay in the margins as you read */
 .gl-main {
-  width: min(980px, 100vw - 80px);
+  width: min(980px, 100vw - 520px);
   margin: 0 auto;
   padding: 176px 0 140px;
 }
@@ -152,6 +154,17 @@
   font-family: var(--serif);
   font-style: italic;
   font-size: 22px;
+}
+
+@media (max-width: 1500px) {
+  .gl-term { grid-template-columns: 220px minmax(0, 1fr); column-gap: 32px; }
+}
+
+/* below this the margins are too narrow for them: the column takes the
+   width, and the name and ring are left out (the edge bar stays) */
+@media (max-width: 1180px) {
+  .gl-main { width: min(980px, 100vw - 80px); }
+  .gl .fixed-title, .gl .progress-ring { display: none; }
 }
 
 @media (max-width: 860px) {
