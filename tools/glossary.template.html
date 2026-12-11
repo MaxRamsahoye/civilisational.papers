@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" class="hide-scrollbar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{{META}}
+  <link rel="icon" href="{{R}}favicon.svg?v=5" type="image/svg+xml" data-light="{{R}}favicon.svg?v=5" data-dark="{{R}}favicon-dark.svg?v=5">
+  <script>
+    try {
+      var sys = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      var t = localStorage.getItem('theme');
+      if (t && localStorage.getItem('themeSystem') !== sys) { t = null; localStorage.removeItem('theme'); }
+      if ((t || sys) === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      // the tab's icon follows the site's theme: black on light, white on dark
+      var ic = document.querySelector('link[rel=icon]');
+      if (ic && (t || sys) === 'dark') ic.href = ic.getAttribute('data-dark');
+    } catch (e) {}
+  </script>
+  <script>
+    // a refresh opens the page at the top, wherever it was left: the browser
+    // does not restore the scroll position, and an #anchor is dropped
+    try {
+      var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      if (nav && nav.type === 'reload') {
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+        window.scrollTo(0, 0);
+        addEventListener('load', function () { window.scrollTo(0, 0); });
+      } else if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'auto';
+      }
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,500&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <link href="{{R}}assets/site.css" rel="stylesheet">
+  <link href="{{R}}assets/papers.css" rel="stylesheet">
+  <link href="{{R}}assets/glossary.css" rel="stylesheet">
+</head>
+<body class="pp gl">
+  <a class="corner-title" href="{{R}}">The<br>Civilisational<br>Papers</a>
+  <p class="lib-byline">by <a href="https://maxramsahoye.github.io/max/">Max Ramsahoye</a></p>
+  {{NAV}}
+  <button class="theme-toggle" type="button" aria-label="Toggle theme (T)">
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+      <circle cx="12" cy="12" r="4.5"/>
+      <line x1="12" y1="2" x2="12" y2="5"/>
+      <line x1="12" y1="19" x2="12" y2="22"/>
+      <line x1="2" y1="12" x2="5" y2="12"/>
+      <line x1="19" y1="12" x2="22" y2="12"/>
+      <line x1="4.5" y1="4.5" x2="6.5" y2="6.5"/>
+      <line x1="17.5" y1="17.5" x2="19.5" y2="19.5"/>
+      <line x1="4.5" y1="19.5" x2="6.5" y2="17.5"/>
+      <line x1="17.5" y1="6.5" x2="19.5" y2="4.5"/>
+    </svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/>
+    </svg>
+  </button>
+
+  <main class="gl-main">
+    <header class="gl-head">
+      <h1 class="gl-title">Glossary</h1>
+      <p class="gl-intro">{{INTRO}}</p>
+      <div class="gl-tools">
+        <label class="visually-hidden" for="gl-find">Find a term</label>
+        <input id="gl-find" class="gl-find" type="search" placeholder="Find a term" autocomplete="off" spellcheck="false">
+        <span class="gl-count" aria-live="polite"><span class="gl-count-n">{{COUNT}}</span> terms</span>
+      </div>
+      <nav class="gl-letters" aria-label="Letters">{{LETTERS}}</nav>
+    </header>
+{{SECTIONS}}
+    <p class="gl-none" hidden>No term matches.</p>
+  </main>
+
+  <script src="{{R}}assets/site.js"></script>
+  <script>
+    // find a term: as you type, only the terms (and their letters) that match stay
+    (function () {
+      var input = document.getElementById('gl-find');
+      var terms = [].slice.call(document.querySelectorAll('.gl-term'));
+      var letters = [].slice.call(document.querySelectorAll('.gl-letter'));
+      var n = document.querySelector('.gl-count-n'), none = document.querySelector('.gl-none');
+      var fold = function (s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
+      terms.forEach(function (t) { t._name = fold(t.querySelector('dt').textContent); t._all = fold(t.textContent); });
+      input.addEventListener('input', function () {
+        var q = fold(input.value.trim()), shown = 0;
+        terms.forEach(function (t) {
+          var on = !q || t._all.indexOf(q) !== -1;
+          t.hidden = !on; if (on) shown++;
+        });
+        letters.forEach(function (l) { l.hidden = !l.querySelector('.gl-term:not([hidden])'); });
+        n.textContent = shown; none.hidden = shown > 0;
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -146,7 +146,7 @@ def template(name):
     their contents, so browsers fetch them afresh whenever they change."""
     with open(os.path.join(ROOT, "tools", name)) as f:
         page = f.read()
-    for asset in ("site.css", "papers.css", "site.js", "library.css", "library.js"):
+    for asset in ("site.css", "papers.css", "site.js", "library.css", "library.js", "glossary.css"):
         with open(os.path.join(ROOT, "assets", asset), "rb") as a:
             v = hashlib.sha1(a.read()).hexdigest()[:8]
         page = page.replace("assets/" + asset + '"', "assets/" + asset + "?v=" + v + '"')
@@ -400,12 +400,13 @@ def build_papers(path="index.html", root=""):
 
 def top_nav(here):
     """The menu at the top of the page: the main page, two of its sections
-    (the schema and the author), and the library."""
+    (the schema and the author), the library and the glossary."""
     main = "{{R}}" if R else "./"
     links = [("papers", "Main", main, ""),
              ("map", "Schema", ("{{R}}" if R else "") + "#map", " nav-section"),
              ("author", "Author", ("{{R}}" if R else "") + "#author", " nav-section"),
-             ("library", "Library", "{{R}}library/", "")]
+             ("library", "Library", "{{R}}library/", ""),
+             ("glossary", "Glossary", "{{R}}glossary/", "")]
     out = []
     for key, name, href, cls in links:
         cur = ' aria-current="page"' if key == here else ""
@@ -516,7 +517,7 @@ def breadcrumbs(p):
 def build_sitemap():
     """sitemap.xml: the main page, the library and each paper's page in it.
     Submit it once in Google Search Console (and Bing Webmaster Tools)."""
-    urls = [SITE, SITE + "library/"] + [f"{SITE}library/{p['slug']}/" for p in papers()]
+    urls = [SITE, SITE + "library/", SITE + "glossary/"] + [f"{SITE}library/{p['slug']}/" for p in papers()]
     body = "\n".join(f"  <url><loc>{u}</loc></url>" for u in urls)
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n'
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "\n</urlset>\n")
@@ -589,8 +590,75 @@ def build_library():
             + "\n" + json_ld(article(p)) + "\n" + json_ld(breadcrumbs(p))))
 
 
+# ---------- glossary/index.html: the concepts the papers define ----------
+
+MAP_URL = BASE + "civilisationtheory.map/"
+
+
+def term_id(name):
+    return re.sub(r"[^a-z0-9]+", "-", text(name).lower().replace("’", "")).strip("-")
+
+
+def build_glossary():
+    """Every concept the papers define, A to Z, in the papers' own words, each
+    linked to its entry on the paper's Concepts page. The terms come from
+    tools/glossary.json, which tools/glossary.py gathers from the papers."""
+    global R
+    R = "../"
+    with open(os.path.join(ROOT, "tools", "glossary.json")) as f:
+        terms = json.load(f)
+    by_slug = {p["slug"]: p for p in papers()}
+    groups = {}
+    for t in terms:
+        groups.setdefault(text(t["term"])[0].upper(), []).append(t)
+    sections, ld_terms = [], []
+    for letter, ts in groups.items():
+        items = []
+        for t in ts:
+            tid = term_id(t["term"])
+            defs = []
+            for d in t["defs"]:
+                srcs = []
+                for f_ in d["from"]:
+                    p = by_slug[f_["paper"]]
+                    srcs.append(f'<a class="gl-src" href="{p["url"]}lexicon/#{f_["id"]}"{accent_style(p)}>{p["title"]}</a>')
+                defs.append(f'<dd><p class="gl-def">{d["def"]}</p><p class="gl-from">{"".join(srcs)}</p></dd>')
+                ld_terms.append({"@type": "DefinedTerm", "name": text(t["term"]), "description": text(d["def"]),
+                                 "url": f"{SITE}glossary/#{tid}"})
+            items.append(f'        <div class="gl-term" id="{tid}">\n'
+                         f'          <dt><a href="#{tid}">{t["term"]}</a></dt>\n'
+                         f'          {"".join(defs)}\n'
+                         f'        </div>')
+        k = letter.lower()
+        sections.append(f'    <section class="gl-letter" id="letter-{k}" aria-labelledby="h-{k}">\n'
+                        f'      <h2 class="gl-l" id="h-{k}">{letter}</h2>\n'
+                        f'      <dl class="gl-list">\n' + "\n".join(items) + '\n      </dl>\n    </section>')
+    letters = "".join(
+        f'<a href="#letter-{c.lower()}">{c}</a>' if c in groups else f'<span aria-hidden="true">{c}</span>'
+        for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+    with_lex = [by_slug[s] for s in dict.fromkeys(f_["paper"] for t in terms for d in t["defs"] for f_ in d["from"])]
+    link = lambda p: f'<a href="{p["url"]}lexicon/"><em>{p["title"]}</em></a>'
+    intro = ("The concepts the papers define, in their own words, gathered from the Concepts pages of "
+             + ", ".join(link(p) for p in with_lex[:-1]) + " and " + link(with_lex[-1]) + ". "
+             + f'For the concepts of the wider field, in hundreds of linked entries, see '
+             f'<a href="{MAP_URL}"><em>The Civilisational Map</em></a>.')
+    desc = f"{len(terms)} concepts defined across the papers of Max Ramsahoye, A to Z, each in the paper’s own words."
+    head = meta("Glossary · The Civilisational Papers", desc, SITE + "glossary/", "og.png",
+                "The Civilisational Papers by Max Ramsahoye: the papers' covers on a shelf.")
+    head += "\n" + json_ld({"@type": "DefinedTermSet", "@id": SITE + "glossary/#terms",
+                            "name": "Glossary · The Civilisational Papers", "url": SITE + "glossary/",
+                            "description": desc, "author": AUTHOR, "isPartOf": {"@id": SITE + "#site"},
+                            "hasDefinedTerm": ld_terms})
+    page = (template("glossary.template.html").replace("{{META}}", head).replace("{{INTRO}}", intro)
+            .replace("{{COUNT}}", str(len(terms))).replace("{{LETTERS}}", letters)
+            .replace("{{SECTIONS}}", "\n".join(sections)).replace("{{NAV}}", top_nav("glossary"))
+            .replace("{{R}}", R))
+    write("glossary/index.html", page)
+
+
 if __name__ == "__main__":
     build_index()
     build_papers()
     build_library()
+    build_glossary()
     build_sitemap()
