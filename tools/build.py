@@ -668,6 +668,34 @@ def term_id(name):
 # the concepts the glossary shows, in the order it shows them: the site's
 # frame, from civilisation and its mechanics, through its risks, to its design.
 # glossary/v1/ keeps every concept.
+# the glossary (v3): its concepts under headings. Each is a Civilisational Map
+# entry (its id there), shown under the name given here; or, where the Map has
+# none, a definition in GLOSSARY_WRITTEN. tools/glossary.py copies the Map's
+# definitions into tools/glossary-map.json.
+GLOSSARY_V3 = [
+    ("Civilisational", [("Civilisational Mechanics", "civilisational-mechanics"),
+                        ("Civilisation Design", "civilisation-design"),
+                        ("Civilisational Transition", "civilisation-transition")]),
+    ("Meta", [("Metacrisis", "metacrisis"), ("Metamodernism", "metamodernism"), ("Metatheory", "metatheory")]),
+    ("Macro", [("Macrohistory", "macrohistory"), ("Macrosociology", "macrosociology"),
+               ("Macrostrategy", "macrostrategy")]),
+    ("More", [("Problem-Complex", "problem-complex"), ("Generative Dynamics", "generative-dynamics"),
+              ("Attractor States", "attractor-states"), ("Existential Risk", "existential-risk"),
+              ("World-Systems Theory", "world-systems-analysis"),
+              ("Civilisational Structures &amp; Scales of Agency", None)]),
+]
+
+# definitions for concepts the Map has no entry for: The Complex Emergence
+# Model's definition of civilisational structures, with its scales of agency
+GLOSSARY_WRITTEN = {
+    "Civilisational Structures &amp; Scales of Agency":
+        "The interacting layers into which a civilisation can be divided – its infrastructure, social structure "
+        "and superstructure – each shaping, and shaped by, the others; and the scales of agency through which "
+        "they act – individual agency (the microstructure), collective agency (the mesostructure) and the "
+        "historical process (the macrostructure).",
+}
+
+# the glossary's previous selection (v2), kept at glossary/v2/
 GLOSSARY_SELECTED = [
     "Civilisation", "Civilisational Structures", "Civilisational Dynamics", "Macrohistory",
     "Major Technological Transitions", "Multi-Polar Trap", "Attractor States", "Existential Risk",
@@ -684,24 +712,43 @@ GLOSSARY_TOOLS = """      <div class="gl-tools">
 
 
 def build_glossary():
-    """The glossary, in two versions from the same terms (tools/glossary.json,
-    which tools/glossary.py gathers from the papers' Concepts pages), each term
-    in its paper's own words and linked to its entry there:
-      glossary/     the concepts most important to the site, in GLOSSARY_SELECTED's order
-      glossary/v1/  every concept, A to Z, with a search: kept, but not in the
-                    menu, the sitemap or search engines"""
+    """The glossary, and its earlier versions, kept but out of the menu, the
+    sitemap and search engines:
+      glossary/     the concepts of GLOSSARY_V3, under their headings
+      glossary/v2/  the ten of GLOSSARY_SELECTED, from the papers' Concepts pages
+      glossary/v1/  every concept on the papers' Concepts pages, A to Z, with a search
+    The papers' concepts are in tools/glossary.json and the Map's in
+    tools/glossary-map.json, both gathered by tools/glossary.py."""
     with open(os.path.join(ROOT, "tools", "glossary.json")) as f:
         terms = json.load(f)
+    with open(os.path.join(ROOT, "tools", "glossary-map.json")) as f:
+        from_map = json.load(f)
     by_key = {text(t["term"]).lower(): t for t in terms}
     missing = [k for k in GLOSSARY_SELECTED if k.lower() not in by_key]
     if missing:
         raise SystemExit(f"GLOSSARY_SELECTED names terms the papers do not define: {missing}")
-    chosen = [by_key[k.lower()] for k in GLOSSARY_SELECTED]
-    glossary_page("glossary/index.html", "../", chosen, everything=terms)
+    groups = []
+    for heading, items in GLOSSARY_V3:
+        ts = []
+        for name, map_id in items:
+            if map_id is None:
+                d = GLOSSARY_WRITTEN[name]
+            elif map_id in from_map:
+                d = from_map[map_id]["def"]
+            else:
+                raise SystemExit(f"glossary-map.json has no entry {map_id}: run tools/glossary.py")
+            ts.append({"term": name, "defs": [{"def": d, "from": []}]})
+        groups.append((heading, ts))
+    glossary_page("glossary/index.html", "../", groups, everything=terms)
+    glossary_page("glossary/v2/index.html", "../../", [(None, [by_key[k.lower()] for k in GLOSSARY_SELECTED])],
+                  everything=terms, hidden=True)
     glossary_page("glossary/v1/index.html", "../../", terms, everything=terms, full=True)
 
 
-def glossary_page(path, root, terms, everything, full=False):
+def glossary_page(path, root, terms, everything, full=False, hidden=False):
+    """One version of the glossary. terms is every concept (full: A to Z, with
+    a search), or else a list of (heading, concepts), the heading None for none."""
+    hidden = hidden or full
     global R
     R = root
     by_slug = {p["slug"]: p for p in papers()}
@@ -742,9 +789,13 @@ def glossary_page(path, root, terms, everything, full=False):
             for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ")
         tools = GLOSSARY_TOOLS.replace("{{LETTERS}}", letters)
     else:
-        # the chosen few, in their order, one list
-        sections.append('    <section class="gl-letter gl-chosen">\n      <dl class="gl-list">\n'
-                        + "\n".join(term_html(t) for t in terms) + '\n      </dl>\n    </section>')
+        # the chosen few, in their order, under their headings
+        for k, (heading, ts) in enumerate(terms):
+            h = (f'      <h2 class="gl-l" id="{term_id(heading)}-h">{heading}</h2>\n' if heading else "")
+            label = f' aria-labelledby="{term_id(heading)}-h"' if heading else ""
+            sections.append(f'    <section class="gl-letter gl-chosen"{label}>\n{h}      <dl class="gl-list">\n'
+                            + "\n".join(term_html(t) for t in ts) + '\n      </dl>\n    </section>')
+        terms = [t for _, ts in terms for t in ts]
         tools = ""
     with_lex = [by_slug[s] for s in dict.fromkeys(f_["paper"] for t in everything for d in t["defs"] for f_ in d["from"])]
     link = lambda p: f'<a href="{p["url"]}lexicon/"><em>{p["title"]}</em></a>'
@@ -760,7 +811,7 @@ def glossary_page(path, root, terms, everything, full=False):
               f'<a href="{MAP_URL}"><em>The Civilisational Map</em></a>.')
     title = "Glossary · The Civilisational Papers" if not full else "Glossary (every concept) · The Civilisational Papers"
     head = meta(title, desc, url, "og.png", "The Civilisational Papers by Max Ramsahoye: the papers' covers on a shelf.")
-    if full:
+    if hidden:
         head += '\n  <meta name="robots" content="noindex">'
     else:
         head += "\n" + json_ld({"@type": "DefinedTermSet", "@id": url + "#terms", "name": title, "url": url,

@@ -1,0 +1,58 @@
+{
+ "civilisational-mechanics": {
+  "title": "Civilisational Mechanics",
+  "def": "<em>Civilisational mechanics</em> is the study of how a civilisation actually works – the dynamics, incentives, feedback loops and structures that generate its behaviour over time – and of how those same mechanics produce crisis, risk and decline. Where civilisation design asks what could be built, civilisational mechanics asks what is already running, and why its outcomes so often escape anyone’s intentions."
+ },
+ "civilisation-design": {
+  "title": "Civilisation Design",
+  "def": "<em>Civilisation design</em> is the deliberate design of the basic structures of civilisation – its political economy (structure), cultural psychology (superstructure) and technology (infrastructure) – as one integrated system, rather than reform within the existing one. Because a change to one layer tends to be reabsorbed by the others, the three must be designed to be compatible, and the design must include a viable path of transition that avoids both destruction and dystopia along the way."
+ },
+ "civilisation-transition": {
+  "title": "Civilisational Transition",
+  "def": "<em>Civilisation transition</em> is the process of moving from the present civilisation to a designed one: the path, rather than the destination, of civilisation design. A viable transition must remain functional at every stage, keeping people fed, housed and governed while the underlying structures change, and must avoid both failure modes of existential risk along the way – collapse into destruction, or capture by concentrated power. Transition is therefore a design problem in its own right, rather than something that follows automatically from a good blueprint."
+ },
+ "metacrisis": {
+  "title": "The Metacrisis",
+  "def": "‘The Metacrisis’ is a conceptual frame for capturing civilisation’s total problem complex, the generative dynamics that (re)produce it and the attractor states it vectors towards. It marks the terminal phase in the developmental process of the current world-system, which is now emergently posing an existential risk to humanity."
+ },
+ "metamodernism": {
+  "title": "Metamodernism",
+  "def": "<em>Metamodernism</em> is a cultural and philosophical sensibility that moves beyond postmodernism without returning to modernism: it holds the modern capacity for sincerity, hope and grand projects together with the postmodern awareness of irony, context and multiple perspectives. The term was introduced by Timotheus Vermeulen and Robin van den Akker (2010), and developed politically by Hanzi Freinacht in <em>The Listening Society</em> (2017). Its characteristic mood is what Timotheus Vermeulen and Robin van den Akker called an oscillation: sincere commitment to large aims, held together with an ironic awareness of their limits."
+ },
+ "metatheory": {
+  "title": "Metatheory",
+  "def": "<em>Metatheory</em> is theory about theories: the study of the frameworks, assumptions and methods through which the world is understood, and of how different theories relate, conflict and might be integrated. It gathers the sciences of systems, evolution and strategy, the critical tradition, theories of technology and the study of replicators on which the rest of the map draws."
+ },
+ "macrohistory": {
+  "title": "Macrohistory",
+  "def": "<em>Macrohistory</em> is the study of history at the largest scales – the long-run patterns, stages and trajectories of civilisations, and the forces that drive them. It asks whether history has a direction, how civilisations rise and fall, and where the present sits within the arc of human and planetary history."
+ },
+ "macrosociology": {
+  "title": "Macrosociology",
+  "def": "<em>Macrosociology</em> studies societies as wholes – their structures of power, institutions, cultures and systems of meaning – and how these shape and are shaped by the people within them. It examines how power is exercised and legitimated, and how a civilisation’s culture enables, or prevents, it from understanding itself."
+ },
+ "macrostrategy": {
+  "title": "Macrostrategy",
+  "def": "<em>Macrostrategy</em>, as developed by Nick Bostrom and the Future of Humanity Institute, is the study of how long-term outcomes for humanity depend on present choices – which interventions matter most, in what order, and in light of which crucial considerations. It seeks the big-picture strategy by which civilisation might navigate transformative technologies safely."
+ },
+ "problem-complex": {
+  "title": "Problem Complex",
+  "def": "The <em>problem complex</em> is the full set of interlocking crises that make up the visible face of the metacrisis – ecological, technological, cultural, geopolitical, macroeconomic and bio-psycho-social. Each is a field of problems in its own right, but they share causes, amplify one another and cannot be solved in isolation."
+ },
+ "generative-dynamics": {
+  "title": "Generative Dynamics",
+  "def": "<em>Generative dynamics</em> are the underlying patterns that keep producing the crises of the problem complex: the game-theoretic, systemic, economic, psychological, epistemic and mythic structures from which particular problems arise. Addressing a crisis without changing the dynamics that generate it tends only to move the problem elsewhere."
+ },
+ "attractor-states": {
+  "title": "Attractor States",
+  "def": "<em>Attractor states</em> are the end-states towards which a system tends, whatever its starting point. Applied to civilisation, the metacrisis is often described in terms of three: the first attractor of catastrophe, the second attractor of dystopia, and the third attractor of alignment – the narrow path between the two."
+ },
+ "existential-risk": {
+  "title": "Existential Risk",
+  "def": "An <em>existential risk</em> is a risk that threatens the extinction of humanity, or the permanent and drastic curtailment of its potential. Formalised by Nick Bostrom (2002) and developed within existential risk studies, the concept is usually applied to discrete hazards such as advanced AI, engineered pandemics, nuclear war and severe climate change."
+ },
+ "world-systems-analysis": {
+  "title": "World-Systems Analysis",
+  "def": "<em>World-systems analysis</em> is Immanuel Wallerstein’s approach to history, which takes as its unit not the nation-state but the world-system: the capitalist world-economy that emerged in the sixteenth century, divided into a core, a semi-periphery and a periphery between which surplus flows. Development and underdevelopment are two sides of one system."
+ }
+}
