@@ -592,3 +592,41 @@ html.hero-in .scroll-cue { animation-delay: 1.5s; }
   html.hero-in .opening > :not(.marks),
   html.hero-in .marks li { animation-name: hero-fade; }
 }
+
+/* ---------- moving between pages (main, library, glossary): the old page
+   lifts away as the new one rises in, while the site's name, the menu and
+   the theme toggle hold still. Browsers without cross-page view
+   transitions simply change page, as before ---------- */
+
+@view-transition { navigation: auto; }
+
+.corner-title { view-transition-name: site-title; }
+.site-nav { view-transition-name: site-nav; }
+.theme-toggle { view-transition-name: theme-toggle; }
+
+::view-transition-old(root) {
+  animation: page-out 0.22s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: page-in 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) 0.08s both;
+}
+
+/* the held parts cross-fade quickly, so the menu's underline moves to the new page */
+::view-transition-group(site-title),
+::view-transition-group(site-nav),
+::view-transition-group(theme-toggle) {
+  animation-duration: 0.3s;
+}
+
+@keyframes page-out {
+  to { opacity: 0; transform: translateY(-10px); }
+}
+
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
