@@ -4,13 +4,13 @@
 
 :root {
   --sepia: #fbf6ec;
-  --sepia-deep: #f2e9d6;
+  --sepia-deep: #f7f0e1;
   --wrap: min(1180px, 100vw - 80px);
 }
 
 html[data-theme="dark"] {
   --sepia: #141414;
-  --sepia-deep: #1f1f1f;
+  --sepia-deep: #1a1a1a;
   --band-bg: #141414;
 }
 
