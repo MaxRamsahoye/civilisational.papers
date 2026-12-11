@@ -100,6 +100,7 @@
   }
 
   function select(i, animate, byHand) {
+    document.querySelectorAll('details.cite[open]').forEach(function (d) { d.open = false; });
     i = (i + books.length) % books.length;
     if (byHand !== undefined) setAddress(byHand ? i : null);
     if (copyBtn) copyBtn.textContent = 'Copy link';
@@ -150,7 +151,8 @@
   function hold() { elapsed = 0; limit = HOLD; }
 
   function tick(t) {
-    if (last !== null && !hovering && !document.hidden) {
+    // and a citation open on the stage holds the paper there while it is read
+    if (last !== null && !hovering && !document.hidden && !document.querySelector('details.cite[open]')) {
       elapsed += Math.min(100, t - last);
     }
     last = t;

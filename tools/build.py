@@ -295,6 +295,65 @@ def label(p):
     return f'<p class="pp-label">{p["cat"]}</p>'
 
 
+# ---------- citing a paper ----------
+
+# the year each paper was published: all of them in 2026 (its site's first
+# version, or the essay's date on the Substack)
+CITE_YEAR = {}
+DEFAULT_YEAR = 2026
+
+
+def full_title(p):
+    """The title and subtitle as one, the way a citation gives them."""
+    t, s = text(p["title"]), text(p["sub"] or "")
+    if not s:
+        return t
+    # no colon after a question or exclamation, nor before a subtitle that
+    # carries on the title's sentence (The Metacrisis as Problem Complex...)
+    return f"{t} {s}" if t.endswith(("?", "!")) or s[:1].islower() else f"{t}: {s}"
+
+
+def _bib(s):
+    """Plain text for BibTeX: its own quotes and dashes, its braces kept safe."""
+    for a, b in (("‘", "`"), ("’", "'"), ("“", "``"), ("”", "''"), ("–", "--"), ("—", "---"),
+                 ("&", r"\&"), ("%", r"\%"), ("#", r"\#"), ("_", r"\_")):
+        s = s.replace(a, b)
+    return s
+
+
+def citation(p):
+    """The paper's citation, in author-date style, and as a BibTeX entry."""
+    year = CITE_YEAR.get(p["slug"], DEFAULT_YEAR)
+    wip = p["slug"] in WIP
+    where = "Global Maxima (Substack)" if "substack.com" in (p["url"] or "") else "The Civilisational Papers"
+    plain_text = (f"Ramsahoye, Max. {year}. “{full_title(p)}.” "
+                  + ("Working paper, " if wip else "") + f"{where}. {p['url']}")
+    words = re.findall(r"[a-z0-9]+", text(p["title"]).lower())
+    first = next((w for w in words if w not in ("the", "a", "an", "of", "still", "in")), words[0])
+    bib = (f"@misc{{ramsahoye{year}{first},\n"
+           f"  author       = {{Ramsahoye, Max}},\n"
+           f"  title        = {{{{{_bib(full_title(p))}}}}},\n"
+           f"  year         = {{{year}}},\n"
+           f"  howpublished = {{{_bib(where)}}},\n"
+           f"  url          = {{{p['url']}}},\n"
+           + ("  note         = {Working paper},\n" if wip else "")
+           + "}")
+    return plain_text, bib
+
+
+def cite_button(p):
+    """Cite: a panel with the paper's citation, to copy as it is or as BibTeX."""
+    plain_text, bib = citation(p)
+    esc = lambda s: html.escape(s, quote=True)
+    return (f'<details class="cite"><summary class="btn btn-outline">Cite</summary>'
+            f'<div class="cite-panel" role="group" aria-label="Cite {esc(text(p["title"]))}">'
+            f'<p class="cite-text">{esc(plain_text)}</p>'
+            f'<p class="cite-copy">'
+            f'<button type="button" data-copy="{esc(plain_text)}">Copy citation</button>'
+            f'<button type="button" data-copy="{esc(bib)}">Copy BibTeX</button>'
+            f'</p></div></details>')
+
+
 # the papers whose sites have their own PDF page, at <site>/pdf/
 HAS_PDF = {"civilisation-research-paradigm", "multi-scale-ethics", "complex-emergence-model", "metacrisis",
            "capital-ai", "capitalist-self-destruction", "technological-transitions", "meta-utopia"}
@@ -311,8 +370,8 @@ def read_links(p):
         return f'<p class="pp-actions"><span class="tag">{note}</span></p>'
     pdf = (f'<a class="btn btn-outline" href="{p["url"]}pdf/" aria-label="{plain(p["title"])} as a PDF">PDF</a>'
            if p["slug"] in HAS_PDF else "")
-    return (f'<p class="pp-actions"><span class="pp-btns"><a class="btn btn-outline" href="{p["url"]}">Read</a>{pdf}</span>'
-            f'<span class="pp-domain">{p["repo"]}</span></p>')
+    return (f'<div class="pp-actions"><span class="pp-btns"><a class="btn btn-outline" href="{p["url"]}">Read</a>{pdf}'
+            f'{cite_button(p)}</span><span class="pp-domain">{p["repo"]}</span></div>')
 
 
 def build_papers(path="index.html", root=""):

@@ -54,6 +54,33 @@
     });
   });
 
+  /* ---------- cite a paper: one panel open at a time, closed by a click
+     elsewhere or Escape; its buttons copy the citation or its BibTeX ---------- */
+
+  var cites = [].slice.call(document.querySelectorAll('details.cite'));
+  cites.forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open) cites.forEach(function (o) { if (o !== d) o.open = false; });
+    });
+    d.querySelectorAll('[data-copy]').forEach(function (btn) {
+      var label = btn.textContent;
+      btn.addEventListener('click', function () {
+        var done = function () {
+          btn.textContent = 'Copied';
+          setTimeout(function () { btn.textContent = label; }, 1600);
+        };
+        if (navigator.clipboard) navigator.clipboard.writeText(btn.dataset.copy).then(done, function () {});
+      });
+    });
+  });
+  document.addEventListener('click', function (e) {
+    cites.forEach(function (d) { if (d.open && !d.contains(e.target)) d.open = false; });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    cites.forEach(function (d) { if (d.open) { d.open = false; d.querySelector('summary').focus(); } });
+  });
+
   /* ---------- ripple ---------- */
 
   document.addEventListener('pointerdown', function (e) {
