@@ -715,7 +715,9 @@ def glossary_page(path, root, terms, everything, full=False):
             for f_ in d["from"]:
                 p = by_slug[f_["paper"]]
                 srcs.append(f'<a class="gl-src" href="{p["url"]}lexicon/#{f_["id"]}"{accent_style(p)}>{p["title"]}</a>')
-            defs.append(f'<dd><p class="gl-def">{d["def"]}</p><p class="gl-from">{"".join(srcs)}</p></dd>')
+            # the saved glossary of every concept names the paper each definition is from
+            src_line = f'<p class="gl-from">{"".join(srcs)}</p>' if full else ""
+            defs.append(f'<dd><p class="gl-def">{d["def"]}</p>{src_line}</dd>')
             ld_terms.append({"@type": "DefinedTerm", "name": text(t["term"]), "description": text(d["def"]),
                              "url": f"{url}#{tid}"})
         return (f'        <div class="gl-term" id="{tid}">\n'
