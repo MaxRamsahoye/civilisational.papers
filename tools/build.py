@@ -390,10 +390,10 @@ def build_papers(path="index.html", root=""):
 
 def top_nav(here):
     """The menu at the top of the page: the main page, two of its sections
-    (the schematic and the author), and the library."""
+    (the schema and the author), and the library."""
     main = "{{R}}" if R else "./"
     links = [("papers", "Main", main, ""),
-             ("map", "Schematic", ("{{R}}" if R else "") + "#map", " nav-section"),
+             ("map", "Schema", ("{{R}}" if R else "") + "#map", " nav-section"),
              ("author", "Author", ("{{R}}" if R else "") + "#author", " nav-section"),
              ("library", "Library", "{{R}}library/", "")]
     out = []
