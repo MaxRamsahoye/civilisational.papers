@@ -817,8 +817,7 @@ def glossary_page(path, root, terms, everything, full=False, hidden=False):
         n = {5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten", 12: "twelve"}.get(len(terms), str(len(terms)))
         intro = "The concepts most central to the papers. "
         desc = f"The {n} concepts most central to the papers of Max Ramsahoye, each in the paper’s own words."
-    intro += (f'For the concepts of the wider field, in hundreds of linked entries, see '
-              f'<a href="{MAP_URL}"><em>The Civilisational Map</em></a>.')
+    intro += f'For more concepts from the wider field see <a href="{MAP_URL}"><em>The Civilisational Map</em></a>.'
     title = "Glossary · The Civilisational Papers" if not full else "Glossary (every concept) · The Civilisational Papers"
     head = meta(title, desc, url, "og.png", "The Civilisational Papers by Max Ramsahoye: the papers' covers on a shelf.")
     if hidden:
