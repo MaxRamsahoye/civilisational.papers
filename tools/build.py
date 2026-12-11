@@ -706,13 +706,13 @@ GLOSSARY_OWN = {
         "to develop specifications for prototype systems that can scale to meet them.",
     # CRP
     "Civilisational Transition":
-        "Civilisational Transition is focused on the theory of systems-change or macrostrategy to implement the "
+        "Civilisational transition is focused on the theory of systems-change or macrostrategy to implement the "
         "design of an ideal civilisation: to transition from the actually-existing self-terminating world-system "
         "to an alternative viable world-system. Plainly put, it’s about getting from here to there (what "
         "Buckminster Fuller termed the Critical Path).",
     # CRP
     "Metacrisis":
-        "The Metacrisis is (a conceptual frame for capturing) civilisation’s total problem complex, the "
+        "The metacrisis is (a conceptual frame for capturing) civilisation’s total problem complex, the "
         "generative dynamics that (re)produce it and the attractor states it vectors towards. It marks the "
         "terminal phase in the developmental process of the current life-world-system, which is now emergently "
         "posing an existential risk to humanity.",
@@ -720,7 +720,7 @@ GLOSSARY_OWN = {
     "Metamodernism":
         "Metamodernism is a cultural paradigm that has emerged in response to both modernism and postmodernism "
         "with the purpose of arriving at a higher-order synthesis. Metamodernism reflects an oscillation between "
-        "competing ‘cultural logics’ such as the modern faith in progress with the postmodern skepticism of "
+        "competing ‘cultural logics’ such as the modern faith in progress with the postmodern scepticism of "
         "grand narratives.",
     # CRP
     "Metatheory":
