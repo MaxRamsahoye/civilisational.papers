@@ -59,7 +59,7 @@ SECTIONS = [
          "A Multi-Agent Model of Major Technological Transitions", None,
          "The civilisation-wide diffusion of a new tech stack is not predetermined by competitive pressures, but is <em>enacted</em> by the power-elite’s response to them.",
          "#e7ebf6", "#1f357f"),
-        ("fundamental-conflict-theory", "forthcoming:fundamentalconflict.global",
+        ("fundamental-conflict-theory", "forthcoming",
          "Fundamental Conflict Theory", "Generative Conditions of Multi-Polar Dynamics", None, "#1d2a3a", "#f2c14e"),
     ]),
     ("civilisation-design", "Civilisation Design &amp; Transition", [
