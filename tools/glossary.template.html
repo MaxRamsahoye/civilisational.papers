@@ -63,12 +63,7 @@
     <header class="gl-head">
       <h1 class="gl-title">Glossary</h1>
       <p class="gl-intro">{{INTRO}}</p>
-      <div class="gl-tools">
-        <label class="visually-hidden" for="gl-find">Find a term</label>
-        <input id="gl-find" class="gl-find" type="search" placeholder="Find a term" autocomplete="off" spellcheck="false">
-        <span class="gl-count" aria-live="polite"><span class="gl-count-n">{{COUNT}}</span> terms</span>
-      </div>
-      <nav class="gl-letters" aria-label="Letters">{{LETTERS}}</nav>
+{{TOOLS}}
     </header>
 {{SECTIONS}}
     <p class="gl-none" hidden>No term matches.</p>
@@ -79,6 +74,7 @@
     // find a term: as you type, only the terms (and their letters) that match stay
     (function () {
       var input = document.getElementById('gl-find');
+      if (!input) return;   // the short glossary has no search
       var terms = [].slice.call(document.querySelectorAll('.gl-term'));
       var letters = [].slice.call(document.querySelectorAll('.gl-letter'));
       var n = document.querySelector('.gl-count-n'), none = document.querySelector('.gl-none');

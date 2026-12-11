@@ -660,61 +660,111 @@ def term_id(name):
     return re.sub(r"[^a-z0-9]+", "-", text(name).lower().replace("’", "")).strip("-")
 
 
+# the concepts the glossary shows, in the order it shows them: the site's
+# frame, from civilisation and its mechanics, through its risks, to its design.
+# glossary/v1/ keeps every concept.
+GLOSSARY_SELECTED = [
+    "Civilisation", "Civilisational Structures", "Civilisational Dynamics", "Macrohistory",
+    "Major Technological Transitions", "Multi-Polar Trap", "Attractor States", "Existential Risk",
+    "World-System", "Civilisation Design",
+]
+
+# the search and the alphabet, for the glossary of every concept
+GLOSSARY_TOOLS = """      <div class="gl-tools">
+        <label class="visually-hidden" for="gl-find">Find a term</label>
+        <input id="gl-find" class="gl-find" type="search" placeholder="Find a term" autocomplete="off" spellcheck="false">
+        <span class="gl-count" aria-live="polite"><span class="gl-count-n">{{COUNT}}</span> terms</span>
+      </div>
+      <nav class="gl-letters" aria-label="Letters">{{LETTERS}}</nav>"""
+
+
 def build_glossary():
-    """Every concept the papers define, A to Z, in the papers' own words, each
-    linked to its entry on the paper's Concepts page. The terms come from
-    tools/glossary.json, which tools/glossary.py gathers from the papers."""
-    global R
-    R = "../"
+    """The glossary, in two versions from the same terms (tools/glossary.json,
+    which tools/glossary.py gathers from the papers' Concepts pages), each term
+    in its paper's own words and linked to its entry there:
+      glossary/     the concepts most important to the site, in GLOSSARY_SELECTED's order
+      glossary/v1/  every concept, A to Z, with a search: kept, but not in the
+                    menu, the sitemap or search engines"""
     with open(os.path.join(ROOT, "tools", "glossary.json")) as f:
         terms = json.load(f)
+    by_key = {text(t["term"]).lower(): t for t in terms}
+    missing = [k for k in GLOSSARY_SELECTED if k.lower() not in by_key]
+    if missing:
+        raise SystemExit(f"GLOSSARY_SELECTED names terms the papers do not define: {missing}")
+    chosen = [by_key[k.lower()] for k in GLOSSARY_SELECTED]
+    glossary_page("glossary/index.html", "../", chosen, everything=terms)
+    glossary_page("glossary/v1/index.html", "../../", terms, everything=terms, full=True)
+
+
+def glossary_page(path, root, terms, everything, full=False):
+    global R
+    R = root
     by_slug = {p["slug"]: p for p in papers()}
-    groups = {}
-    for t in terms:
-        groups.setdefault(text(t["term"])[0].upper(), []).append(t)
-    sections, ld_terms = [], []
-    for letter, ts in groups.items():
-        items = []
-        for t in ts:
-            tid = term_id(t["term"])
-            defs = []
-            for d in t["defs"]:
-                srcs = []
-                for f_ in d["from"]:
-                    p = by_slug[f_["paper"]]
-                    srcs.append(f'<a class="gl-src" href="{p["url"]}lexicon/#{f_["id"]}"{accent_style(p)}>{p["title"]}</a>')
-                defs.append(f'<dd><p class="gl-def">{d["def"]}</p><p class="gl-from">{"".join(srcs)}</p></dd>')
-                ld_terms.append({"@type": "DefinedTerm", "name": text(t["term"]), "description": text(d["def"]),
-                                 "url": f"{SITE}glossary/#{tid}"})
-            items.append(f'        <div class="gl-term" id="{tid}">\n'
-                         f'          <dt><a href="#{tid}">{t["term"]}</a></dt>\n'
-                         f'          {"".join(defs)}\n'
-                         f'        </div>')
-        k = letter.lower()
-        sections.append(f'    <section class="gl-letter" id="letter-{k}" aria-labelledby="h-{k}">\n'
-                        f'      <h2 class="gl-l" id="h-{k}">{letter}</h2>\n'
-                        f'      <dl class="gl-list">\n' + "\n".join(items) + '\n      </dl>\n    </section>')
-    letters = "".join(
-        f'<a href="#letter-{c.lower()}">{c}</a>' if c in groups else f'<span aria-hidden="true">{c}</span>'
-        for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ")
-    with_lex = [by_slug[s] for s in dict.fromkeys(f_["paper"] for t in terms for d in t["defs"] for f_ in d["from"])]
+    url = SITE + path[:-len("index.html")]
+
+    def term_html(t):
+        tid = term_id(t["term"])
+        defs = []
+        for d in t["defs"]:
+            srcs = []
+            for f_ in d["from"]:
+                p = by_slug[f_["paper"]]
+                srcs.append(f'<a class="gl-src" href="{p["url"]}lexicon/#{f_["id"]}"{accent_style(p)}>{p["title"]}</a>')
+            defs.append(f'<dd><p class="gl-def">{d["def"]}</p><p class="gl-from">{"".join(srcs)}</p></dd>')
+            ld_terms.append({"@type": "DefinedTerm", "name": text(t["term"]), "description": text(d["def"]),
+                             "url": f"{url}#{tid}"})
+        return (f'        <div class="gl-term" id="{tid}">\n'
+                f'          <dt><a href="#{tid}">{t["term"]}</a></dt>\n'
+                f'          {"".join(defs)}\n'
+                f'        </div>')
+
+    ld_terms, sections = [], []
+    if full:
+        # A to Z, under each letter, with a search and an alphabet
+        groups = {}
+        for t in terms:
+            groups.setdefault(text(t["term"])[0].upper(), []).append(t)
+        for letter, ts in groups.items():
+            k = letter.lower()
+            sections.append(f'    <section class="gl-letter" id="letter-{k}" aria-labelledby="h-{k}">\n'
+                            f'      <h2 class="gl-l" id="h-{k}">{letter}</h2>\n'
+                            f'      <dl class="gl-list">\n' + "\n".join(term_html(t) for t in ts)
+                            + '\n      </dl>\n    </section>')
+        letters = "".join(
+            f'<a href="#letter-{c.lower()}">{c}</a>' if c in groups else f'<span aria-hidden="true">{c}</span>'
+            for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+        tools = GLOSSARY_TOOLS.replace("{{LETTERS}}", letters)
+    else:
+        # the chosen few, in their order, one list
+        sections.append('    <section class="gl-letter gl-chosen">\n      <dl class="gl-list">\n'
+                        + "\n".join(term_html(t) for t in terms) + '\n      </dl>\n    </section>')
+        tools = ""
+    with_lex = [by_slug[s] for s in dict.fromkeys(f_["paper"] for t in everything for d in t["defs"] for f_ in d["from"])]
     link = lambda p: f'<a href="{p["url"]}lexicon/"><em>{p["title"]}</em></a>'
-    intro = ("The concepts the papers define, in their own words, gathered from the Concepts pages of "
-             + ", ".join(link(p) for p in with_lex[:-1]) + " and " + link(with_lex[-1]) + ". "
-             + f'For the concepts of the wider field, in hundreds of linked entries, see '
-             f'<a href="{MAP_URL}"><em>The Civilisational Map</em></a>.')
-    desc = f"{len(terms)} concepts defined across the papers of Max Ramsahoye, A to Z, each in the paper’s own words."
-    head = meta("Glossary · The Civilisational Papers", desc, SITE + "glossary/", "og.png",
-                "The Civilisational Papers by Max Ramsahoye: the papers' covers on a shelf.")
-    head += "\n" + json_ld({"@type": "DefinedTermSet", "@id": SITE + "glossary/#terms",
-                            "name": "Glossary · The Civilisational Papers", "url": SITE + "glossary/",
-                            "description": desc, "author": AUTHOR, "isPartOf": {"@id": SITE + "#site"},
-                            "hasDefinedTerm": ld_terms})
+    papers_list = ", ".join(link(p) for p in with_lex[:-1]) + " and " + link(with_lex[-1])
+    if full:
+        intro = f"The concepts the papers define, in their own words, gathered from the Concepts pages of {papers_list}. "
+        desc = f"{len(terms)} concepts defined across the papers of Max Ramsahoye, A to Z, each in the paper’s own words."
+    else:
+        n = {5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten", 12: "twelve"}.get(len(terms), str(len(terms)))
+        intro = (f"The {n} concepts most central to the papers, in the papers’ own words, from the Concepts "
+                 f"pages of {papers_list}, where many more are defined. ")
+        desc = f"The {n} concepts most central to the papers of Max Ramsahoye, each in the paper’s own words."
+    intro += (f'For the concepts of the wider field, in hundreds of linked entries, see '
+              f'<a href="{MAP_URL}"><em>The Civilisational Map</em></a>.')
+    title = "Glossary · The Civilisational Papers" if not full else "Glossary (every concept) · The Civilisational Papers"
+    head = meta(title, desc, url, "og.png", "The Civilisational Papers by Max Ramsahoye: the papers' covers on a shelf.")
+    if full:
+        head += '\n  <meta name="robots" content="noindex">'
+    else:
+        head += "\n" + json_ld({"@type": "DefinedTermSet", "@id": url + "#terms", "name": title, "url": url,
+                                "description": desc, "author": AUTHOR, "isPartOf": {"@id": SITE + "#site"},
+                                "hasDefinedTerm": ld_terms})
     page = (template("glossary.template.html").replace("{{META}}", head).replace("{{INTRO}}", intro)
-            .replace("{{COUNT}}", str(len(terms))).replace("{{LETTERS}}", letters)
+            .replace("{{TOOLS}}", tools).replace("{{COUNT}}", str(len(terms)))
             .replace("{{SECTIONS}}", "\n".join(sections)).replace("{{NAV}}", top_nav("glossary"))
             .replace("{{R}}", R))
-    write("glossary/index.html", page)
+    write(path, page)
 
 
 if __name__ == "__main__":
