@@ -63,7 +63,7 @@ SECTIONS = [
          "Fundamental Conflict Theory", "Generative Conditions of Multi-Polar Dynamics", None, "#1d2a3a", "#f2c14e"),
     ]),
     ("civilisation-design", "Civilisation Design &amp; Transition", [
-        ("pax-machina", "forthcoming:historybeginsagain.ai",
+        ("pax-machina", "forthcoming",
          "History Begins Again!", "The End of ‘the End of History’ in the Age of AGI",
          "Since Fukuyama’s declaration of ‘the end of history’, it has been widely assumed that a "
          "civilisation coordinated by parliaments and markets would constitute ‘the best of all possible "
@@ -108,7 +108,7 @@ def plain(s):
 
 
 def title_html(t, sub):
-    colon = ":" if sub and not t.endswith("?") else ""
+    colon = ":" if sub and not t.endswith(("?", "!")) else ""
     return f'{t}{colon}{" <span class=sub>" + sub + "</span>" if sub else ""}'
 
 
@@ -294,8 +294,10 @@ def read_links(p):
     if p["forthcoming"] and p["url"]:
         return (f'<p class="pp-actions">'
                 f'<a class="pp-domain pp-domain-link" href="{p["url"]}">{p["repo"]}</a></p>')
+    if not p["url"] and p["forthcoming"]:
+        return ""   # its corner label already says it is forthcoming
     if not p["url"]:
-        note = "Forthcoming" if p["forthcoming"] else "Site in preparation"
+        note = "Site in preparation"
         return f'<p class="pp-actions"><span class="tag">{note}</span></p>'
     return (f'<p class="pp-actions"><a class="btn btn-outline" href="{p["url"]}">Read</a>'
             f'<span class="pp-domain">{p["repo"]}</span></p>')
