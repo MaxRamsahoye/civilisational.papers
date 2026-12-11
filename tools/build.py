@@ -61,7 +61,9 @@ SECTIONS = [
          "The civilisation-wide diffusion of a new tech stack is not predetermined by competitive pressures, but is <em>enacted</em> by the power-elite’s response to them.",
          "#e7ebf6", "#1f357f"),
         ("fundamental-conflict-theory", "forthcoming",
-         "Fundamental Conflict Theory", "Generative Conditions of Multi-Polar Dynamics", None, "#1d2a3a", "#f2c14e"),
+         "Fundamental Conflict Theory", "Generative Conditions of Multi-Polar Dynamics",
+         "Since its inception, civilisation has been in a ‘state of war’. In technological modernity, war persists now with potentially existential consequences. Fundamentally, competition and conflict – and structural division of civilisation into collective units – is emergent from conditions of material scarcity and cultural divergence: respectively, generating resource competition over matter and memetic competition over minds. These conditions must be exited for the macrosecurity of civilisation as a whole to become possible.",
+         "#1d2a3a", "#f2c14e"),
     ]),
     ("civilisation-design", "Civilisation Design &amp; Transition", [
         ("pax-machina", "forthcoming",
