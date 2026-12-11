@@ -84,6 +84,8 @@ SECTIONS = [
 # the papers page: the featured paper, and the two to start with
 FEATURED = "capitalist-self-destruction"
 START_WITH = ["civilisation-research-paradigm", "metacrisis"]
+# the papers in the darker band under it
+SELECTED = ["complex-emergence-model", "third-attractor"]
 
 # covers that change background in the dark theme
 # a subtitle for the cover alone, where the paper's own subtitle is already
@@ -316,10 +318,8 @@ def build_papers(path="index.html", root=""):
           <span class="feature-title">{f["title"]} <span class="arrow">→</span></span>
         </a>'''
 
-    start = []
-    for slug in START_WITH:
-        p = by_slug[slug]
-        start.append(f'''        <article class="start-item"{accent_style(p)}>
+    def band_item(p):
+        return f'''        <article class="start-item"{accent_style(p)}>
           <a class="cover-link" href="{p["url"]}" tabindex="-1">{cover(p, "cover-sm")}</a>
           <div class="entry-text">{wip(p)}
             {label(p)}
@@ -327,7 +327,10 @@ def build_papers(path="index.html", root=""):
             <p class="pp-desc">{p["desc"]}</p>
             {read_links(p)}
           </div>
-        </article>''')
+        </article>'''
+
+    start = [band_item(by_slug[slug]) for slug in START_WITH]
+    selected = [band_item(by_slug[slug]) for slug in SELECTED]
 
     sections = []
     for si, (sid, name, _) in enumerate(SECTIONS):
@@ -378,7 +381,7 @@ def build_papers(path="index.html", root=""):
         '          <li><a href="#map">How they fit together</a></li>',
     ])
     page = template("papers.template.html")
-    page = (page.replace("{{FEATURED}}", featured).replace("{{START}}", "\n".join(start))
+    page = (page.replace("{{FEATURED}}", featured).replace("{{START}}", "\n".join(start)).replace("{{SELECTED}}", "\n".join(selected))
             .replace("{{ROWS}}", "\n\n".join(sections)).replace("{{MAP}}", "\n".join(cols)).replace("{{MAPCOLS}}", str(len([1 for sid, _, _ in SECTIONS if sid != "early-work"])))
             .replace("{{SITEMAP}}", sitemap).replace("{{COUNT}}", str(len(all_p)))
             .replace("{{NAV}}", top_nav("papers")).replace("{{R}}", R))
