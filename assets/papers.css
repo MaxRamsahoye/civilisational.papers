@@ -1222,3 +1222,8 @@ html[data-theme="dark"] .cover.cover-xs:not(.cover-blank) {
 @media (max-width: 560px) {
   .site-nav .nav-section { display: none; }
 }
+
+/* the menu's Schematic and Author links land with the schematic's line and
+   the author's band at the very top of the window (the page keeps 40px of
+   scroll padding for the other anchors) */
+.pp-map-section#map, .pp-author#author { scroll-margin-top: -40px; }
