@@ -17,8 +17,10 @@
   letter-spacing: -0.03em;
 }
 
+/* on one line where there is room for it, if a little past the column */
 .gl-intro {
-  max-width: 720px;
+  width: max-content;
+  max-width: calc(100vw - 300px);
   margin: 26px 0 0;
   font-family: var(--serif);
   font-size: 22px;
@@ -158,6 +160,31 @@
 .gl-term:hover .gl-src { opacity: 1; }
 .gl-src:hover { color: var(--hover, var(--link-blue)); opacity: 1; }
 
+/* a section in subsections (the papers, by category): the subsection's name
+   in a column of its own, to the left of its terms */
+.gl-cat {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  column-gap: 32px;
+  border-bottom: 1px solid var(--canvas-ink);
+}
+
+.gl-cat:last-child { border-bottom: 0; }
+
+.gl-c {
+  margin: 0;
+  padding: 26px 0 0;
+  font-family: var(--mono-caps);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.gl-cat .gl-term { grid-template-columns: 220px minmax(0, 1fr); column-gap: 32px; }
+.gl-cat .gl-term:last-child { border-bottom: 0; }
+
 .gl-none {
   margin: 56px 0 0;
   font-family: var(--serif);
@@ -167,6 +194,8 @@
 
 @media (max-width: 1500px) {
   .gl-term { grid-template-columns: 220px minmax(0, 1fr); column-gap: 32px; }
+  .gl-cat { grid-template-columns: 120px minmax(0, 1fr); column-gap: 24px; }
+  .gl-cat .gl-term { grid-template-columns: 190px minmax(0, 1fr); column-gap: 24px; }
 }
 
 /* below this the margins are too narrow for them: the column takes the
@@ -174,12 +203,15 @@
 @media (max-width: 1180px) {
   .gl-main { width: min(980px, 100vw - 80px); }
   .gl .fixed-title, .gl .progress-ring { display: none; }
+  .gl-intro { max-width: 100%; }
 }
 
 @media (max-width: 860px) {
   .gl-main { width: calc(100vw - 48px); padding-top: 168px; }
   .gl-term { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
   .gl-term dt, .gl-term dd { grid-column: 1; }
+  .gl-cat, .gl-cat .gl-term { grid-template-columns: minmax(0, 1fr); }
+  .gl-c { padding: 30px 0 4px; }
   .gl-intro { font-size: 20px; }
   .gl-def { font-size: 19px; }
 }

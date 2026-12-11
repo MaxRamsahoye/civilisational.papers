@@ -678,7 +678,7 @@ GLOSSARY_V3 = [
     ("Meta", [("Metacrisis", "metacrisis"), ("Metamodernism", "metamodernism"), ("Metatheory", "metatheory")]),
     ("Macro", [("Macrohistory", "macrohistory"), ("Macrosociology", "macrosociology"),
                ("Macrostrategy", "macrostrategy")]),
-    ("More", [("Problem-Complex", "problem-complex"), ("Generative Dynamics", "generative-dynamics"),
+    ("Core", [("Problem-Complex", "problem-complex"), ("Generative Dynamics", "generative-dynamics"),
               ("Attractor States", "attractor-states"), ("Existential Risk", "existential-risk"),
               ("World-Systems Theory", "world-systems-analysis"),
               ("Civilisational Structures &amp; Scales of Agency", None)]),
@@ -795,6 +795,65 @@ GLOSSARY_TOOLS = """      <div class="gl-tools">
       <nav class="gl-letters" aria-label="Letters">{{LETTERS}}</nav>"""
 
 
+# The Papers, last in the glossary: the concept each paper's title names, in
+# the papers' own words (slug -> (name, definition)). A paper not here is
+# given its description.
+GLOSSARY_PAPERS = {
+    # the paradigm's own introduction
+    "civilisation-research-paradigm": ("Civilisation Research",
+        "The highest-level or most foundational frame possible, subsuming the Metacrisis and Civilisation "
+        "Alignment or Coordination (Studies): civilisation research under the paradigm Schmachtenberger has "
+        "pioneered, more holistic than its anthropology and complex systems components."),
+    # Multi-Scale Ethics, introduction
+    "multi-scale-ethics": ("Multi-Scale Ethics",
+        "A paradigm of thought reconceptualising ethics to account for the grand dimensions of modern global "
+        "civilisation, particularly from the standpoint of the individual within it."),
+    # The Complex Emergence Model
+    "complex-emergence-model": ("The Complex Emergence Model",
+        "Civilisation modelled as a complex of interacting structures that emergently conditions the behaviour "
+        "of its population, drives the historical process and generates a particular problem-set. Extending the "
+        "number of civilisational structures from four to eleven, it aims to unify all theories of causation into "
+        "a holistic account of the generative dynamics of major civilisational problems, in particular, systemic "
+        "existential risk."),
+    # The Metacrisis
+    "metacrisis": ("The Metacrisis",
+        "A nascent frame pointing towards the total landscape of interacting crises, the critical trajectories "
+        "of technological civilisation and the causal mechanisms from which they emerge: the crisis behind the crises."),
+    # Still In Search of the Third Attractor?, and The Civilisation Research Paradigm
+    "third-attractor": ("The Third Attractor",
+        "A civilisation design that avoids decentralised destruction by default – from multi-polar dynamics – "
+        "and centralised control as counter-reaction – coercively managing catastrophic risks – without "
+        "inadvertently generating the other."),
+    # The Capital-AI
+    "capital-ai": ("The Capital-AI",
+        "Capitalism is not merely like an (technical) unaligned ASI, it actually is a form of (cybernetic) "
+        "unaligned ASI: running a search algorithm across all human general intelligences to discover and "
+        "create new means of generating capital."),
+    # The Capitalist Self-Destruction Hypothesis
+    "capitalist-self-destruction": ("The Capitalist Self-Destruction Hypothesis",
+        "Civilisations that fail to transition away from capitalist-style world-systems, consequently fail to "
+        "control the technological development of AI resulting in existential catastrophe. The only viable "
+        "pathway through the filter is a dual transition to a post-nationalist and post-capitalist world-system."),
+    # the paper's Concepts page
+    "technological-transitions": ("Major Technological Transitions",
+        "Periods of time where the introduction of a new form of technology stack (infrastructure) fundamentally "
+        "changes the wider political economy (social structures) and cultural psychology (superstructures) of the "
+        "populations that deploy it, conferring competitive advantage and ultimately reshaping the fitness "
+        "landscape of civilisation as a whole. So far: the Agricultural, Industrial and Digital Revolutions."),
+    # The Mechanics of Meta-Utopia?, What is Meta-Utopia?
+    "meta-utopia": ("Meta-Utopia",
+        "A container (the ‘meta’) for a plurality of utopias (the ‘poly’), cultures and ways of life to co-exist: "
+        "a critical response to classical accounts of utopia (mono-topia), which envision a single monolithic "
+        "conception of the good society and the good life."),
+    # Infrastructural Gaianism & Decentralised Civilisation Design
+    "infrastructural-gaianism": ("Infrastructural Gaianism",
+        "A systems-change philosophy enacting the complete redesign of society’s foundational technical and "
+        "economic infrastructure in alignment with sustainability principles (a holistic variation of "
+        "technological gaianism): settlements designed from first principles around ecological regeneration "
+        "and community, rather than retrofitted onto an existing extractive urban or suburban form."),
+}
+
+
 def build_glossary():
     """The glossary, and its earlier versions, kept but out of the menu, the
     sitemap and search engines:
@@ -830,9 +889,13 @@ def build_glossary():
                 raise SystemExit(f"glossary-map.json has no entry {map_id}: run tools/glossary.py")
             ts.append({"term": name, "defs": [{"def": d, "from": []}]})
         groups.append((heading, ts))
-    # and last, the papers themselves: each with its subtitle and description
-    groups.append(("The Papers", [{"term": p["title"], "sub": p["sub"],
-                                   "defs": [{"def": p["desc"], "from": []}]} for p in papers() if p["desc"]]))
+    # and last, the papers: the concept each one's title names, under its category
+    cats = {}
+    for p in papers():
+        name, d = GLOSSARY_PAPERS.get(p["slug"], (p["title"], p["desc"]))
+        if d:
+            cats.setdefault(p["cat"], []).append({"term": name, "defs": [{"def": d, "from": []}]})
+    groups.append(("The Papers", list(cats.items())))
     glossary_page("glossary/index.html", "../", groups, everything=terms)
     glossary_page("glossary/v2/index.html", "../../", [(None, [by_key[k.lower()] for k in GLOSSARY_SELECTED])],
                   everything=terms, hidden=True)
@@ -885,12 +948,23 @@ def glossary_page(path, root, terms, everything, full=False, hidden=False):
         tools = GLOSSARY_TOOLS.replace("{{LETTERS}}", letters)
     else:
         # the chosen few, in their order, under their headings
+        flat = []
         for k, (heading, ts) in enumerate(terms):
             h = (f'      <h2 class="gl-l" id="{term_id(heading)}-h">{heading}</h2>\n' if heading else "")
             label = f' aria-labelledby="{term_id(heading)}-h"' if heading else ""
-            sections.append(f'    <section class="gl-letter gl-chosen"{label}>\n{h}      <dl class="gl-list">\n'
-                            + "\n".join(term_html(t) for t in ts) + '\n      </dl>\n    </section>')
-        terms = [t for _, ts in terms for t in ts]
+            if ts and isinstance(ts[0], tuple):
+                # subsections: each one's name in a column to the left of its terms
+                body = "".join(f'      <div class="gl-cat">\n        <h3 class="gl-c" id="{term_id(text(c))}-h">{c}</h3>\n'
+                               f'        <dl class="gl-list" aria-labelledby="{term_id(text(c))}-h">\n'
+                               + "\n".join(term_html(t) for t in cts) + '\n        </dl>\n      </div>\n'
+                               for c, cts in ts)
+                sections.append(f'    <section class="gl-letter gl-chosen gl-cats"{label}>\n{h}{body}    </section>')
+                flat += [t for _, cts in ts for t in cts]
+            else:
+                sections.append(f'    <section class="gl-letter gl-chosen"{label}>\n{h}      <dl class="gl-list">\n'
+                                + "\n".join(term_html(t) for t in ts) + '\n      </dl>\n    </section>')
+                flat += ts
+        terms = flat
         tools = ""
     with_lex = [by_slug[s] for s in dict.fromkeys(f_["paper"] for t in everything for d in t["defs"] for f_ in d["from"])]
     link = lambda p: f'<a href="{p["url"]}lexicon/"><em>{p["title"]}</em></a>'
