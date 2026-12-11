@@ -752,8 +752,7 @@ def glossary_page(path, root, terms, everything, full=False):
         desc = f"{len(terms)} concepts defined across the papers of Max Ramsahoye, A to Z, each in the paper’s own words."
     else:
         n = {5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten", 12: "twelve"}.get(len(terms), str(len(terms)))
-        intro = (f"The {n} concepts most central to the papers, in the papers’ own words, from the Concepts "
-                 f"pages of {papers_list}, where many more are defined. ")
+        intro = "The concepts most central to the papers. "
         desc = f"The {n} concepts most central to the papers of Max Ramsahoye, each in the paper’s own words."
     intro += (f'For the concepts of the wider field, in hundreds of linked entries, see '
               f'<a href="{MAP_URL}"><em>The Civilisational Map</em></a>.')
