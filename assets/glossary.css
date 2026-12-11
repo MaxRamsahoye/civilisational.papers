@@ -1,21 +1,5 @@
 /* ---------- the glossary: the concepts the papers define, A to Z ---------- */
 
-/* the author's name under the site's name, as in the library */
-.lib-byline {
-  position: absolute;
-  top: 128px;
-  left: 40px;
-  z-index: 10;
-  margin: 0;
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 22px;
-  line-height: 1.2;
-}
-
-.lib-byline a { color: inherit; text-decoration: none; }
-.lib-byline a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-
 .gl-main {
   width: min(980px, 100vw - 80px);
   margin: 0 auto;
@@ -170,7 +154,6 @@
 }
 
 @media (max-width: 860px) {
-  .lib-byline { top: 110px; left: 24px; font-size: 19px; }
   .gl-main { width: calc(100vw - 48px); padding-top: 168px; }
   .gl-term { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
   .gl-term dt, .gl-term dd { grid-column: 1; }
