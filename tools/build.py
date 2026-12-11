@@ -668,10 +668,9 @@ def term_id(name):
 # the concepts the glossary shows, in the order it shows them: the site's
 # frame, from civilisation and its mechanics, through its risks, to its design.
 # glossary/v1/ keeps every concept.
-# the glossary (v3): its concepts under headings. Each is a Civilisational Map
-# entry (its id there), shown under the name given here; or, where the Map has
-# none, a definition in GLOSSARY_WRITTEN. tools/glossary.py copies the Map's
-# definitions into tools/glossary-map.json.
+# the glossary (v3): its concepts under headings, each defined in Max's own
+# words (GLOSSARY_OWN), or else by its Civilisational Map entry (its id here;
+# None for none), which tools/glossary.py copies into tools/glossary-map.json.
 GLOSSARY_V3 = [
     ("Civilisational", [("Civilisational Mechanics", "civilisational-mechanics"),
                         ("Civilisation Design", "civilisation-design"),
@@ -690,9 +689,89 @@ GLOSSARY_ENDS = {
     "metamodernism": "multiple perspectives.",
 }
 
-# definitions for concepts the Map has no entry for: The Complex Emergence
-# Model's definition of civilisational structures, with its scales of agency
-GLOSSARY_WRITTEN = {
+# the glossary's definitions in Max's own words, from the papers, word for word
+# where a passage defines the concept (minor joins marked in the notes); they
+# take the place of the Map's. CRP: The Civilisation Research Paradigm.
+GLOSSARY_OWN = {
+    # CRP, Civilisation Research: Agenda
+    "Civilisational Mechanics":
+        "Just as celestial mechanics (Laplace) seeks to model the motions and interactions of astronomical "
+        "objects (planets, stars, galaxies) in space, civilisational mechanics seeks to model the initial "
+        "conditions, organisational principles and developmental process of large-scale societal structures. "
+        "Plainly put, it is about forming a foundational understanding of how civilisation works, how it is "
+        "constructed, changes and collapses.",
+    # The Complex Emergence Model, overview
+    "Civilisation Design":
+        "Civilisation design aims to delineate the criteria and constraints of a viable world-system, and then "
+        "to develop specifications for prototype systems that can scale to meet them.",
+    # CRP
+    "Civilisational Transition":
+        "Civilisational Transition is focused on the theory of systems-change or macrostrategy to implement the "
+        "design of an ideal civilisation: to transition from the actually-existing self-terminating world-system "
+        "to an alternative viable world-system. Plainly put, it’s about getting from here to there (what "
+        "Buckminster Fuller termed the Critical Path).",
+    # CRP
+    "Metacrisis":
+        "The Metacrisis is (a conceptual frame for capturing) civilisation’s total problem complex, the "
+        "generative dynamics that (re)produce it and the attractor states it vectors towards. It marks the "
+        "terminal phase in the developmental process of the current life-world-system, which is now emergently "
+        "posing an existential risk to humanity.",
+    # CRP
+    "Metamodernism":
+        "Metamodernism is a cultural paradigm that has emerged in response to both modernism and postmodernism "
+        "with the purpose of arriving at a higher-order synthesis. Metamodernism reflects an oscillation between "
+        "competing ‘cultural logics’ such as the modern faith in progress with the postmodern skepticism of "
+        "grand narratives.",
+    # CRP
+    "Metatheory":
+        "Metatheory attempts to integrate, compare or transcend the partial perspectives of individual "
+        "disciplines into a more comprehensive account of reality. Where a theory explains some domain of the "
+        "world, a metatheory takes theories themselves as its object: examining their assumptions, mapping where "
+        "they agree and conflict, and building frameworks that can hold several at once.",
+    # CRP
+    "Macrohistory":
+        "Macrohistory is the study of long-term, large-scale patterns in the human past: the emergence, "
+        "development and decline of civilisations, the deep structural forces that drive political and social "
+        "change, and the place of human history within the wider span of cosmic and biological time.",
+    # CRP
+    "Macrosociology":
+        "Macrosociology is the study of societies as whole systems and of the large-scale structures that shape "
+        "them: the institutions, classes and networks of power that pattern collective life, how whole societies "
+        "compare and transform over time, and how they interact within a single world-system (Wallerstein).",
+    # CRP
+    "Macrostrategy":
+        "Macrostrategy is the study of civilisation’s largest-scale, longest-horizon strategic choices: how to "
+        "prioritise between competing ways of doing good, how to sequence technological and moral progress "
+        "safely, and how to steer toward a stable, flourishing long-term future rather than drifting into "
+        "decline or catastrophe.",
+    # CRP (its list of the crises that follows left out)
+    "Problem-Complex":
+        "The problem complex is all the interconnected crises, critical trajectories and catastrophic risks of "
+        "civilisation considered as a whole. Each is a field of problems in its own right, but they share "
+        "causes, amplify one another and cannot be solved in isolation.",
+    # The Metacrisis
+    "Generative Dynamics":
+        "Generative dynamics are the underlying patterns and processes that (re)produce the problems of the "
+        "problem complex and amplify them to a global catastrophic scale and severity.",
+    # CRP (its three attractors, shortened to their names and glosses)
+    "Attractor States":
+        "Attractor states are extreme, stable conditions in the future possibility space of civilisation, "
+        "towards which its existing trajectories converge. Overall there are three: the first attractor, "
+        "catastrophe, or decentralised destruction; the second attractor, dystopia, or centralised control; and "
+        "the third attractor, alignment, the narrow path between them.",
+    # The Metacrisis (from its account of the problem complex, put as a definition)
+    "Existential Risk":
+        "Risks that threaten humanity’s extinction or the permanent curtailment of its potential: the limit of "
+        "catastrophic risks, events that would kill a large fraction of humanity or devastate civilisation.",
+    # The Capitalist Self-Destruction Hypothesis (the first two of its three perspective-shifts)
+    "World-Systems Theory":
+        "Treating the ‘world-system’ as the unit of analysis at the macro-scale (civilisational dynamics), versus "
+        "nation-states at the meso-scale (local groups) or ‘great men of history’ (single individuals) at the "
+        "meso-micro interface; and a turn towards critical political economy – in which the operational logic of "
+        "wealth and power are made explicit – as the lens with which to interpret the process, events and actors "
+        "of history (Wallerstein).",
+    # The Complex Emergence Model: its Concepts page's definition of civilisational structures, with the
+    # scales of agency its matrices name (this second half is not in the papers' words)
     "Civilisational Structures &amp; Scales of Agency":
         "The interacting layers into which a civilisation can be divided – its infrastructure, social structure "
         "and superstructure – each shaping, and shaped by, the others; and the scales of agency through which "
@@ -736,8 +815,10 @@ def build_glossary():
     for heading, items in GLOSSARY_V3:
         ts = []
         for name, map_id in items:
-            if map_id is None:
-                d = GLOSSARY_WRITTEN[name]
+            if name in GLOSSARY_OWN:
+                d = GLOSSARY_OWN[name]
+            elif map_id is None:
+                raise SystemExit(f"{name} has no definition: add it to GLOSSARY_OWN")
             elif map_id in from_map:
                 d = from_map[map_id]["def"]
                 end = GLOSSARY_ENDS.get(map_id)
