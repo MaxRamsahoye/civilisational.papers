@@ -778,7 +778,7 @@ html.hero-in .pp-hero-feature { animation-delay: 0.5s; }
 
 .pp-areas > div {
   display: grid;
-  grid-template-columns: 212px minmax(0, 1fr);
+  grid-template-columns: 236px minmax(0, 1fr);
   column-gap: 26px;
   padding: 24px 0;
   border-bottom: 1px solid color-mix(in srgb, var(--band-ink) 25%, transparent);
@@ -787,14 +787,14 @@ html.hero-in .pp-hero-feature { animation-delay: 0.5s; }
 .pp-areas dt {
   font-family: var(--serif);
   font-weight: 700;
-  font-size: 21px;
+  font-size: 23px;
   line-height: 1.25;
   -webkit-text-stroke: 0.3px currentColor;
 }
 
 .pp-areas dd {
   margin: 0;
-  font-size: 19px;
+  font-size: 21px;
   line-height: 1.45;
 }
 
@@ -1227,3 +1227,11 @@ html[data-theme="dark"] .cover.cover-xs:not(.cover-blank) {
    the author's band at the very top of the window (the page keeps 40px of
    scroll padding for the other anchors) */
 .pp-map-section#map, .pp-author#author { scroll-margin-top: -40px; }
+
+/* the closing band's content runs wider than the page's column */
+.pp-author-inner { width: min(1380px, 100vw - 80px); }
+@media (max-width: 860px) { .pp-author-inner { width: var(--wrap); } }
+/* where the two columns get narrow, each area's name sits above its description */
+@media (max-width: 1180px) {
+  .pp-areas > div { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+}
