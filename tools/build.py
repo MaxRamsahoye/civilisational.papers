@@ -377,7 +377,7 @@ def read_links(p):
     pdf = (f'<a class="btn btn-outline" href="{p["url"]}pdf/" aria-label="{plain(p["title"])} as a PDF">PDF</a>'
            if p["slug"] in HAS_PDF else "")
     return (f'<div class="pp-actions"><span class="pp-btns"><a class="btn btn-outline" href="{p["url"]}">Read</a>{pdf}'
-            f'{cite_button(p)}</span><span class="pp-domain">{p["repo"]}</span></div>')
+            f'{cite_button(p)}</span><a class="pp-domain pp-domain-link" href="{p["url"]}">{p["repo"]}</a></div>')
 
 
 def build_papers(path="index.html", root=""):
