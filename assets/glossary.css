@@ -220,3 +220,4 @@
 .ai-paper .gl-l a:hover { color: var(--hover, var(--link-blue)); }
 .ai-body { padding: 22px 0 0; max-width: 720px; }
 .ai-none { font-style: italic; color: var(--muted); }
+.gl-intro.ai-intro { width: auto; max-width: 760px; }

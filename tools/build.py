@@ -1013,13 +1013,23 @@ def glossary_page(path, root, terms, everything, full=False, hidden=False):
 # slug -> the paper's own statement of how AI was used in it (None: not yet
 # written: the page says a statement is to come).
 AI_USE = {
-    "civilisation-research-paradigm": None,
-    # Multi-Scale Ethics, its Notes
-    "multi-scale-ethics": "Part I is primarily Max, Part II and III is primarily Claude; as these sections "
-                          "were less interesting for me to write.",
-    "complex-emergence-model": None,
-    "metacrisis": None,
+    ("civilisation-research-paradigm", "metacrisis"):
+        "Combines a mix of my own writing with AI text.",
+    ("multi-scale-ethics",):
+        # its Notes
+        "Part I is primarily Max, Part II and III is primarily Claude; as these sections "
+        "were less interesting for me to write.",
+    ("complex-emergence-model",):
+        "Primarily the three decompositions – the multi-polar trap, exponential technological acceleration "
+        "and narrow-boundary problem-solving – in the section <em>Applied Metatheory: Deconfusing "
+        "Schmachtenberger’s ‘Generative Dynamics’ through the Complex Emergence Model</em>.",
 }
+
+# above them all
+AI_USE_INTRO = ("To accelerate the speed of production and to allow for working across multiple projects "
+                "simultaneously, I have occasionally used AI to complete certain sections of projects. For "
+                "transparency, I have attempted to document this here. The use of AI is only temporary and I "
+                "fully intend to return to any AI-text and replace it with my own writing at a later date.")
 
 
 def build_ai_use():
@@ -1027,13 +1037,14 @@ def build_ai_use():
     R = "../"
     by_slug = {p["slug"]: p for p in papers()}
     sections = []
-    for slug, said in AI_USE.items():
-        p = by_slug[slug]
-        hid = term_id(p["title"])
+    for slugs, said in AI_USE.items():
+        ps = [by_slug[x] for x in slugs]
+        hid = "-and-".join(term_id(p["title"]) for p in ps)
+        title = " &amp; ".join(f'<a href="{p["url"]}"{accent_style(p)}>{p["title"]}</a>' for p in ps)
         body = (f'<p class="gl-def">{said}</p>' if said
                 else '<p class="gl-def ai-none">Statement to come.</p>')
-        sections.append(f'    <section class="gl-letter gl-chosen ai-paper" id="{hid}" aria-labelledby="{hid}-h"{accent_style(p)}>\n'
-                        f'      <h2 class="gl-l" id="{hid}-h"><a href="{p["url"]}">{p["title"]}</a></h2>\n'
+        sections.append(f'    <section class="gl-letter gl-chosen ai-paper" id="{hid}" aria-labelledby="{hid}-h">\n'
+                        f'      <h2 class="gl-l" id="{hid}-h">{title}</h2>\n'
                         f'      <div class="ai-body">{body}</div>\n    </section>')
     url = SITE + "ai-use/"
     desc = "How AI was used in writing each of the papers of Max Ramsahoye."
@@ -1041,7 +1052,7 @@ def build_ai_use():
                 "The Civilisational Papers by Max Ramsahoye: the papers' covers on a shelf.")
     page = (template("glossary.template.html").replace("{{META}}", head)
             .replace('<h1 class="gl-title">Glossary</h1>', '<h1 class="gl-title">AI Use</h1>')
-            .replace("{{INTRO}}", "How AI was used in writing each paper.")
+            .replace('<p class="gl-intro">', '<p class="gl-intro ai-intro">').replace("{{INTRO}}", AI_USE_INTRO)
             .replace("{{TOOLS}}", "").replace("{{COUNT}}", str(len(AI_USE)))
             .replace("{{SECTIONS}}", "\n".join(sections)).replace("{{NAV}}", top_nav("ai-use"))
             .replace("{{R}}", R))
