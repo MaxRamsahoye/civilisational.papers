@@ -1321,3 +1321,13 @@ html[data-theme="dark"] .cover.cover-xs:not(.cover-blank) {
 @media (max-width: 1180px) {
   .pp-areas > div { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
 }
+
+/* on phones: the featured paper and the buttons scaled down to the screen */
+@media (max-width: 560px) {
+  .feature { width: min(250px, 72vw); }
+  .feature-label { margin-top: 26px; font-size: 12px; }
+  .feature-title { font-size: 19px; text-underline-offset: 4px; }
+  .btn { padding: 11px 16px 10px; font-size: 11.5px; }
+  .pp-actions .btn { padding: 9px 13px 8px; font-size: 11px; }
+  .pp-buttons { gap: 10px; margin-top: 32px; }
+}
