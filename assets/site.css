@@ -739,3 +739,19 @@ html.hero-in .scroll-cue { animation-delay: 1.5s; }
 @media (max-width: 860px) and (prefers-reduced-motion: reduce) {
   .menu-page, .menu-links a { transition: none; transform: none; }
 }
+
+/* the meta-notes on AI use: set apart in the menu, smaller, with an asterisk at its top left */
+.top-nav a.nav-note, .menu-links a.nav-note { position: relative; }
+.top-nav a.nav-note { font-size: 13px; align-self: center; }
+.top-nav a.nav-note::before,
+.menu-links a.nav-note::before {
+  content: "*";
+  position: absolute;
+  top: -0.35em;
+  left: -0.6em;
+  font-size: 0.85em;
+}
+@media (max-width: 860px) {
+  .menu-links a.nav-note { font-size: 22px; padding-left: 0.6em; }
+  .menu-links a.nav-note::before { left: 0; top: 0.75em; }
+}

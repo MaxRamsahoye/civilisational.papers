@@ -474,7 +474,7 @@ def top_nav(here):
              ("author", "Author", ("{{R}}" if R else "") + "#author", " nav-section"),
              ("library", "Library", "{{R}}library/", ""),
              ("glossary", "Glossary", "{{R}}glossary/", ""),
-             ("ai-use", "AI Use", "{{R}}ai-use/", "")]
+             ("ai-use", "Meta-Notes on AI Use", "{{R}}ai-use/", " nav-note")]
     out = []
     for key, name, href, cls in links:
         cur = ' aria-current="page"' if key == here else ""
@@ -484,7 +484,8 @@ def top_nav(here):
     rows = []
     for key, name, href, cls in links:
         cur = ' aria-current="page"' if key == here else ""
-        rows.append(f'<a href="{href}"{' class="is-here"' if cur else ""}{cur}>{name}</a>')
+        rc = ((" is-here" if cur else "") + (" nav-note" if "nav-note" in cls else "")).strip()
+        rows.append(f'<a href="{href}"{f' class="{rc}"' if rc else ""}{cur}>{name}</a>')
     page = (
         '\n  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-page">'
         '<span></span><span></span><span></span></button>\n'
@@ -1049,10 +1050,10 @@ def build_ai_use():
                         f'      <div class="ai-body">{body}</div>\n    </section>')
     url = SITE + "ai-use/"
     desc = "How AI was used in writing each of the papers of Max Ramsahoye."
-    head = meta("AI Use · The Civilisational Papers", desc, url, "og.png",
+    head = meta("Meta-Notes on AI Use · The Civilisational Papers", desc, url, "og.png",
                 "The Civilisational Papers by Max Ramsahoye: the papers' covers on a shelf.")
     page = (template("glossary.template.html").replace("{{META}}", head)
-            .replace('<h1 class="gl-title">Glossary</h1>', '<h1 class="gl-title">AI Use</h1>')
+            .replace('<h1 class="gl-title">Glossary</h1>', '<h1 class="gl-title">Meta-Notes on AI Use</h1>')
             .replace('<p class="gl-intro">', '<p class="gl-intro ai-intro">').replace("{{INTRO}}", AI_USE_INTRO)
             .replace("{{TOOLS}}", "").replace("{{COUNT}}", str(len(AI_USE)))
             .replace("{{SECTIONS}}", "\n".join(sections)).replace("{{NAV}}", top_nav("ai-use"))
