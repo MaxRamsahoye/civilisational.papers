@@ -758,3 +758,4 @@ html.hero-in .scroll-cue { animation-delay: 1.5s; }
   .menu-links a.nav-note { font-size: 22px; padding-left: 0.6em; }
   .menu-links a.nav-note::before { left: 0; top: 0.75em; }
 }
+.nav-note abbr { text-decoration: none; border: 0; }

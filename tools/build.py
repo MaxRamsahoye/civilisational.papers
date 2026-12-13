@@ -474,7 +474,7 @@ def top_nav(here):
              ("author", "Author", ("{{R}}" if R else "") + "#author", " nav-section"),
              ("library", "Library", "{{R}}library/", ""),
              ("glossary", "Glossary", "{{R}}glossary/", ""),
-             ("ai-use", "Meta-Notes on AI Use", "{{R}}ai-use/", " nav-note")]
+             ("ai-use", '<abbr title="Meta-Notes on AI Use">AI</abbr>', "{{R}}ai-use/", " nav-note")]
     out = []
     for key, name, href, cls in links:
         cur = ' aria-current="page"' if key == here else ""
