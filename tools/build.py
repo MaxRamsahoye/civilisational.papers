@@ -1027,7 +1027,8 @@ AI_USE = {
 
 # above them all
 AI_USE_INTRO = ("To accelerate the speed of production and to allow for working across multiple projects "
-                "simultaneously, I have occasionally used AI to complete certain sections of projects. For "
+                "simultaneously, I have occasionally used AI to varying degrees, from completing certain sections of "
+                "projects to merely assisting with structure. For "
                 "transparency, I have attempted to document this here. The use of AI is only temporary and I "
                 "fully intend to return to any AI-text and replace it with my own writing at a later date.")
 
