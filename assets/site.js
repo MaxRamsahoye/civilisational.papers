@@ -230,7 +230,9 @@
         }
         run();
       });
-    }, { threshold: 0.35 }).observe(map);
+    // in once it is a quarter of the way up the screen: a share of it in
+    // view would never come where it is stacked taller than the screen
+    }, { threshold: 0, rootMargin: '0px 0px -25% 0px' }).observe(map);
     map.addEventListener('mouseenter', function () { hovering = true; run(); });
     map.addEventListener('mouseleave', function () { hovering = false; run(); });
   }
