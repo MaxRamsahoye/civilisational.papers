@@ -236,4 +236,35 @@
     map.addEventListener('mouseenter', function () { hovering = true; run(); });
     map.addEventListener('mouseleave', function () { hovering = false; run(); });
   }
+
+  /* ---------- on phones: the menu button, and the menu's own page ---------- */
+
+  var menuBtn = document.querySelector('.menu-btn');
+  var menuPage = document.getElementById('menu-page');
+  if (menuBtn && menuPage) {
+    var menuClose = menuPage.querySelector('.menu-close');
+    var setMenu = function (open) {
+      menuPage.classList.toggle('is-open', open);
+      document.documentElement.classList.toggle('menu-open', open);
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) menuClose.focus(); else menuBtn.focus({ preventScroll: true });
+    };
+    menuBtn.addEventListener('click', function () { setMenu(true); });
+    menuClose.addEventListener('click', function () { setMenu(false); });
+    // a link closes the menu as it goes (on this page, to its section)
+    menuPage.querySelectorAll('.menu-links a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        menuPage.classList.remove('is-open');
+        document.documentElement.classList.remove('menu-open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menuPage.classList.contains('is-open')) setMenu(false);
+    });
+    // turned to a wider screen, the menu goes back to the top of the page
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 860 && menuPage.classList.contains('is-open')) setMenu(false);
+    });
+  }
 })();

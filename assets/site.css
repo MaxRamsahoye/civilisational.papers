@@ -561,6 +561,7 @@ div.paper .paper-desc { color: var(--muted); }
 html.hero-wait .opening > *,
 html.hero-wait .corner-title,
 html.hero-wait .top-nav,
+html.hero-wait .menu-btn,
 html.hero-wait .theme-toggle,
 html.hero-wait .marks li {
   opacity: 0;
@@ -573,6 +574,7 @@ html.hero-in .marks li {
 
 html.hero-in .corner-title,
 html.hero-in .top-nav,
+html.hero-in .menu-btn,
 html.hero-in .theme-toggle {
   animation: hero-fade 1.2s ease-out 1s backwards;
 }
@@ -603,6 +605,7 @@ html.hero-in .scroll-cue { animation-delay: 1.5s; }
 .corner-title { view-transition-name: site-title; }
 .site-nav { view-transition-name: site-nav; }
 .theme-toggle { view-transition-name: theme-toggle; }
+.menu-btn { view-transition-name: menu-btn; }
 
 ::view-transition-old(root) {
   animation: page-out 0.22s cubic-bezier(0.4, 0, 1, 1) both;
@@ -629,4 +632,110 @@ html.hero-in .scroll-cue { animation-delay: 1.5s; }
 
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
+}
+
+/* ---------- on phones: the menu as a button, opening a page of its own ---------- */
+
+.menu-btn, .menu-page { display: none; }
+
+@media (max-width: 860px) {
+  .top-nav, .site-nav { display: none !important; }
+
+  .menu-btn {
+    position: absolute;
+    top: 30px;
+    right: 62px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 22px;
+    height: 15px;
+    padding: 0;
+    background: none;
+    border: none;
+    color: var(--canvas-ink);
+  }
+
+  /* a larger area to tap than the lines themselves */
+  .menu-btn::before { content: ""; position: absolute; inset: -14px -10px; }
+  .menu-btn span { display: block; height: 1.5px; background: currentColor; border-radius: 1px; }
+
+  .menu-page {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 24px 40px;
+    overflow-y: auto;
+    background: var(--canvas-bg);
+    color: var(--canvas-ink);
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+  }
+
+  .menu-page.is-open { visibility: visible; opacity: 1; transition: opacity 0.25s ease; }
+
+  .menu-title {
+    align-self: flex-start;
+    font-family: var(--mono-caps);
+    font-size: 19px;
+    line-height: 1.15;
+    letter-spacing: 0.06em;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .menu-close {
+    position: absolute;
+    top: 24px;
+    right: 18px;
+    display: flex;
+    padding: 8px;
+    background: none;
+    border: none;
+    color: inherit;
+  }
+
+  .menu-close svg { width: 26px; height: 26px; }
+
+  .menu-links {
+    display: flex;
+    flex-direction: column;
+    margin-top: 72px;
+    border-top: 2px solid var(--canvas-ink);
+  }
+
+  .menu-links a {
+    padding: 20px 0 18px;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 34px;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: inherit;
+    text-decoration: none;
+    transform: translateY(8px);
+    opacity: 0;
+    transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.4s ease;
+  }
+
+  .menu-links a.is-here { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+  .menu-page.is-open .menu-links a { transform: none; opacity: 1; }
+  .menu-page.is-open .menu-links a:nth-child(2) { transition-delay: 0.04s; }
+  .menu-page.is-open .menu-links a:nth-child(3) { transition-delay: 0.08s; }
+  .menu-page.is-open .menu-links a:nth-child(4) { transition-delay: 0.12s; }
+  .menu-page.is-open .menu-links a:nth-child(5) { transition-delay: 0.16s; }
+
+  html.menu-open, html.menu-open body { overflow: hidden; }
+}
+
+@media (max-width: 860px) and (prefers-reduced-motion: reduce) {
+  .menu-page, .menu-links a { transition: none; transform: none; }
 }

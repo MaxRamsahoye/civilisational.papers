@@ -390,7 +390,7 @@ def build_papers(path="index.html", root=""):
     featured = f'''<a class="feature" href="{f["url"]}"{accent_style(f)}>
           {cover(f, "cover-lg")}
           <span class="feature-label">Featured paper</span>
-          <span class="feature-title">{f["title"]} <span class="arrow">→</span></span>
+          <span class="feature-title">{f["title"]}&nbsp;<span class="arrow">→</span></span>
         </a>'''
 
     def band_item(p):
@@ -479,7 +479,22 @@ def top_nav(here):
         cur = ' aria-current="page"' if key == here else ""
         c = (" is-here" if cur else "") + cls
         out.append(f'<a href="{href}"{f' class="{c.strip()}"' if c else ""}{cur}>{name}</a>')
-    return '<nav class="top-nav site-nav" aria-label="Pages">' + "".join(out) + "</nav>"
+    # on phones the menu folds into a button that opens it as a page of its own
+    rows = []
+    for key, name, href, cls in links:
+        cur = ' aria-current="page"' if key == here else ""
+        rows.append(f'<a href="{href}"{' class="is-here"' if cur else ""}{cur}>{name}</a>')
+    page = (
+        '\n  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-page">'
+        '<span></span><span></span><span></span></button>\n'
+        '  <div class="menu-page" id="menu-page" role="dialog" aria-modal="true" aria-label="Menu">\n'
+        f'    <a class="menu-title" href="{main}">The<br>Civilisational<br>Papers</a>\n'
+        '    <button class="menu-close" type="button" aria-label="Close the menu">'
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">'
+        '<line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg></button>\n'
+        '    <nav class="menu-links" aria-label="Pages">' + "".join(rows) + '</nav>\n'
+        '  </div>')
+    return '<nav class="top-nav site-nav" aria-label="Pages">' + "".join(out) + "</nav>" + page
 
 
 # ---------- library/index.html: the papers on a shelf ----------
