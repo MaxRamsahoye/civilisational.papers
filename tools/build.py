@@ -1007,9 +1007,54 @@ def glossary_page(path, root, terms, everything, full=False, hidden=False):
     write(path, page)
 
 
+# ---------- ai-use/: how AI was used in each paper ----------
+
+# slug -> the paper's own statement of how AI was used in it (None: not yet
+# written). The page stays out of the menu, the sitemap and search engines
+# until every paper here has one.
+AI_USE = {
+    "civilisation-research-paradigm": None,
+    # Multi-Scale Ethics, its Notes
+    "multi-scale-ethics": "Part I is primarily Max, Part II and III is primarily Claude; as these sections "
+                          "were less interesting for me to write.",
+    "complex-emergence-model": None,
+    "metacrisis": None,
+}
+
+
+def build_ai_use():
+    global R
+    R = "../"
+    by_slug = {p["slug"]: p for p in papers()}
+    done = all(AI_USE.values())
+    sections = []
+    for slug, said in AI_USE.items():
+        p = by_slug[slug]
+        hid = term_id(p["title"])
+        body = (f'<p class="gl-def">{said}</p>' if said
+                else '<p class="gl-def ai-none">Statement to come.</p>')
+        sections.append(f'    <section class="gl-letter gl-chosen ai-paper" id="{hid}" aria-labelledby="{hid}-h"{accent_style(p)}>\n'
+                        f'      <h2 class="gl-l" id="{hid}-h"><a href="{p["url"]}">{p["title"]}</a></h2>\n'
+                        f'      <div class="ai-body">{body}</div>\n    </section>')
+    url = SITE + "ai-use/"
+    desc = "How AI was used in writing each of the papers of Max Ramsahoye."
+    head = meta("AI Use · The Civilisational Papers", desc, url, "og.png",
+                "The Civilisational Papers by Max Ramsahoye: the papers' covers on a shelf.")
+    if not done:
+        head += '\n  <meta name="robots" content="noindex">'
+    page = (template("glossary.template.html").replace("{{META}}", head)
+            .replace('<h1 class="gl-title">Glossary</h1>', '<h1 class="gl-title">AI Use</h1>')
+            .replace("{{INTRO}}", "How AI was used in writing each paper.")
+            .replace("{{TOOLS}}", "").replace("{{COUNT}}", str(len(AI_USE)))
+            .replace("{{SECTIONS}}", "\n".join(sections)).replace("{{NAV}}", top_nav("ai-use"))
+            .replace("{{R}}", R))
+    write("ai-use/index.html", page)
+
+
 if __name__ == "__main__":
     build_index()
     build_papers()
     build_library()
     build_glossary()
+    build_ai_use()
     build_sitemap()

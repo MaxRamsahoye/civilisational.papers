@@ -214,3 +214,9 @@
   .gl-intro { font-size: 20px; }
   .gl-def { font-size: 19px; }
 }
+
+/* the AI Use page: each paper's heading in its colour, its statement beneath */
+.ai-paper .gl-l a { color: inherit; text-decoration: none; }
+.ai-paper .gl-l a:hover { color: var(--hover, var(--link-blue)); }
+.ai-body { padding: 22px 0 0; max-width: 720px; }
+.ai-none { font-style: italic; color: var(--muted); }
