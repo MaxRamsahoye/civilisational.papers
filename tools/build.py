@@ -799,11 +799,10 @@ GLOSSARY_TOOLS = """      <div class="gl-tools">
 # the papers' own words (slug -> (name, definition)). A paper not here is
 # given its description.
 GLOSSARY_PAPERS = {
-    # the paradigm's own introduction
+    # the paradigm's opening line
     "civilisation-research-paradigm": ("Civilisation Research",
-        "The highest-level or most foundational frame possible, subsuming the Metacrisis and Civilisation "
-        "Alignment or Coordination (Studies): civilisation research under the paradigm Schmachtenberger has "
-        "pioneered, more holistic than its anthropology and complex systems components."),
+        "Across civilisational mechanics – functioning at the macro-scale – design – ideal high-level "
+        "principles – and transition – theory of world-systems change."),
     # Multi-Scale Ethics, introduction
     "multi-scale-ethics": ("Multi-Scale Ethics",
         "A paradigm of thought reconceptualising ethics to account for the grand dimensions of modern global "
