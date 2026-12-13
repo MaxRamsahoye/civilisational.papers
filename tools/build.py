@@ -152,7 +152,8 @@ def template(name):
         with open(os.path.join(ROOT, "assets", asset), "rb") as a:
             v = hashlib.sha1(a.read()).hexdigest()[:8]
         page = page.replace("assets/" + asset + '"', "assets/" + asset + "?v=" + v + '"')
-    return page
+    # the preview card, with the same hash as every other page's
+    return page.replace("{{OGV}}", og_version("og.png"))
 
 
 # ---------- index.html: the catalogue ----------
