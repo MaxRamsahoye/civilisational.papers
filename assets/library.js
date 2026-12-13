@@ -14,8 +14,8 @@
 
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var FLY = 760;          // ms a card takes to travel
-  var CYCLE = 2500;       // ms each paper is shown when cycling
-  var HOLD = 5000;        // ms a paper chosen by hand is held before cycling on
+  var CYCLE = 3750;       // ms each paper is shown when cycling
+  var HOLD = 7500;        // ms a paper chosen by hand is held before cycling on
   var EASE = 'cubic-bezier(0.22, 0.7, 0.18, 1)';
   var cur = -1, card = null, detailTimer = null;
   var SITE_TITLE = 'The Civilisational Papers', baseTitle = 'Library · ' + SITE_TITLE;
