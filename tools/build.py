@@ -66,7 +66,7 @@ SECTIONS = [
          "#1d2a3a", "#f2c14e"),
     ]),
     ("civilisation-design", "Civilisation Design &amp; Transition", [
-        ("pax-machina", "forthcoming",
+        ("pax-machina", "historybeginsagain.ai",
          "History Begins Again!", "The End of ‘the End of History’ in the Age of AGI",
          "Since Fukuyama’s declaration of ‘the end of history’, it has been widely assumed that a "
          "civilisation coordinated by parliaments and markets would constitute ‘the best of all possible "
@@ -101,7 +101,7 @@ COVER_SUB = {
 DARK_BG = {"capitalist-self-destruction": "#ffffff"}
 
 # papers still being written: marked WIP in the top right of their entry
-WIP = {"civilisation-research-paradigm", "metacrisis", "technological-transitions"}
+WIP = {"civilisation-research-paradigm", "metacrisis", "technological-transitions", "pax-machina"}
 
 NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"]
 WORDS = {1: "One paper", 2: "Two papers", 3: "Three papers", 4: "Four papers"}
