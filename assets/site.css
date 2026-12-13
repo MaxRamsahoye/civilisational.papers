@@ -646,20 +646,23 @@ html.hero-in .scroll-cue { animation-delay: 1.5s; }
     top: 30px;
     right: 62px;
     z-index: 10;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    display: block;
     width: 22px;
-    height: 15px;
+    height: 16px;
     padding: 0;
+    margin: 0;
     background: none;
-    border: none;
+    border: 0;
+    border-radius: 0;
+    -webkit-appearance: none;
+    appearance: none;
     color: var(--canvas-ink);
   }
 
+  .menu-btn svg { display: block; width: 22px; height: 16px; overflow: visible; }
+
   /* a larger area to tap than the lines themselves */
   .menu-btn::before { content: ""; position: absolute; inset: -14px -10px; }
-  .menu-btn span { display: block; height: 1.5px; background: currentColor; border-radius: 1px; }
 
   .menu-page {
     position: fixed;

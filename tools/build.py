@@ -488,7 +488,9 @@ def top_nav(here):
         rows.append(f'<a href="{href}"{f' class="{rc}"' if rc else ""}{cur}>{name}</a>')
     page = (
         '\n  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-page">'
-        '<span></span><span></span><span></span></button>\n'
+        '<svg viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">'
+        '<line x1="0" y1="1" x2="22" y2="1"/><line x1="0" y1="8" x2="22" y2="8"/><line x1="0" y1="15" x2="22" y2="15"/></svg>'
+        '</button>\n'
         '  <div class="menu-page" id="menu-page" role="dialog" aria-modal="true" aria-label="Menu">\n'
         f'    <a class="menu-title" href="{main}">The<br>Civilisational<br>Papers</a>\n'
         '    <button class="menu-close" type="button" aria-label="Close the menu">'
