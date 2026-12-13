@@ -473,7 +473,8 @@ def top_nav(here):
              ("map", "Schema", ("{{R}}" if R else "") + "#map", " nav-section"),
              ("author", "Author", ("{{R}}" if R else "") + "#author", " nav-section"),
              ("library", "Library", "{{R}}library/", ""),
-             ("glossary", "Glossary", "{{R}}glossary/", "")]
+             ("glossary", "Glossary", "{{R}}glossary/", ""),
+             ("ai-use", "AI Use", "{{R}}ai-use/", "")]
     out = []
     for key, name, href, cls in links:
         cur = ' aria-current="page"' if key == here else ""
@@ -599,7 +600,7 @@ def breadcrumbs(p):
 def build_sitemap():
     """sitemap.xml: the main page, the library and each paper's page in it.
     Submit it once in Google Search Console (and Bing Webmaster Tools)."""
-    urls = [SITE, SITE + "library/", SITE + "glossary/"] + [f"{SITE}library/{p['slug']}/" for p in papers()]
+    urls = [SITE, SITE + "library/", SITE + "glossary/", SITE + "ai-use/"] + [f"{SITE}library/{p['slug']}/" for p in papers()]
     body = "\n".join(f"  <url><loc>{u}</loc></url>" for u in urls)
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n'
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "\n</urlset>\n")
@@ -1010,8 +1011,7 @@ def glossary_page(path, root, terms, everything, full=False, hidden=False):
 # ---------- ai-use/: how AI was used in each paper ----------
 
 # slug -> the paper's own statement of how AI was used in it (None: not yet
-# written). The page stays out of the menu, the sitemap and search engines
-# until every paper here has one.
+# written: the page says a statement is to come).
 AI_USE = {
     "civilisation-research-paradigm": None,
     # Multi-Scale Ethics, its Notes
@@ -1026,7 +1026,6 @@ def build_ai_use():
     global R
     R = "../"
     by_slug = {p["slug"]: p for p in papers()}
-    done = all(AI_USE.values())
     sections = []
     for slug, said in AI_USE.items():
         p = by_slug[slug]
@@ -1040,8 +1039,6 @@ def build_ai_use():
     desc = "How AI was used in writing each of the papers of Max Ramsahoye."
     head = meta("AI Use · The Civilisational Papers", desc, url, "og.png",
                 "The Civilisational Papers by Max Ramsahoye: the papers' covers on a shelf.")
-    if not done:
-        head += '\n  <meta name="robots" content="noindex">'
     page = (template("glossary.template.html").replace("{{META}}", head)
             .replace('<h1 class="gl-title">Glossary</h1>', '<h1 class="gl-title">AI Use</h1>')
             .replace("{{INTRO}}", "How AI was used in writing each paper.")
