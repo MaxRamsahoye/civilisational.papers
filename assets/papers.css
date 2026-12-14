@@ -3,12 +3,20 @@
    start with, the full list, and a map of how they fit together. */
 
 :root {
-  --sepia: #fbf6ec;
-  --sepia-deep: #f7f0e1;
+  /* the light theme's bands: light blue by default; b cycles them through
+     blue, cream, grey and sage (this site's own choice, kept apart from the
+     papers' sites) */
+  --sepia: #eef4fb;
+  --sepia-deep: #e3ecf7;
   --wrap: min(1180px, 100vw - 80px);
 }
 
-html[data-theme="dark"] {
+html.band-cream { --sepia: #fbf6ec; --sepia-deep: #f7f0e1; }
+html.band-grey { --sepia: #f4f4f2; --sepia-deep: #ebebe8; }
+html.band-sage { --sepia: #eff4ed; --sepia-deep: #e4ece1; }
+
+html[data-theme="dark"],
+html[data-theme="dark"][class*="band-"] {
   --sepia: #141414;
   --sepia-deep: #1a1a1a;
   --band-bg: #141414;

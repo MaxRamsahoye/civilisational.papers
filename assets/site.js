@@ -40,6 +40,19 @@
     var tag = (e.target && e.target.tagName) || '';
     if (tag === 'INPUT' || tag === 'TEXTAREA') return;
     if (e.key === 't' || e.key === 'T') toggleTheme();
+    // b: the light theme's band colour, light blue / cream / grey / sage.
+    // Kept under this site's own name (tcp.), so the papers' sites, on the
+    // same address, keep their own band colours
+    if (e.key === 'b' || e.key === 'B') {
+      var root = document.documentElement;
+      if (root.getAttribute('data-theme') === 'dark') return;
+      var bands = ['blue', 'cream', 'grey', 'sage'];
+      var cur = bands.filter(function (b) { return root.classList.contains('band-' + b); })[0] || 'blue';
+      var next = bands[(bands.indexOf(cur) + 1) % bands.length];
+      bands.forEach(function (b) { root.classList.remove('band-' + b); });
+      if (next !== 'blue') root.classList.add('band-' + next);
+      try { localStorage.setItem('tcp.bandColour', next); } catch (err) {}
+    }
   });
 
   /* ---------- copy the email address ---------- */
