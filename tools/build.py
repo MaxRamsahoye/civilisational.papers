@@ -359,6 +359,9 @@ def cite_button(p):
             f'</p></div></details>')
 
 
+# a paper published elsewhere, its PDF made here (tools/make-third-attractor-pdf.js)
+PDF_HERE = {"third-attractor": "pdf/still-in-search-of-the-third-attractor.pdf"}
+
 # the papers whose sites have their own PDF page, at <site>/pdf/
 HAS_PDF = {"civilisation-research-paradigm", "multi-scale-ethics", "complex-emergence-model", "metacrisis",
            "capital-ai", "capitalist-self-destruction", "technological-transitions", "meta-utopia",
@@ -375,8 +378,10 @@ def read_links(p):
     if not p["url"]:
         note = "Site in preparation"
         return f'<p class="pp-actions"><span class="tag">{note}</span></p>'
-    pdf = (f'<a class="btn btn-outline" href="{p["url"]}pdf/" aria-label="{plain(p["title"])} as a PDF">PDF</a>'
-           if p["slug"] in HAS_PDF else "")
+    pdf_url = (p["url"] + "pdf/" if p["slug"] in HAS_PDF
+               else "{{R}}" + PDF_HERE[p["slug"]] if p["slug"] in PDF_HERE else None)
+    pdf = (f'<a class="btn btn-outline" href="{pdf_url}" aria-label="{plain(p["title"])} as a PDF">PDF</a>'
+           if pdf_url else "")
     return (f'<div class="pp-actions"><span class="pp-btns"><a class="btn btn-outline" href="{p["url"]}">Read</a>{pdf}'
             f'{cite_button(p)}</span><a class="pp-domain pp-domain-link" href="{p["url"]}">{p["repo"]}</a></div>')
 
