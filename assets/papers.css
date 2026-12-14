@@ -1115,7 +1115,9 @@ html.hide-scrollbar::-webkit-scrollbar { display: none; }
 
 .scroll-top-btn.visible { opacity: 1; pointer-events: auto; }
 .scroll-top-btn.over-band { color: var(--band-ink); }
-.scroll-top-btn svg { width: 32px; height: 32px; }
+.scroll-top-btn svg { width: 32px; height: 32px; transition: transform 0.25s ease; }
+/* pressed from the keyboard (Backspace): it lifts a little as it goes */
+.scroll-top-btn.key-hover svg { transform: translateY(-4px); }
 
 @media (max-width: 600px) {
   .scroll-top-btn { right: 21px; }

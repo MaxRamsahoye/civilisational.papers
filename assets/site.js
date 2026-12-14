@@ -180,6 +180,32 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
+  /* Backspace, as on the papers' sites: below the top it presses the up
+     arrow and glides there; at the top (or still gliding there from the
+     last press) it goes back to the page before, if that was on this site */
+  var GLIDE_MS = 900, toTopAt = 0;
+  window.addEventListener('scroll', function () { if (window.scrollY <= 2) toTopAt = 0; }, { passive: true });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Backspace' || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (document.documentElement.classList.contains('menu-open')) return;
+    e.preventDefault();
+    if (window.scrollY > 2 && Date.now() - toTopAt > GLIDE_MS) {
+      toTopAt = Date.now();
+      if (upBtn) {
+        upBtn.classList.add('key-hover');
+        clearTimeout(upBtn.keyHoverTimer);
+        upBtn.keyHoverTimer = setTimeout(function () { upBtn.classList.remove('key-hover'); }, 600);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      var from = null;
+      try { from = document.referrer && new URL(document.referrer); } catch (err) {}
+      if (from && from.host === location.host && history.length > 1) history.back();
+    }
+  });
+
   /* ---------- the schematic: drawn in when it comes into view, then cycling ---------- */
 
   var map = document.querySelector('.pp-map');
