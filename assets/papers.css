@@ -4,7 +4,7 @@
 
 :root {
   /* the light theme's bands: light blue by default; b cycles them through
-     blue, cream, grey and sage (this site's own choice, kept apart from the
+     blue, cream and sage (this site's own choice, kept apart from the
      papers' sites) */
   --sepia: #eef4fb;
   --sepia-deep: #e3ecf7;
@@ -12,7 +12,6 @@
 }
 
 html.band-cream { --sepia: #fbf6ec; --sepia-deep: #f7f0e1; }
-html.band-grey { --sepia: #f4f4f2; --sepia-deep: #ebebe8; }
 html.band-sage { --sepia: #eff4ed; --sepia-deep: #e4ece1; }
 
 html[data-theme="dark"],

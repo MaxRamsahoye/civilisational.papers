@@ -14,7 +14,7 @@
       if ((t || sys) === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
       // the light theme's band colour, as last chosen here with b (tcp: this site's own)
       var band = localStorage.getItem('tcp.bandColour');
-      if (band && band !== 'blue') document.documentElement.classList.add('band-' + band);
+      if (band === 'cream' || band === 'sage') document.documentElement.classList.add('band-' + band);
       // the tab's icon follows the site's theme: black on light, white on dark
       var ic = document.querySelector('link[rel=icon]');
       if (ic && (t || sys) === 'dark') ic.href = ic.getAttribute('data-dark');

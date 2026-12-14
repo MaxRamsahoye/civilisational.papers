@@ -343,7 +343,7 @@
       if ((t || sys) === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
       // the light theme's band colour, as last chosen here with b (tcp: this site's own)
       var band = localStorage.getItem('tcp.bandColour');
-      if (band && band !== 'blue') document.documentElement.classList.add('band-' + band);
+      if (band === 'cream' || band === 'sage') document.documentElement.classList.add('band-' + band);
       // the tab's icon follows the site's theme: black on light, white on dark
       var ic = document.querySelector('link[rel=icon]');
       if (ic && (t || sys) === 'dark') ic.href = ic.getAttribute('data-dark');
@@ -368,7 +368,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,500&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
   <link href="../assets/site.css?v=bf27c84c" rel="stylesheet">
-  <link href="../assets/papers.css?v=69427521" rel="stylesheet">
+  <link href="../assets/papers.css?v=3fcaa6fb" rel="stylesheet">
   <link href="../assets/library.css?v=3746e83f" rel="stylesheet">
 </head>
 <body class="pp lib" data-start="">
@@ -727,7 +727,7 @@
     </section>
   </main>
 
-  <script src="../assets/site.js?v=0817f1eb"></script>
+  <script src="../assets/site.js?v=a442b378"></script>
   <script src="../assets/library.js?v=37bf2e37"></script>
 </body>
 </html>
