@@ -15,7 +15,7 @@ import html, json, os, re, sys
 # each paper with a Concepts page: its slug here, and its repository
 LEXICONS = [
     ("technological-transitions", "technologicaltransitions.agency"),
-    ("complex-emergence-model", "complexemergencemodel.systems"),
+    ("complex-emergence-model", "complexemergence.systems"),
     ("meta-utopia", "mechanicsofmetautopia.ai"),
 ]
 

@@ -32,7 +32,7 @@ SECTIONS = [
          "Multi-Scale Ethics", "The Cultural Evolution of Major Ethical Theories",
          "Reconciling theories of normative action across scales, systems and societies.",
          "#faf1d4", "#5e4700"),
-        ("complex-emergence-model", "complexemergencemodel.systems",
+        ("complex-emergence-model", "complexemergence.systems",
          "The Complex Emergence Model", "Decomposing the Generative Dynamics of Existential Risk",
          "An elaboration of Schmachtenberger’s Emergence Model: for understanding the interaction dynamics between civilisational structures, the total conditioning of human agency and the systemic generation of existential risk.",
          "#eeeaf8", "#47309c"),
