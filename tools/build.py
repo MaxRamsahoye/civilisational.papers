@@ -361,7 +361,8 @@ def cite_button(p):
 
 # the papers whose sites have their own PDF page, at <site>/pdf/
 HAS_PDF = {"civilisation-research-paradigm", "multi-scale-ethics", "complex-emergence-model", "metacrisis",
-           "capital-ai", "capitalist-self-destruction", "technological-transitions", "meta-utopia"}
+           "capital-ai", "capitalist-self-destruction", "technological-transitions", "meta-utopia",
+           "pax-machina"}
 
 
 def read_links(p):
