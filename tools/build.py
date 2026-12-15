@@ -404,6 +404,23 @@ def read_links(p):
             f'{cite_button(p)}</span><a class="pp-domain pp-domain-link" href="{p["url"]}">{p["repo"]}</a></div>')
 
 
+# each category's heading on the main page leads to its terms in the glossary:
+# sid -> [(words, glossary id)], joined by an ampersand
+CATEGORY_TERMS = {
+    "metatheory": [("Metatheory", "metatheory")],
+    "metacrisis": [("Metacrisis", "metacrisis")],
+    "civilisational-mechanics": [("Macrohistory", "macrohistory"), ("Civilisational Mechanics", "civilisational-mechanics")],
+    "civilisation-design": [("Civilisation Design", "civilisation-design"), ("Transition", "civilisational-transition")],
+}
+
+
+def category_links(sid, name):
+    terms = CATEGORY_TERMS.get(sid)
+    if not terms:
+        return name
+    return " &amp; ".join(f'<a class="cat-term" href="{{{{R}}}}glossary/#{gid}">{words}</a>' for words, gid in terms)
+
+
 def build_papers(path="index.html", root=""):
     global R
     R = root
@@ -452,7 +469,7 @@ def build_papers(path="index.html", root=""):
           </li>''')
         sections.append(f'''      <section class="section pp-section" id="cat-{sid}" aria-labelledby="cat-{sid}-h">
         <div class="section-label">
-          <h3 class="section-name" id="cat-{sid}-h">{name}</h3>
+          <h3 class="section-name" id="cat-{sid}-h">{category_links(sid, name)}</h3>
           <span class="section-count">{WORDS[len(ps)]}</span>
         </div>
         <ol class="pp-list">

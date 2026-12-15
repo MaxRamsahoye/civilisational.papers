@@ -1388,3 +1388,14 @@ a.wip.has-note:hover { border-bottom-color: currentColor; }
   .lib-entry .wip.has-note { position: relative; display: inline-block; }
   .lib-entry .tag-note { left: 0; right: auto; }
 }
+
+/* the category headings lead to their terms in the glossary */
+.section-name .cat-term {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+.section-name .cat-term:hover { color: var(--link-blue); text-decoration-color: currentColor; }
