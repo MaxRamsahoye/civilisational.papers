@@ -257,8 +257,9 @@
 
 .ct-entry { scroll-margin-top: 40px; }
 .ct-entry:target dt a { border-bottom-color: currentColor; }
-.ct-entry dt a { color: var(--accent, inherit); }
-html[data-theme="dark"] .ct-entry dt a { color: var(--accent-d, inherit); }
+.ct-text a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
+.ct-text a:hover { color: var(--hover, var(--link-blue)); text-decoration-color: currentColor; }
 
 /* only the chosen format shows */
 .ct-c { display: none; align-items: baseline; gap: 24px; }

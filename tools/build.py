@@ -401,7 +401,22 @@ def citations(p):
         pre = "Working paper, " if wip else ""
         chi = (f"Ramsahoye, Max. “{q}” {pre}{where}, {year}." + (f" {url}." if url else ""),
                f"Ramsahoye, Max. “{e(q)}” {pre}<em>{e(where)}</em>, {year}." + (f" {e(url)}." if url else ""))
-    return {"default": (plain_text, html_text), "apa": apa, "chicago": chi, "bibtex": (bib, e(bib))}
+    th = e(t)
+    # a paper not yet out has no address of its own: its title goes to its page in the library
+    href = url or f"{SITE}library/{p['slug']}/"
+    return {k: (txt, cite_links(h, url, t_html=th if k != "bibtex" else None, href=href))
+            for k, (txt, h) in {"default": (plain_text, html_text), "apa": apa, "chicago": chi,
+                              "bibtex": (bib, e(bib))}.items()}
+
+
+def cite_links(h, url, t_html=None, href=None):
+    """A citation's web address made a link, and its title too, to the same place."""
+    a = html.escape(href or url, quote=True)
+    if url:
+        h = h.replace(html.escape(url), f'<a href="{a}">{html.escape(url)}</a>')
+    if t_html and t_html in h:
+        h = h.replace(t_html, f'<a href="{a}">{t_html}</a>', 1)
+    return h
 
 
 CITE_STYLES = [("default", "Default"), ("apa", "APA"), ("chicago", "Chicago"), ("bibtex", "BibTeX")]
@@ -1188,6 +1203,8 @@ def build_cite():
             "bibtex": ((b := f"@misc{{ramsahoye{year}papers,\n  author       = {{Max Ramsahoye}},\n"
                         f"  title        = {{{{The Civilisational Papers}}}},\n  year         = {{{year}}},\n"
                         f"  url          = {{{SITE}}},\n}}"), html.escape(b))}
+    coll = {k: (t, cite_links(h, SITE, t_html=None if k == "bibtex" else "The Civilisational Papers"))
+            for k, (t, h) in coll.items()}
     sections = ['    <section class="gl-letter gl-chosen" aria-labelledby="ct-collection-h">\n'
                 '      <h2 class="gl-l" id="ct-collection-h">The Collection</h2>\n      <dl class="gl-list">\n'
                 + entry("the-civilisational-papers", "The Civilisational Papers", coll) + '\n      </dl>\n    </section>']
@@ -1196,7 +1213,7 @@ def build_cite():
         ps = [p for p in papers() if p["sid"] == sid]
         cats.append(f'      <div class="gl-cat">\n        <h3 class="gl-c" id="ct-{sid}-h">{name}</h3>\n'
                     f'        <dl class="gl-list" aria-labelledby="ct-{sid}-h">\n'
-                    + "\n".join(entry(p["slug"], p["title"], citations(p), accent_style(p)) for p in ps)
+                    + "\n".join(entry(p["slug"], p["title"], citations(p)) for p in ps)
                     + '\n        </dl>\n      </div>\n')
     sections.append('    <section class="gl-letter gl-chosen gl-cats" aria-labelledby="ct-papers-h">\n'
                     '      <h2 class="gl-l" id="ct-papers-h">The Papers</h2>\n' + "".join(cats) + '    </section>')
