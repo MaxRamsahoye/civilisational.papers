@@ -284,11 +284,17 @@ def accent_style(p):
     return f' style="--accent:{_hex(light)};--accent-d:{_hex(dark)}"'
 
 
+# works in progress written with AI assistance (see ai-use/): marked Cyborg in place of WIP
+CYBORG = {"civilisation-research-paradigm", "metacrisis"}
+
+
 def wip(p):
-    """A label in the entry's top right corner: a work in progress, or a
-    paper still to come."""
+    """A label in the entry's top right corner: a work in progress (Cyborg
+    where AI-assisted), or a paper still to come."""
     if p["forthcoming"]:
         return '<span class="wip">Forthcoming</span>'
+    if p["slug"] in CYBORG:
+        return '<span class="wip">Cyborg</span>'
     return '<span class="wip">WIP</span>' if p["slug"] in WIP else ""
 
 
