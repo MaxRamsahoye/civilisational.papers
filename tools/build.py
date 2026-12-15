@@ -57,7 +57,7 @@ SECTIONS = [
          "A complex sociological solution to the Fermi Paradox drawing on world-systems theory, critical political economy and science &amp; technology studies.",
          "#000000", "#d9352b"),
         ("technological-transitions", "technologicaltransitions.agency",
-         "A Multi-Agent Model of Major Technological Transitions", None,
+         "A Multi-Agent Model of Major Technological Transitions", "Human Agency &amp; the Historical Process",
          "The civilisation-wide diffusion of a new tech stack is not predetermined by competitive pressures, but is <em>enacted</em> by the power-elite’s response to them.",
          "#e7ebf6", "#1f357f"),
         ("fundamental-conflict-theory", "forthcoming",
