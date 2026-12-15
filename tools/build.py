@@ -101,7 +101,7 @@ COVER_SUB = {
 DARK_BG = {"capitalist-self-destruction": "#ffffff"}
 
 # papers still being written: marked WIP in the top right of their entry
-WIP = {"civilisation-research-paradigm", "metacrisis", "technological-transitions", "pax-machina"}
+WIP = {"civilisation-research-paradigm", "metacrisis", "technological-transitions", "pax-machina", "fundamental-conflict-theory"}
 
 NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"]
 WORDS = {1: "One paper", 2: "Two papers", 3: "Three papers", 4: "Four papers"}
