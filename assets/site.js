@@ -8,7 +8,7 @@
 
   function currentTheme() {
     var t;
-    try { t = localStorage.getItem('theme'); } catch (e) {}
+    try { t = localStorage.getItem('tcp.theme'); } catch (e) {}
     if (t === 'light' || t === 'dark') return t;
     return systemDark && systemDark.matches ? 'dark' : 'light';
   }
@@ -19,8 +19,8 @@
     var icon = document.querySelector('link[rel=icon][data-dark]');
     if (icon) icon.href = icon.getAttribute(theme === 'dark' ? 'data-dark' : 'data-light');
     if (!fromSystem) try {
-      localStorage.setItem('theme', theme);
-      localStorage.setItem('themeSystem', systemDark && systemDark.matches ? 'dark' : 'light');
+      localStorage.setItem('tcp.theme', theme);
+      localStorage.setItem('tcp.themeSystem', systemDark && systemDark.matches ? 'dark' : 'light');
     } catch (e) {}
   }
 
@@ -29,7 +29,7 @@
   }
 
   if (systemDark && systemDark.addEventListener) systemDark.addEventListener('change', function () {
-    try { localStorage.removeItem('theme'); } catch (e) {}
+    try { localStorage.removeItem('tcp.theme'); } catch (e) {}
     applyTheme(currentTheme(), true);
   });
 

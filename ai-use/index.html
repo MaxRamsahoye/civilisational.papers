@@ -26,8 +26,8 @@
   <script>
     try {
       var sys = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      var t = localStorage.getItem('theme');
-      if (t && localStorage.getItem('themeSystem') !== sys) { t = null; localStorage.removeItem('theme'); }
+      var t = localStorage.getItem('tcp.theme');
+      if (t && localStorage.getItem('tcp.themeSystem') !== sys) { t = null; localStorage.removeItem('tcp.theme'); }
       if ((t || sys) === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
       // the light theme's band colour, as last chosen here with b (tcp: this site's own)
       var band = localStorage.getItem('tcp.bandColour');
@@ -119,7 +119,7 @@
     </svg>
   </button>
 
-  <script src="../assets/site.js?v=a442b378"></script>
+  <script src="../assets/site.js?v=e9bc2f28"></script>
   <script>
     // find a term: as you type, only the terms (and their letters) that match stay
     (function () {
