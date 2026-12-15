@@ -1,5 +1,5 @@
-"""Link-preview images, 1200 x 630: one for the site (og.png) and one for each
-paper (og/<slug>.png), drawn in a browser from the papers' own covers.
+"""Link-preview images, 1200 x 630: one for the site (og.png), one for each
+paper (og/<slug>.png) and one for each page (og/page-<name>.png), drawn in a browser from the papers' own covers.
 
     python3 tools/og.py && python3 tools/build.py
 
@@ -41,6 +41,12 @@ html, body {{ margin: 0; width: 1200px; height: 630px; overflow: hidden; backgro
   letter-spacing: -.025em; text-wrap: balance; }}
 .s {{ margin-top: 18px; font-family: var(--serif); font-style: italic; font-size: 32px; line-height: 1.18; text-wrap: balance; }}
 .foot {{ margin-top: auto; font-family: var(--serif); font-style: italic; font-size: 30px; }}
+/* a page of the site: its name, large, over the shelf */
+.pg {{ position: absolute; left: 72px; top: 236px; font-family: var(--sans); font-weight: 700; font-size: 84px;
+  line-height: 1; letter-spacing: -.03em; }}
+.pl {{ position: absolute; left: 72px; top: 344px; right: 72px; font-family: var(--serif); font-size: 30px; }}
+.shelf.small .bk {{ width: 62px; }}
+.shelf.small .bk .cover {{ width: 80px; }}
 .tag {{ position: absolute; right: 72px; top: 58px; font-family: var(--mono-caps); font-weight: 500; font-size: 16px;
   letter-spacing: .12em; text-transform: uppercase; }}
 </style></head><body>"""
@@ -55,8 +61,26 @@ def site_card(ps):
 <div class="shelf">{covers}</div><div class="rule"></div></div></body></html>"""
 
 
+# the site's own pages, each with its name on the card
+PAGES = {
+    "glossary": ("Glossary", "The concepts most central to the papers."),
+    "cite": ("How to Cite", "Every paper in APA, Chicago and BibTeX."),
+    "ai-use": ("Meta-Notes on AI Use", "How AI was used in writing each paper."),
+}
+
+
+def page_card(ps, name, line):
+    covers = "\n".join(f'<div class="bk">{build.cover(p)}</div>' for p in ps)
+    return HEAD + f"""<div class="og">
+<div class="site" style="font-size:30px">The<br>Civilisational<br>Papers</div>
+<div class="pg">{name}</div>
+<div class="pl">{line}</div>
+<div class="shelf small">{covers}</div><div class="rule"></div></div></body></html>"""
+
+
 def paper_card(p):
-    tag = "Forthcoming" if p["forthcoming"] else ("WIP" if p["slug"] in build.WIP else "")
+    tag = ("Forthcoming" if p["forthcoming"] else "Cyborg" if p["slug"] in build.CYBORG
+           else "WIP" if p["slug"] in build.WIP else "")
     sub = f'<div class="s">{p["sub"]}</div>' if p["sub"] else ""
     tag = f'<div class="tag">{tag}</div>' if tag else ""
     return HEAD + f"""<div class="og">
@@ -76,6 +100,7 @@ def main():
     os.makedirs(os.path.join(ROOT, "og"), exist_ok=True)
     jobs = [(site_card(ps), os.path.join(ROOT, "og.png"))]
     jobs += [(paper_card(p), os.path.join(ROOT, "og", p["slug"] + ".png")) for p in ps]
+    jobs += [(page_card(ps, n, l), os.path.join(ROOT, "og", f"page-{k}.png")) for k, (n, l) in PAGES.items()]
     work = tempfile.mkdtemp()
     args = []
     for k, (doc, out) in enumerate(jobs):

@@ -1083,7 +1083,9 @@ def glossary_page(path, root, terms, everything, full=False, hidden=False):
         desc = f"The {n} concepts most central to the papers of Max Ramsahoye, each in the paper’s own words."
     intro += f'For more concepts from the wider field see <a href="{MAP_URL}"><em>The Civilisational Map</em></a>.'
     title = "Glossary · The Civilisational Papers" if not full else "Glossary (every concept) · The Civilisational Papers"
-    head = meta(title, desc, url, "og.png", "The Civilisational Papers by Max Ramsahoye: the papers' covers on a shelf.")
+    head = (meta(title, desc, url, "og.png", "The Civilisational Papers by Max Ramsahoye: the papers' covers on a shelf.")
+            if hidden else meta(title, desc, url, "og/page-glossary.png",
+                                "The Glossary, from The Civilisational Papers by Max Ramsahoye."))
     if hidden:
         head += '\n  <meta name="robots" content="noindex">'
     else:
@@ -1138,8 +1140,8 @@ def build_ai_use():
                         f'      <div class="ai-body">{body}</div>\n    </section>')
     url = SITE + "ai-use/"
     desc = "How AI was used in writing each of the papers of Max Ramsahoye."
-    head = meta("Meta-Notes on AI Use · The Civilisational Papers", desc, url, "og.png",
-                "The Civilisational Papers by Max Ramsahoye: the papers' covers on a shelf.")
+    head = meta("Meta-Notes on AI Use · The Civilisational Papers", desc, url, "og/page-ai-use.png",
+                "Meta-Notes on AI Use, from The Civilisational Papers by Max Ramsahoye.")
     page = (template("glossary.template.html").replace("{{META}}", head)
             .replace('<h1 class="gl-title">Glossary</h1>', '<h1 class="gl-title">Meta-Notes on AI Use</h1>')
             .replace('<p class="gl-intro">', '<p class="gl-intro ai-intro">').replace("{{INTRO}}", AI_USE_INTRO)
@@ -1202,8 +1204,8 @@ def build_cite():
                      f'data-style="{k}">{n}</button>' for k, n in CITE_STYLES)
     url = SITE + "cite/"
     desc = "How to cite the papers of Max Ramsahoye: every paper in APA, Chicago and BibTeX."
-    head = meta("How to Cite · The Civilisational Papers", desc, url, "og.png",
-                "The Civilisational Papers by Max Ramsahoye: the papers' covers on a shelf.")
+    head = meta("How to Cite · The Civilisational Papers", desc, url, "og/page-cite.png",
+                "How to Cite, from The Civilisational Papers by Max Ramsahoye.")
     page = (template("glossary.template.html").replace("{{META}}", head)
             .replace('<h1 class="gl-title">Glossary</h1>', '<h1 class="gl-title">How to Cite</h1>')
             .replace('<p class="gl-intro">', '<p class="gl-intro ct-intro">').replace("{{INTRO}}", CITE_INTRO)
