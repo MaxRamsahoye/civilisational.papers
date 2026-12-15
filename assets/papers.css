@@ -1343,3 +1343,48 @@ html[data-theme="dark"] .cover.cover-xs:not(.cover-blank) {
   .pp-buttons { gap: 8px; margin-top: 28px; }
   .pp-lede.pp-lede-muted { font-size: 15px; margin-top: 32px; }
 }
+
+/* a tag's note: what it means, under it, when it is pointed at or focused */
+.wip.has-note { cursor: default; color: inherit; text-decoration: none; }
+a.wip.has-note { border-bottom: 1px solid transparent; }
+a.wip.has-note:hover { border-bottom-color: currentColor; }
+.wip.has-note:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
+
+.tag-note {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 30;
+  width: max-content;
+  max-width: 240px;
+  padding: 9px 12px 10px;
+  border-radius: 4px;
+  background: var(--canvas-ink);
+  color: var(--canvas-bg);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.4;
+  text-transform: none;
+  text-align: left;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-3px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.18s;
+  pointer-events: none;
+}
+
+.wip.has-note:hover .tag-note,
+.wip.has-note:focus-visible .tag-note {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.18s ease 0.15s, transform 0.18s ease 0.15s;
+}
+
+/* where the tag sits in the flow (the library on phones), the note opens to its right */
+@media (max-width: 860px) {
+  .lib-entry .wip.has-note { position: relative; display: inline-block; }
+  .lib-entry .tag-note { left: 0; right: auto; }
+}

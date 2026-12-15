@@ -288,14 +288,26 @@ def accent_style(p):
 CYBORG = {"civilisation-research-paradigm", "metacrisis"}
 
 
+# what each tag means, shown when it is pointed at (or focused)
+TAG_NOTES = {
+    "Cyborg": "Work-in-Progress &ndash; currently AI-assisted. Select to see the notes on AI use.",
+    "WIP": "Work-in-Progress: still being written, so this version may change.",
+    "Forthcoming": "Forthcoming: not yet published.",
+}
+
+
 def wip(p):
     """A label in the entry's top right corner: a work in progress (Cyborg
-    where AI-assisted), or a paper still to come."""
-    if p["forthcoming"]:
-        return '<span class="wip">Forthcoming</span>'
-    if p["slug"] in CYBORG:
-        return '<span class="wip">Cyborg</span>'
-    return '<span class="wip">WIP</span>' if p["slug"] in WIP else ""
+    where AI-assisted), or a paper still to come; with a note on what it
+    means when pointed at. Cyborg leads to the notes on AI use."""
+    tag = ("Forthcoming" if p["forthcoming"] else "Cyborg" if p["slug"] in CYBORG
+           else "WIP" if p["slug"] in WIP else None)
+    if not tag:
+        return ""
+    note = f'<span class="tag-note" role="tooltip">{TAG_NOTES[tag]}</span>'
+    if tag == "Cyborg":
+        return f'<a class="wip has-note" href="{{{{R}}}}ai-use/">{tag}{note}</a>'
+    return f'<span class="wip has-note" tabindex="0">{tag}{note}</span>'
 
 
 def label(p):
