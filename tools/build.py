@@ -404,13 +404,38 @@ def citations(p):
     th = e(t)
     # a paper not yet out has no address of its own: its title goes to its page in the library
     href = url or f"{SITE}library/{p['slug']}/"
-    return {k: (txt, cite_links(h, url, t_html=th if k != "bibtex" else None, href=href))
-            for k, (txt, h) in {"default": (plain_text, html_text), "apa": apa, "chicago": chi,
-                              "bibtex": (bib, e(bib))}.items()}
+    return cite_finish({"default": (plain_text, html_text), "apa": apa, "chicago": chi,
+                        "bibtex": (bib, e(bib))}, url, th, href)
+
+
+def cite_finish(cs, url, t_html, href=None):
+    """Each format with its web address and without it, the address to show or
+    hide as the reader chooses: (text, text without, HTML, HTML without), the
+    HTML's address in a span of its own and the title and address linked."""
+    out = {}
+    for k, (txt, h) in cs.items():
+        if not url:
+            short, h_short, h_full = txt, h, h
+        elif k == "bibtex":
+            line = f"  url          = {{{url}}},\n"
+            short, h_short = txt.replace(line, ""), h.replace(html.escape(line), "")
+            h_full = h.replace(html.escape(line), f'<span class="ct-url">{html.escape(line)}</span>')
+        else:
+            if url not in txt:
+                # the site's own format names no address: it goes at the end
+                txt, h = txt + " " + url, h + " " + html.escape(url)
+            i, j = txt.rindex(" " + url), h.rindex(" " + html.escape(url))
+            short, h_short = txt[:i], h[:j]
+            h_full = h[:j] + f'<span class="ct-url">{h[j:]}</span>'
+        th = None if k == "bibtex" else t_html
+        out[k] = (txt, short, cite_links(h_full, url, th, href), cite_links(h_short, "", th, href or url))
+    return out
 
 
 def cite_links(h, url, t_html=None, href=None):
     """A citation's web address made a link, and its title too, to the same place."""
+    if not (href or url):
+        return h
     a = html.escape(href or url, quote=True)
     if url:
         h = h.replace(html.escape(url), f'<a href="{a}">{html.escape(url)}</a>')
@@ -1173,7 +1198,11 @@ CITE_INTRO = ("Every paper, and the collection as a whole, in four formats. Choo
 
 CITE_TOOLS = """      <div class="gl-tools ct-tools">
         <div class="ct-styles" role="radiogroup" aria-label="Format">{{STYLES}}</div>
-        <button type="button" class="ct-all" data-copy-all>Copy all</button>
+        <span class="ct-right">
+          <button type="button" class="ct-url-btn" role="switch" aria-checked="true" data-url-toggle>
+            <span class="ct-box" aria-hidden="true"></span>Include URL</button>
+          <button type="button" class="ct-all" data-copy-all>Copy all</button>
+        </span>
       </div>"""
 
 
@@ -1185,9 +1214,10 @@ def build_cite():
     def entry(eid, name, cs, style=""):
         rows = "".join(
             f'<div class="ct-c ct-{k}"><{"pre" if k == "bibtex" else "p"} class="ct-text">{h}</{"pre" if k == "bibtex" else "p"}>'
-            f'<button type="button" class="ct-copy" data-copy="{esc(t)}"'
-            + (f' data-copy-html="{esc(h)}"' if k != "bibtex" else "") + '>Copy</button></div>'
-            for k, (t, h) in cs.items())
+            f'<button type="button" class="ct-copy" data-copy="{esc(t)}" data-copy-short="{esc(ts)}"'
+            + (f' data-copy-html="{esc(h)}" data-copy-html-short="{esc(hs)}"' if k != "bibtex" else "")
+            + '>Copy</button></div>'
+            for k, (t, ts, h, hs) in cs.items())
         return (f'        <div class="gl-term ct-entry" id="{eid}">\n'
                 f'          <dt><a href="#{eid}"{style}>{name}</a></dt>\n'
                 f'          <dd>{rows}</dd>\n        </div>')
@@ -1203,8 +1233,7 @@ def build_cite():
             "bibtex": ((b := f"@misc{{ramsahoye{year}papers,\n  author       = {{Max Ramsahoye}},\n"
                         f"  title        = {{{{The Civilisational Papers}}}},\n  year         = {{{year}}},\n"
                         f"  url          = {{{SITE}}},\n}}"), html.escape(b))}
-    coll = {k: (t, cite_links(h, SITE, t_html=None if k == "bibtex" else "The Civilisational Papers"))
-            for k, (t, h) in coll.items()}
+    coll = cite_finish(coll, SITE, "The Civilisational Papers")
     sections = ['    <section class="gl-letter gl-chosen" aria-labelledby="ct-collection-h">\n'
                 '      <h2 class="gl-l" id="ct-collection-h">The Collection</h2>\n      <dl class="gl-list">\n'
                 + entry("the-civilisational-papers", "The Civilisational Papers", coll) + '\n      </dl>\n    </section>']
@@ -1227,7 +1256,7 @@ def build_cite():
             .replace('<h1 class="gl-title">Glossary</h1>', '<h1 class="gl-title">How to Cite</h1>')
             .replace('<p class="gl-intro">', '<p class="gl-intro ct-intro">').replace("{{INTRO}}", CITE_INTRO)
             .replace("{{TOOLS}}", CITE_TOOLS.replace("{{STYLES}}", styles))
-            .replace('<main', '<main data-cite-style="default"', 1)
+            .replace('<main', '<main data-cite-style="default" data-cite-url="on"', 1)
             .replace("{{SECTIONS}}", "\n".join(sections)).replace("{{NAV}}", top_nav("cite"))
             .replace("{{R}}", R))
     write("cite/index.html", page)

@@ -92,14 +92,21 @@
       })]).then(done, function () { navigator.clipboard.writeText(plain).then(done, function () {}); });
     } else if (navigator.clipboard) navigator.clipboard.writeText(plain).then(done, function () {});
   }
+  // on the cite page the reader can leave the web address out
+  var citeMain = document.querySelector('[data-cite-style]');
+  var noUrl = function () { return citeMain && citeMain.getAttribute('data-cite-url') === 'off'; };
+  var copyOf = function (b) {
+    var short = noUrl() && b.dataset.copyShort !== undefined;
+    return { plain: short ? b.dataset.copyShort : b.dataset.copy,
+             rich: short ? b.dataset.copyHtmlShort : b.dataset.copyHtml };
+  };
   document.querySelectorAll('[data-copy]').forEach(function (btn) {
-    btn.addEventListener('click', function () { copyText(btn, btn.dataset.copy, btn.dataset.copyHtml); });
+    btn.addEventListener('click', function () { var c = copyOf(btn); copyText(btn, c.plain, c.rich); });
   });
 
   /* ---------- the cite page: one format shown at a time, remembered;
      Copy all takes every citation in it ---------- */
 
-  var citeMain = document.querySelector('[data-cite-style]');
   if (citeMain) {
     var styleBtns = [].slice.call(document.querySelectorAll('.ct-styles [data-style]'));
     var setStyle = function (k) {
@@ -123,12 +130,26 @@
         n.focus(); n.click();
       });
     });
+    var urlBtn = document.querySelector('[data-url-toggle]');
+    var setUrl = function (on) {
+      citeMain.setAttribute('data-cite-url', on ? 'on' : 'off');
+      if (urlBtn) urlBtn.setAttribute('aria-checked', on ? 'true' : 'false');
+    };
+    var savedUrl = null;
+    try { savedUrl = localStorage.getItem('tcp.citeUrl'); } catch (e) {}
+    if (savedUrl === 'off') setUrl(false);
+    if (urlBtn) urlBtn.addEventListener('click', function () {
+      var on = noUrl();
+      setUrl(on);
+      try { localStorage.setItem('tcp.citeUrl', on ? 'on' : 'off'); } catch (e) {}
+    });
     var all = document.querySelector('[data-copy-all]');
     if (all) all.addEventListener('click', function () {
       var k = citeMain.getAttribute('data-cite-style');
       var btns = [].slice.call(document.querySelectorAll('.ct-' + k + ' .ct-copy'));
-      var plain = btns.map(function (b) { return b.dataset.copy; }).join(k === 'bibtex' ? '\n\n' : '\n');
-      var rich = k === 'bibtex' ? null : btns.map(function (b) { return '<p>' + b.dataset.copyHtml + '</p>'; }).join('');
+      var cs = btns.map(copyOf);
+      var plain = cs.map(function (c) { return c.plain; }).join(k === 'bibtex' ? '\n\n' : '\n');
+      var rich = k === 'bibtex' ? null : cs.map(function (c) { return '<p>' + c.rich + '</p>'; }).join('');
       copyText(all, plain, rich);
     });
   }

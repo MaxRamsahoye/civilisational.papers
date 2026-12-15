@@ -261,6 +261,30 @@
   text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
 .ct-text a:hover { color: var(--hover, var(--link-blue)); text-decoration-color: currentColor; }
 
+/* the web address, shown or left out */
+.ct-right { display: flex; align-items: center; gap: 24px; }
+.ct-url-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-family: var(--mono-caps);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--canvas-ink);
+  cursor: var(--cursor-link, pointer);
+}
+.ct-box { position: relative; width: 13px; height: 13px; border: 1px solid currentColor; }
+.ct-url-btn[aria-checked="true"] .ct-box::after {
+  content: ""; position: absolute; inset: 2px; background: currentColor;
+}
+.ct-url-btn:hover { color: var(--hover, var(--link-blue)); }
+[data-cite-url="off"] .ct-url { display: none; }
+
 /* only the chosen format shows */
 .ct-c { display: none; align-items: baseline; gap: 24px; }
 [data-cite-style="default"] .ct-default,
