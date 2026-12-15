@@ -27,15 +27,15 @@ SECTIONS = [
         ("civilisation-research-paradigm", "civilisationresearch.paradigm",
          "The Civilisation Research Paradigm", "From Mechanics to Design to Transition",
          "Across civilisational mechanics – functioning at the macro-scale – design – ideal high-level principles – and transition – theory of world-systems change.",
-         "#e5efe9", "#0f6239"),
+         "#0a2d1b", "#8dd9aa"),
         ("multi-scale-ethics", "multiscale.ethics",
          "Multi-Scale Ethics", "The Cultural Evolution of Major Ethical Theories",
          "Reconciling theories of normative action across scales, systems and societies.",
-         "#faf1d4", "#5e4700"),
+         "#e8b10e", "#1a1400"),
         ("complex-emergence-model", "complexemergence.systems",
          "The Complex Emergence Model", "Decomposing the Generative Dynamics of Existential Risk",
          "An elaboration of Schmachtenberger’s Emergence Model: for understanding the interaction dynamics between civilisational structures, the total conditioning of human agency and the systemic generation of existential risk.",
-         "#eeeaf8", "#47309c"),
+         "#1d1135", "#c4b5fd"),
     ]),
     ("metacrisis", "Metacrisis", [
         ("metacrisis", "themetacrisis.global",
@@ -59,7 +59,7 @@ SECTIONS = [
         ("technological-transitions", "technologicaltransitions.agency",
          "A Multi-Agent Model of Major Technological Transitions", "Human Agency &amp; the Historical Process",
          "The civilisation-wide diffusion of a new tech stack is not predetermined by competitive pressures, but is <em>enacted</em> by the power-elite’s response to them.",
-         "#e7ebf6", "#1f357f"),
+         "#0d1330", "#8ab4f8"),
         ("fundamental-conflict-theory", "fundamentalconflict.theory",
          "Fundamental Conflict Theory", "Generative Conditions of Multi-Polar Dynamics",
          "Since its inception, civilisation has been in a ‘state of war’, now with potentially existential consequences. Conflict, and civilisation’s division into rival units, emerges from material scarcity and cultural divergence: competition over matter and over minds. Exiting these conditions is imperative for the macrosecurity of civilisation as a whole.",
@@ -76,7 +76,7 @@ SECTIONS = [
         ("meta-utopia", "mechanicsofmetautopia.ai",
          "The Mechanics of Meta-Utopia?", "Civilisation Design for Desirable Multi-Cultural Equilibria",
          "Revisiting the libertarian political philosophy of <em>Anarchy, State and Utopia</em> in light of post-AGI cultural dynamics, defensive accelerationism and pluralistic alignment.",
-         "#fbe7df", "#a73d22"),
+         "#ee8058", "#000000"),
         ("infrastructural-gaianism", "infrastructuralgaianism.design",
          "Infrastructural Gaianism &amp; Decentralised Civilisation Design", "From Fresco’s City-Systems to Hall’s Civium",
          "A systems-change philosophy enacting the complete redesign of society’s foundational technical and economic infrastructure in alignment with sustainability principles.",
@@ -98,7 +98,7 @@ COVER_SUB = {
                                  "by competitive pressures, but is <em>enacted</em> by the power-elite’s response to them",
 }
 
-DARK_BG = {"capitalist-self-destruction": "#ffffff"}
+DARK_BG = {"capitalist-self-destruction": "#262626"}
 
 # papers still being written: marked WIP in the top right of their entry
 WIP = {"civilisation-research-paradigm", "metacrisis", "technological-transitions", "pax-machina", "fundamental-conflict-theory"}

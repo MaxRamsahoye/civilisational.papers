@@ -77,12 +77,13 @@ html[data-theme="dark"][class*="band-"] {
               background-color 0.5s ease;
 }
 
-/* a few covers change background in the dark theme */
+/* a few covers change background in the dark theme (the black one turns a
+   very dark grey, so it stands apart from the page) */
 html[data-theme="dark"] .cover { background: var(--cv-bg-d, var(--cv-bg)); }
 
 /* and, in the schematic, when their box turns over, so they never sink into it:
-   black to white on the light theme, white to black on the dark */
-.map-col.is-lit .cover[style*="--cv-bg-d"] { background: var(--cv-bg-d); }
+   black to white on the light theme, back to black on the dark */
+.map-col.is-lit .cover[style*="--cv-bg-d"] { background: #ffffff; }
 html[data-theme="dark"] .map-col.is-lit .cover[style*="--cv-bg-d"] { background: var(--cv-bg); }
 
 /* the cover's contents, sized to the cover (its width is the container) */
