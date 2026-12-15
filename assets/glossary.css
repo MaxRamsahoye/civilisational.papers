@@ -221,3 +221,93 @@
 .ai-body { padding: 22px 0 0; max-width: 720px; }
 .ai-none { font-style: italic; color: var(--muted); }
 .gl-intro.ai-intro { width: auto; max-width: 760px; }
+
+/* ---------- cite/: one format at a time, chosen above the list ---------- */
+
+.gl-intro.ct-intro { width: auto; max-width: 760px; }
+
+.ct-tools { flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 24px; }
+.ct-styles { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.ct-styles button,
+.ct-all {
+  appearance: none;
+  padding: 8px 14px 7px;
+  background: none;
+  border: 1px solid var(--canvas-ink);
+  border-radius: 0;
+  font-family: var(--mono-caps);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--canvas-ink);
+  cursor: var(--cursor-link, pointer);
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ct-styles button:hover,
+.ct-all:hover { border-color: var(--hover, var(--link-blue)); color: var(--hover, var(--link-blue)); }
+
+.ct-styles button[aria-checked="true"],
+.ct-styles button[aria-checked="true"]:hover {
+  background: var(--canvas-ink);
+  border-color: var(--canvas-ink);
+  color: var(--canvas-bg);
+}
+
+.ct-entry { scroll-margin-top: 40px; }
+.ct-entry:target dt a { border-bottom-color: currentColor; }
+.ct-entry dt a { color: var(--accent, inherit); }
+html[data-theme="dark"] .ct-entry dt a { color: var(--accent-d, inherit); }
+
+/* only the chosen format shows */
+.ct-c { display: none; align-items: baseline; gap: 24px; }
+[data-cite-style="default"] .ct-default,
+[data-cite-style="apa"] .ct-apa,
+[data-cite-style="chicago"] .ct-chicago,
+[data-cite-style="bibtex"] .ct-bibtex { display: flex; }
+
+.ct-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1.42;
+  overflow-wrap: anywhere;
+}
+
+pre.ct-text {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.6;
+  white-space: pre;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding-bottom: 4px;
+}
+
+.ct-copy {
+  flex: none;
+  appearance: none;
+  padding: 0 0 2px;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  font-family: var(--mono-caps);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--canvas-ink);
+  opacity: 0.62;
+  cursor: var(--cursor-link, pointer);
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.ct-entry:hover .ct-copy { opacity: 1; }
+.ct-copy:hover { border-bottom-color: currentColor; }
+
+@media (max-width: 640px) {
+  .ct-c { flex-direction: column; gap: 8px; }
+  .ct-text { font-size: 18px; }
+}

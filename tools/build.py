@@ -364,6 +364,49 @@ def citation(p):
     return plain_text, html_text, bib
 
 
+def _stop(s):
+    """End a title with a full stop, unless it ends in its own ? or !"""
+    return s if s.endswith(("?", "!", ".")) else s + "."
+
+
+def citations(p):
+    """Every format the cite page offers, each as (plain text, HTML):
+    the site's own, APA (7th), Chicago (bibliography) and BibTeX."""
+    plain_text, html_text, bib = citation(p)
+    year = CITE_YEAR.get(p["slug"], DEFAULT_YEAR)
+    forth, wip = p["forthcoming"], p["slug"] in WIP
+    essay = "substack.com" in (p["url"] or "")
+    where = "Global Maxima" if essay else "The Civilisational Papers"
+    t = full_title(p)
+    e = html.escape
+    url = p["url"] or ""
+    # APA: the paper as a report, in italics; the essay in its publication
+    when = "forthcoming" if forth else str(year)
+    if essay:
+        apa = (f"Ramsahoye, M. ({when}). {_stop(t)} {where}. {url}",
+               f"Ramsahoye, M. ({when}). {e(_stop(t))} <em>{e(where)}</em>. {e(url)}")
+    else:
+        kind = " [Working paper]" if wip else ""
+        apa = (f"Ramsahoye, M. ({when}). {t}{kind}. {where}." + (f" {url}" if url else ""),
+               f"Ramsahoye, M. ({when}). <em>{e(t)}</em>{kind}. {e(where)}." + (f" {e(url)}" if url else ""))
+    # Chicago: the title in quotes, its full stop inside them
+    q = _stop(t)
+    if essay:
+        chi = (f"Ramsahoye, Max. “{q}” {where}, {year}. {url}.",
+               f"Ramsahoye, Max. “{e(q)}” <em>{e(where)}</em>, {year}. {e(url)}.")
+    elif forth:
+        chi = (f"Ramsahoye, Max. “{q}” {where}, forthcoming.",
+               f"Ramsahoye, Max. “{e(q)}” <em>{e(where)}</em>, forthcoming.")
+    else:
+        pre = "Working paper, " if wip else ""
+        chi = (f"Ramsahoye, Max. “{q}” {pre}{where}, {year}." + (f" {url}." if url else ""),
+               f"Ramsahoye, Max. “{e(q)}” {pre}<em>{e(where)}</em>, {year}." + (f" {e(url)}." if url else ""))
+    return {"default": (plain_text, html_text), "apa": apa, "chicago": chi, "bibtex": (bib, e(bib))}
+
+
+CITE_STYLES = [("default", "Default"), ("apa", "APA"), ("chicago", "Chicago"), ("bibtex", "BibTeX")]
+
+
 def cite_button(p):
     """Cite: a panel with the paper's citation, to copy as it is or as BibTeX."""
     plain_text, html_text, bib = citation(p)
@@ -374,6 +417,7 @@ def cite_button(p):
             f'<p class="cite-copy">'
             f'<button type="button" data-copy="{esc(plain_text)}" data-copy-html="{esc(html_text)}">Copy citation</button>'
             f'<button type="button" data-copy="{esc(bib)}">Copy BibTeX</button>'
+            f'<a class="cite-more" href="{{{{R}}}}cite/#{p["slug"]}">All formats</a>'
             f'</p></div></details>')
 
 
@@ -515,6 +559,7 @@ def top_nav(here):
              ("author", "Author", ("{{R}}" if R else "") + "#author", " nav-section"),
              ("library", "Library", "{{R}}library/", ""),
              ("glossary", "Glossary", "{{R}}glossary/", ""),
+             ("cite", "Cite", "{{R}}cite/", ""),
              ("ai-use", '<abbr title="Meta-Notes on AI Use">AI</abbr>', "{{R}}ai-use/", " nav-note")]
     out = []
     for key, name, href, cls in links:
@@ -644,7 +689,7 @@ def breadcrumbs(p):
 def build_sitemap():
     """sitemap.xml: the main page, the library and each paper's page in it.
     Submit it once in Google Search Console (and Bing Webmaster Tools)."""
-    urls = [SITE, SITE + "library/", SITE + "glossary/", SITE + "ai-use/"] + [f"{SITE}library/{p['slug']}/" for p in papers()]
+    urls = [SITE, SITE + "library/", SITE + "glossary/", SITE + "cite/", SITE + "ai-use/"] + [f"{SITE}library/{p['slug']}/" for p in papers()]
     body = "\n".join(f"  <url><loc>{u}</loc></url>" for u in urls)
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n'
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "\n</urlset>\n")
@@ -1104,10 +1149,76 @@ def build_ai_use():
     write("ai-use/index.html", page)
 
 
+# ---------- cite/: every paper's citation, in each format ----------
+
+CITE_INTRO = ("Every paper, and the collection as a whole, in four formats. Choose one, then copy a "
+              "single citation or all of them at once.")
+
+CITE_TOOLS = """      <div class="gl-tools ct-tools">
+        <div class="ct-styles" role="radiogroup" aria-label="Format">{{STYLES}}</div>
+        <button type="button" class="ct-all" data-copy-all>Copy all</button>
+      </div>"""
+
+
+def build_cite():
+    global R
+    R = "../"
+    esc = lambda s: html.escape(s, quote=True)
+
+    def entry(eid, name, cs, style=""):
+        rows = "".join(
+            f'<div class="ct-c ct-{k}"><{"pre" if k == "bibtex" else "p"} class="ct-text">{h}</{"pre" if k == "bibtex" else "p"}>'
+            f'<button type="button" class="ct-copy" data-copy="{esc(t)}"'
+            + (f' data-copy-html="{esc(h)}"' if k != "bibtex" else "") + '>Copy</button></div>'
+            for k, (t, h) in cs.items())
+        return (f'        <div class="gl-term ct-entry" id="{eid}">\n'
+                f'          <dt><a href="#{eid}"{style}>{name}</a></dt>\n'
+                f'          <dd>{rows}</dd>\n        </div>')
+
+    # the collection itself
+    year = DEFAULT_YEAR
+    coll = {"default": (f"Max Ramsahoye The Civilisational Papers ({year}) {SITE}",
+                        f"Max Ramsahoye <em>The Civilisational Papers</em> ({year}) {SITE}"),
+            "apa": (f"Ramsahoye, M. ({year}). The Civilisational Papers. {SITE}",
+                    f"Ramsahoye, M. ({year}). <em>The Civilisational Papers</em>. {SITE}"),
+            "chicago": (f"Ramsahoye, Max. The Civilisational Papers. {year}. {SITE}.",
+                        f"Ramsahoye, Max. <em>The Civilisational Papers</em>. {year}. {SITE}."),
+            "bibtex": ((b := f"@misc{{ramsahoye{year}papers,\n  author       = {{Max Ramsahoye}},\n"
+                        f"  title        = {{{{The Civilisational Papers}}}},\n  year         = {{{year}}},\n"
+                        f"  url          = {{{SITE}}},\n}}"), html.escape(b))}
+    sections = ['    <section class="gl-letter gl-chosen" aria-labelledby="ct-collection-h">\n'
+                '      <h2 class="gl-l" id="ct-collection-h">The Collection</h2>\n      <dl class="gl-list">\n'
+                + entry("the-civilisational-papers", "The Civilisational Papers", coll) + '\n      </dl>\n    </section>']
+    cats = []
+    for sid, name, items in SECTIONS:
+        ps = [p for p in papers() if p["sid"] == sid]
+        cats.append(f'      <div class="gl-cat">\n        <h3 class="gl-c" id="ct-{sid}-h">{name}</h3>\n'
+                    f'        <dl class="gl-list" aria-labelledby="ct-{sid}-h">\n'
+                    + "\n".join(entry(p["slug"], p["title"], citations(p), accent_style(p)) for p in ps)
+                    + '\n        </dl>\n      </div>\n')
+    sections.append('    <section class="gl-letter gl-chosen gl-cats" aria-labelledby="ct-papers-h">\n'
+                    '      <h2 class="gl-l" id="ct-papers-h">The Papers</h2>\n' + "".join(cats) + '    </section>')
+    styles = "".join(f'<button type="button" role="radio" aria-checked="{"true" if k == "default" else "false"}" '
+                     f'data-style="{k}">{n}</button>' for k, n in CITE_STYLES)
+    url = SITE + "cite/"
+    desc = "How to cite the papers of Max Ramsahoye: every paper in APA, Chicago and BibTeX."
+    head = meta("How to Cite · The Civilisational Papers", desc, url, "og.png",
+                "The Civilisational Papers by Max Ramsahoye: the papers' covers on a shelf.")
+    page = (template("glossary.template.html").replace("{{META}}", head)
+            .replace('<h1 class="gl-title">Glossary</h1>', '<h1 class="gl-title">How to Cite</h1>')
+            .replace('<p class="gl-intro">', '<p class="gl-intro ct-intro">').replace("{{INTRO}}", CITE_INTRO)
+            .replace("{{TOOLS}}", CITE_TOOLS.replace("{{STYLES}}", styles))
+            .replace('<main', '<main data-cite-style="default"', 1)
+            .replace("{{SECTIONS}}", "\n".join(sections)).replace("{{NAV}}", top_nav("cite"))
+            .replace("{{R}}", R))
+    write("cite/index.html", page)
+
+
 if __name__ == "__main__":
     build_index()
     build_papers()
     build_library()
     build_glossary()
     build_ai_use()
+    build_cite()
     build_sitemap()

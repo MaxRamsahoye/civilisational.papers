@@ -75,25 +75,63 @@
     d.addEventListener('toggle', function () {
       if (d.open) cites.forEach(function (o) { if (o !== d) o.open = false; });
     });
-    d.querySelectorAll('[data-copy]').forEach(function (btn) {
-      var label = btn.textContent;
-      btn.addEventListener('click', function () {
-        var done = function () {
-          btn.textContent = 'Copied';
-          setTimeout(function () { btn.textContent = label; }, 1600);
-        };
-        // the citation goes with its italics where the clipboard takes HTML,
-        // and as plain text everywhere else
-        var html = btn.dataset.copyHtml;
-        if (html && window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
-          navigator.clipboard.write([new ClipboardItem({
-            'text/plain': new Blob([btn.dataset.copy], { type: 'text/plain' }),
-            'text/html': new Blob([html], { type: 'text/html' })
-          })]).then(done, function () { navigator.clipboard.writeText(btn.dataset.copy).then(done, function () {}); });
-        } else if (navigator.clipboard) navigator.clipboard.writeText(btn.dataset.copy).then(done, function () {});
+  });
+
+  // a copy button: the text goes with its italics where the clipboard takes
+  // HTML, and as plain text everywhere else
+  function copyText(btn, plain, rich) {
+    var label = btn.textContent;
+    var done = function () {
+      btn.textContent = 'Copied';
+      setTimeout(function () { btn.textContent = label; }, 1600);
+    };
+    if (rich && window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+      navigator.clipboard.write([new ClipboardItem({
+        'text/plain': new Blob([plain], { type: 'text/plain' }),
+        'text/html': new Blob([rich], { type: 'text/html' })
+      })]).then(done, function () { navigator.clipboard.writeText(plain).then(done, function () {}); });
+    } else if (navigator.clipboard) navigator.clipboard.writeText(plain).then(done, function () {});
+  }
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () { copyText(btn, btn.dataset.copy, btn.dataset.copyHtml); });
+  });
+
+  /* ---------- the cite page: one format shown at a time, remembered;
+     Copy all takes every citation in it ---------- */
+
+  var citeMain = document.querySelector('[data-cite-style]');
+  if (citeMain) {
+    var styleBtns = [].slice.call(document.querySelectorAll('.ct-styles [data-style]'));
+    var setStyle = function (k) {
+      citeMain.setAttribute('data-cite-style', k);
+      styleBtns.forEach(function (b) { b.setAttribute('aria-checked', b.dataset.style === k ? 'true' : 'false'); });
+    };
+    var saved = null;
+    try { saved = localStorage.getItem('tcp.citeStyle'); } catch (e) {}
+    if (saved && styleBtns.some(function (b) { return b.dataset.style === saved; })) setStyle(saved);
+    styleBtns.forEach(function (b, i) {
+      b.addEventListener('click', function () {
+        setStyle(b.dataset.style);
+        try { localStorage.setItem('tcp.citeStyle', b.dataset.style); } catch (e) {}
+      });
+      // arrow keys move along the formats, as in any radio group
+      b.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        var n = styleBtns[(i + d + styleBtns.length) % styleBtns.length];
+        n.focus(); n.click();
       });
     });
-  });
+    var all = document.querySelector('[data-copy-all]');
+    if (all) all.addEventListener('click', function () {
+      var k = citeMain.getAttribute('data-cite-style');
+      var btns = [].slice.call(document.querySelectorAll('.ct-' + k + ' .ct-copy'));
+      var plain = btns.map(function (b) { return b.dataset.copy; }).join(k === 'bibtex' ? '\n\n' : '\n');
+      var rich = k === 'bibtex' ? null : btns.map(function (b) { return '<p>' + b.dataset.copyHtml + '</p>'; }).join('');
+      copyText(all, plain, rich);
+    });
+  }
   document.addEventListener('click', function (e) {
     cites.forEach(function (d) { if (d.open && !d.contains(e.target)) d.open = false; });
   });

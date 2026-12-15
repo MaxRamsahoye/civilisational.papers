@@ -422,7 +422,8 @@ html.hero-in .pp-hero-feature { animation-delay: 0.5s; }
   user-select: all;
 }
 
-.cite-copy { display: flex; gap: 22px; margin: 14px 0 0; }
+.cite-copy { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 14px 0 0; }
+.cite-copy > * { white-space: nowrap; }
 
 .cite-copy button {
   padding: 0;
@@ -1399,3 +1400,17 @@ a.wip.has-note:hover { border-bottom-color: currentColor; }
   transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
 .section-name .cat-term:hover { color: var(--link-blue); text-decoration-color: currentColor; }
+
+/* from a paper's cite panel to the cite page, for the other formats */
+.cite-copy .cite-more {
+  margin-left: auto;
+  font-family: var(--mono-caps);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: inherit;
+  opacity: 0.62;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.cite-copy .cite-more:hover { opacity: 1; border-bottom-color: currentColor; }
