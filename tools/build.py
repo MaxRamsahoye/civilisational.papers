@@ -80,7 +80,7 @@ SECTIONS = [
         ("infrastructural-gaianism", "infrastructuralgaianism.design",
          "Infrastructural Gaianism &amp; Decentralised Civilisation Design", "From Fresco’s City-Systems to Hall’s Civium",
          "A systems-change philosophy enacting the complete redesign of society’s foundational technical and economic infrastructure in alignment with sustainability principles.",
-         "#1d1135", "#c4b5fd"),
+         "#15803d", "#ffffff"),
     ]),
 ]
 
