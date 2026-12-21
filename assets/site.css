@@ -553,21 +553,21 @@ div.paper .paper-desc { color: var(--muted); }
 }
 
 
-/* the progress of the load, along the foot of the screen */
-.loader-bar {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 3px;
-}
-.loader-bar span {
-  display: block;
-  height: 100%;
-  background: var(--canvas-ink);
-  transform: scaleX(0);
-  transform-origin: left center;
-}
+/* the progress of the load, along the four sides of the screen, each side
+   running against the one opposite: along the foot left to right, up the
+   right side, along the top right to left, down the left side */
+.loader-bar { position: absolute; }
+.loader-bar span { display: block; width: 100%; height: 100%; background: var(--canvas-ink); }
+.loader-bottom, .loader-top { left: 0; right: 0; height: 3px; }
+.loader-left, .loader-right { top: 0; bottom: 0; width: 3px; }
+.loader-bottom { bottom: 0; }
+.loader-top { top: 0; }
+.loader-left { left: 0; }
+.loader-right { right: 0; }
+.loader-bottom span { transform: scaleX(0); transform-origin: left center; }
+.loader-top span { transform: scaleX(0); transform-origin: right center; }
+.loader-right span { transform: scaleY(0); transform-origin: center bottom; }
+.loader-left span { transform: scaleY(0); transform-origin: center top; }
 
 @keyframes sheet-in {
   from { opacity: 0; transform: translate(-4px, -6px); }
