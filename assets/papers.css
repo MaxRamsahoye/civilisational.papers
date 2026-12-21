@@ -1437,4 +1437,15 @@ a.wip.has-note:hover { border-bottom-color: currentColor; }
 html[data-theme="dark"] .pp-topo.is-drawn canvas { opacity: 0.5; }
 /* the top section's contents above it */
 .pp-hero { z-index: 1; }
+
+/* and in the author's band, filling it, in the band's own ink, fading out
+   at its top and foot */
+.pp-author { position: relative; }
+.pp-topo.pp-topo-in {
+  bottom: 0;
+  height: auto;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 18%, #000 82%, transparent 100%);
+}
+.pp-author-inner { position: relative; z-index: 1; }
 @media (max-width: 860px) { .pp-topo.is-drawn canvas { opacity: 0.3; } }

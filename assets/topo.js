@@ -1,16 +1,16 @@
-// The top section's background, as on the Civilisational Map, The Metacrisis
-// Defined and the author's page: a slowly shifting topographic map. A smooth
-// noise field is traced at evenly spaced heights by marching squares, every
-// fifth contour heavier, in the page's own ink. The ground swells into a low
-// hill under the cursor, and a click on open ground pushes the land aside for
-// a moment. It moves only while the top section is on screen, and is still
-// for those who ask for less motion.
+// The backgrounds of the top section and the author's band, as on the
+// Civilisational Map, The Metacrisis Defined and the author's page: a slowly
+// shifting topographic map. A smooth noise field is traced at evenly spaced
+// heights by marching squares, every fifth contour heavier, in the ink of the
+// section it lies in. The ground swells into a low hill under the cursor, and
+// a click on open ground pushes the land aside for a moment. Each moves only
+// while its section is on screen, and is still for those who ask for less
+// motion.
+//   <div class="pp-topo"> at the top of the page: the height of .pp-hero
+//   <div class="pp-topo pp-topo-in"> inside a section: the section's size
 (function () {
-  var wrap = document.querySelector('.pp-topo'), hero = document.querySelector('.pp-hero');
-  if (!wrap || !hero) return;
-  var root = document.documentElement, cv = wrap.querySelector('canvas'), ctx = cv.getContext('2d');
+  var root = document.documentElement;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)');
-  var W = 0, H = 0, dpr = 1, clock = 0, prev = 0, frame = 0, raf = 0, seen = true;
   var P = new Uint8Array(512);
   (function () {
     var a = [], i, j, k, seed = 11;
@@ -31,10 +31,19 @@
   var R2 = Math.SQRT1_2, R6 = 1 / Math.sqrt(6), R3 = 1 / Math.sqrt(3);
   function tnoise(x, y, t) { return noise(x * R2 + y * R6 + t * R3, -x * R2 + y * R6 + t * R3, -2 * y * R6 + t * R3); }
   function field(x, y, t) { return tnoise(x, y, t) * 0.7 + tnoise(x * 2.1 + 17, y * 2.1 + 9, t * 1.6) * 0.3; }
-  var STEP = 0.075, CELL = 9, grid = null, cols = 0, rows = 0;
-  var hover = { x: 0, y: 0, on: false, h: 0 }, pushes = [];
-  var HILL = 0.34, HILL_R = 117, PUSH = 150, PUSH_R = 165, LIFE = 4;
   var SEG = { 1: [3, 2], 2: [2, 1], 3: [3, 1], 4: [0, 1], 5: [3, 0, 2, 1], 6: [0, 2], 7: [3, 0], 8: [3, 0], 9: [0, 2], 10: [0, 1, 3, 2], 11: [0, 1], 12: [3, 1], 13: [2, 1], 14: [3, 2] };
+  var HILL = 0.34, HILL_R = 117, PUSH = 150, PUSH_R = 165, LIFE = 4, STEP = 0.075, CELL = 9;
+  function shove(age) { return (1 - Math.exp(-age * 12)) * Math.exp(-age * 1.3); }
+  function moving() { return !(reduce && reduce.matches); }
+
+  function topo(wrap, n) {
+  var inside = wrap.classList.contains('pp-topo-in'), hero = document.querySelector('.pp-hero');
+  if (!inside && !hero) return;
+  var cv = wrap.querySelector('canvas'), ctx = cv.getContext('2d');
+  // (each its own stretch of country)
+  var OX = n * 41.7, OY = n * 23.3;
+  var W = 0, H = 0, dpr = 1, clock = 0, prev = 0, frame = 0, raf = 0, seen = true, grid = null, cols = 0, rows = 0;
+  var hover = { x: 0, y: 0, on: false, h: 0 }, pushes = [];
   function draw() {
     if (!W || !H) return;
     var t = clock * 0.025, S = 1 / 230, n = pushes.length, i, j, k;
@@ -47,11 +56,11 @@
         sx -= dx / d * Math.min(m, d * 0.9); sy -= dy / d * Math.min(m, d * 0.9);
       }
       if (hover.h > 0.001) { var hx = x - hover.x, hy = y - hover.y; z = HILL * hover.h * Math.exp(-(hx * hx + hy * hy) / (HILL_R * HILL_R)); }
-      grid[j * (cols + 1) + i] = field(sx * S, sy * S, t) + z;
+      grid[j * (cols + 1) + i] = field(sx * S + OX, sy * S + OY, t) + z;
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
-    ctx.strokeStyle = getComputedStyle(root).getPropertyValue('--canvas-ink').trim() || '#888';
+    ctx.strokeStyle = getComputedStyle(wrap).getPropertyValue('--canvas-ink').trim() || '#888';
     ctx.lineJoin = 'round'; ctx.lineCap = 'round';
     for (var lvk = -13; lvk <= 13; lvk++) {
       var lv = lvk * STEP, idx = lvk % 5 === 0;
@@ -71,9 +80,7 @@
     ctx.globalAlpha = 1;
     wrap.classList.add('is-drawn');
   }
-  function shove(age) { return (1 - Math.exp(-age * 12)) * Math.exp(-age * 1.3); }
   function live() { return !document.hidden && seen; }
-  function moving() { return !(reduce && reduce.matches); }
   function loop(now) {
     raf = 0;
     var dt = prev ? now - prev : 16; if (dt > 250) dt = 16; prev = now;
@@ -85,8 +92,8 @@
   }
   function start() { if (!raf && live() && moving()) raf = requestAnimationFrame(loop); }
   function size() {
-    // as tall as the top section, from the top of the page
-    wrap.style.height = Math.ceil(hero.offsetTop + hero.offsetHeight) + 'px';
+    // (at the top of the page: as tall as the top section)
+    if (!inside) wrap.style.height = Math.ceil(hero.offsetTop + hero.offsetHeight) + 'px';
     var w = wrap.clientWidth, h = wrap.clientHeight;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     if (w !== W || h !== H) {
@@ -114,10 +121,13 @@
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) { seen = es[0].isIntersecting; prev = 0; start(); }).observe(wrap);
   }
-  // the theme is on <html>: redraw in the new ink at once
-  new MutationObserver(function () { draw(); prev = 0; start(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  // the theme and the band colour are on <html>: redraw in the new ink at once
+  new MutationObserver(function () { draw(); prev = 0; start(); }).observe(root, { attributes: true, attributeFilter: ['data-theme', 'class'] });
   document.addEventListener('visibilitychange', function () { prev = 0; start(); });
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(size, 120); });
-  if ('ResizeObserver' in window) new ResizeObserver(function () { clearTimeout(rt); rt = setTimeout(size, 120); }).observe(hero);
+  if ('ResizeObserver' in window) new ResizeObserver(function () { clearTimeout(rt); rt = setTimeout(size, 120); }).observe(inside ? wrap : hero);
   size(); start();
+  }
+
+  document.querySelectorAll('.pp-topo').forEach(topo);
 })();
