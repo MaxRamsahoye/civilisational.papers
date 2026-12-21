@@ -362,7 +362,7 @@ pre.ct-text {
 .gl-main { position: relative; z-index: 1; }
 /* and again at the foot of the page, rising behind the last entries and
    running to the end */
-.gl-foot { position: relative; height: max(360px, 56vh); margin-top: -140px; }
+.gl-foot { position: relative; height: max(180px, 28vh); margin-top: -140px; }
 .gl .pp-topo.pp-topo-foot {
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 45%, #000 100%);
   mask-image: linear-gradient(to bottom, transparent 0, #000 45%, #000 100%);
