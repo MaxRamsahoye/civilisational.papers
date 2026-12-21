@@ -27,10 +27,13 @@ body.lib {
   padding: 118px 0 0;
 }
 
+/* the site's name across a single line, top left */
+.corner-title.lib-corner { white-space: nowrap; }
+
 /* under the site's name, top left: whose papers these are */
 .lib-byline {
   position: absolute;
-  top: 128px;
+  top: 72px;
   left: 40px;
   z-index: 10;
   margin: 0;
@@ -45,7 +48,9 @@ body.lib {
 .lib-byline a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 
 @media (max-width: 860px) {
-  .lib-byline { top: 110px; left: 24px; font-size: 19px; }
+  .lib-byline { top: 60px; left: 24px; font-size: 19px; }
+  /* small enough to end before the menu button */
+  .corner-title.lib-corner { font-size: min(19px, (100vw - 124px) / 15.4); }
 }
 
 /* ---------- the stage: the chosen paper and what it is ---------- */
