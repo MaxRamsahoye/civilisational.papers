@@ -488,3 +488,6 @@ html[data-theme="dark"] .lib-book::after {
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 45%, #000 100%);
   mask-image: linear-gradient(to bottom, transparent 0, #000 45%, #000 100%);
 }
+
+/* the selected paper's card a little lower than its entry */
+@media (min-width: 861px) { .lib-hold { top: 32px; } }
