@@ -781,6 +781,8 @@ def build_library():
             # the menu folded into its button at every width, as on phones
             .replace('<html lang="en" class="hide-scrollbar">', '<html lang="en" class="hide-scrollbar menu-fold">', 1)
             .replace("{{R}}", R))
+    # the topographic background behind its top section, as on the glossary
+    base = with_topo(base, ".lib-byline", '<body class="pp lib" data-start="{{START}}">', 220, foot=False)
 
     def page(start, basehref, head):
         out = base.replace("{{BASEHREF}}", basehref).replace("{{META}}", head).replace("{{START}}", start)
@@ -1144,17 +1146,17 @@ def glossary_page(path, root, terms, everything, full=False, hidden=False):
     write(path, page)
 
 
-def with_topo(page, host):
+def with_topo(page, host, body='<body class="pp gl">', below=140, foot=True):
     """A page with the topographic background (assets/topo.js) behind its
     top section, the element host names: from the top of the page to a little
     below it."""
     with open(os.path.join(ROOT, "assets", "topo.js"), "rb") as a:
         v = hashlib.sha1(a.read()).hexdigest()[:8]
-    page = page.replace('<body class="pp gl">\n',
-                        '<body class="pp gl">\n  <div class="pp-topo pp-topo-head" data-host="' + host
-                        + '" data-below="140" aria-hidden="true"><canvas></canvas></div>\n', 1)
+    page = page.replace(body + '\n',
+                        body + '\n  <div class="pp-topo pp-topo-head" data-host="' + host
+                        + f'" data-below="{below}" aria-hidden="true"><canvas></canvas></div>\n', 1)
     # and at the foot of the page, below the last entries
-    page = page.replace('\n  <!-- from the first concepts down', '\n  <div class="gl-foot" aria-hidden="true"><div class="pp-topo pp-topo-in'
+    if foot: page = page.replace('\n  <!-- from the first concepts down', '\n  <div class="gl-foot" aria-hidden="true"><div class="pp-topo pp-topo-in'
                         ' pp-topo-foot"><canvas></canvas></div></div>\n\n  <!-- from the first concepts down', 1)
     i = page.index('assets/site.js')
     j = page.index("</script>", i) + len("</script>")
@@ -1218,7 +1220,7 @@ def build_ai_use():
             .replace("{{SECTIONS}}", "\n".join(sections)).replace("{{NAV}}", top_nav("ai-use"))
             .replace('<html lang="en" class="hide-scrollbar">', DARK_HTML, 1)
             .replace("{{R}}", R))
-    write("ai-use/index.html", page)
+    write("ai-use/index.html", with_topo(page, ".gl-head"))
 
 
 # ---------- cite/: every paper's citation, in each format ----------
@@ -1291,7 +1293,7 @@ def build_cite():
             .replace('<html lang="en" class="hide-scrollbar">', DARK_HTML.replace('hide-scrollbar', 'hide-scrollbar ct-page'), 1)
             .replace("{{SECTIONS}}", "\n".join(sections)).replace("{{NAV}}", top_nav("cite"))
             .replace("{{R}}", R))
-    write("cite/index.html", page)
+    write("cite/index.html", with_topo(page, ".gl-head"))
 
 
 if __name__ == "__main__":

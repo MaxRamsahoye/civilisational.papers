@@ -29,6 +29,11 @@ body.lib {
 
 /* the site's name across a single line, top left */
 .corner-title.lib-corner { white-space: nowrap; }
+/* not held between pages: its shape differs from the other pages' three lines,
+   and the browser would stretch it from one to the other, a zoom on entering
+   and leaving the library. It changes with the page instead, as does the menu button */
+.corner-title.lib-corner,
+html.menu-fold .menu-btn { view-transition-name: none; }
 
 /* under the site's name, top left: whose papers these are */
 .lib-byline {
@@ -469,3 +474,11 @@ html[data-theme="dark"] .lib-book::after {
 
 .lib-copy:hover { border-bottom-color: currentColor; }
 .lib-copy:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
+
+/* the topographic background behind the top of the page (assets/topo.js, as on
+   the main page and the glossary), fading out behind the paper's title */
+.lib .pp-topo-head {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 35%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0, #000 35%, transparent 100%);
+}
+.lib-main { position: relative; z-index: 1; }
