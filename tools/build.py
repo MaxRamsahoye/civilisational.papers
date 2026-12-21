@@ -782,7 +782,8 @@ def build_library():
             .replace('<html lang="en" class="hide-scrollbar">', '<html lang="en" class="hide-scrollbar menu-fold">', 1)
             .replace("{{R}}", R))
     # the topographic background behind its top section, as on the glossary
-    base = with_topo(base, ".lib-byline", '<body class="pp lib" data-start="{{START}}">', 220, foot=False)
+    base = with_topo(base, ".lib-byline", '<body class="pp lib" data-start="{{START}}">', 220,
+                     foot_at="\n  <!-- the foot of the page -->")
 
     def page(start, basehref, head):
         out = base.replace("{{BASEHREF}}", basehref).replace("{{META}}", head).replace("{{START}}", start)
@@ -1146,7 +1147,8 @@ def glossary_page(path, root, terms, everything, full=False, hidden=False):
     write(path, page)
 
 
-def with_topo(page, host, body='<body class="pp gl">', below=140, foot=True):
+def with_topo(page, host, body='<body class="pp gl">', below=140,
+              foot_at='\n  <!-- from the first concepts down'):
     """A page with the topographic background (assets/topo.js) behind its
     top section, the element host names: from the top of the page to a little
     below it."""
@@ -1156,8 +1158,8 @@ def with_topo(page, host, body='<body class="pp gl">', below=140, foot=True):
                         body + '\n  <div class="pp-topo pp-topo-head" data-host="' + host
                         + f'" data-below="{below}" aria-hidden="true"><canvas></canvas></div>\n', 1)
     # and at the foot of the page, below the last entries
-    if foot: page = page.replace('\n  <!-- from the first concepts down', '\n  <div class="gl-foot" aria-hidden="true"><div class="pp-topo pp-topo-in'
-                        ' pp-topo-foot"><canvas></canvas></div></div>\n\n  <!-- from the first concepts down', 1)
+    page = page.replace(foot_at, '\n  <div class="gl-foot" aria-hidden="true"><div class="pp-topo pp-topo-in'
+                        ' pp-topo-foot"><canvas></canvas></div></div>\n' + foot_at, 1)
     i = page.index('assets/site.js')
     j = page.index("</script>", i) + len("</script>")
     pre = page[:i].rsplit('<script src="', 1)[1]
