@@ -6,7 +6,11 @@
 
   /* ---------- theme ---------- */
 
+  // (a page always in the dark theme: Cite, AI notes)
+  var locked = root.getAttribute('data-theme-lock');
+
   function currentTheme() {
+    if (locked) return locked;
     var t;
     try { t = localStorage.getItem('tcp.theme'); } catch (e) {}
     if (t === 'light' || t === 'dark') return t;
@@ -14,6 +18,7 @@
   }
 
   function applyTheme(theme, fromSystem) {
+    if (locked) return;
     if (theme === 'dark') root.setAttribute('data-theme', 'dark');
     else root.removeAttribute('data-theme');
     var icon = document.querySelector('link[rel=icon][data-dark]');

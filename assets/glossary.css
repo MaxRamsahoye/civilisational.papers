@@ -224,17 +224,8 @@
 
 /* ---------- cite/: one format at a time, chosen above the list ---------- */
 
-/* the whole page in the blue of the main page's author section, with its
-   cream ink (in the dark theme, that section's dark grey) */
-html.ct-page,
-html.ct-page[data-theme="dark"] {
-  --canvas-bg: var(--band-bg);
-  --canvas-ink: var(--band-ink);
-  --muted: var(--band-ink);
-  --link-blue: #8ab4f8;
-  --rule: rgba(251, 246, 236, 0.16);
-  --selection-bg: rgba(180, 205, 235, 0.35);
-}
+/* (always in the dark theme, as are the AI notes: no theme toggle) */
+html[data-theme-lock] .theme-toggle { display: none; }
 
 .gl-intro.ct-intro { width: auto; max-width: 760px; }
 

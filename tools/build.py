@@ -1157,6 +1157,12 @@ def with_topo(page, host):
     return page[:j] + f'\n  <script src="{pre}assets/topo.js?v={v}"></script>' + page[j:]
 
 
+# the pages always in the dark theme (Cite, AI notes): the theme toggle hidden,
+# t and the system's setting ignored there, and the reader's own choice kept
+# for the rest of the site
+DARK_HTML = '<html lang="en" class="hide-scrollbar" data-theme="dark" data-theme-lock="dark">'
+
+
 # ---------- ai-use/: how AI was used in each paper ----------
 
 # slug -> the paper's own statement of how AI was used in it (None: not yet
@@ -1205,6 +1211,7 @@ def build_ai_use():
             .replace('<p class="gl-intro">', '<p class="gl-intro ai-intro">').replace("{{INTRO}}", AI_USE_INTRO)
             .replace("{{TOOLS}}", "").replace("{{COUNT}}", str(len(AI_USE)))
             .replace("{{SECTIONS}}", "\n".join(sections)).replace("{{NAV}}", top_nav("ai-use"))
+            .replace('<html lang="en" class="hide-scrollbar">', DARK_HTML, 1)
             .replace("{{R}}", R))
     write("ai-use/index.html", page)
 
@@ -1275,8 +1282,8 @@ def build_cite():
             .replace('<p class="gl-intro">', '<p class="gl-intro ct-intro">').replace("{{INTRO}}", CITE_INTRO)
             .replace("{{TOOLS}}", CITE_TOOLS.replace("{{STYLES}}", styles))
             .replace('<main', '<main data-cite-style="default" data-cite-url="on"', 1)
-            # the whole page in the blue of the main page's author section
-            .replace('<html lang="en" class="hide-scrollbar">', '<html lang="en" class="hide-scrollbar ct-page">', 1)
+            # always in the dark theme
+            .replace('<html lang="en" class="hide-scrollbar">', DARK_HTML, 1)
             .replace("{{SECTIONS}}", "\n".join(sections)).replace("{{NAV}}", top_nav("cite"))
             .replace("{{R}}", R))
     write("cite/index.html", page)
