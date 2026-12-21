@@ -1163,13 +1163,13 @@ def with_topo(page, host):
 # written: the page says a statement is to come).
 AI_USE = {
     ("civilisation-research-paradigm", "metacrisis"):
-        "Combines a mix of my own writing with AI text.",
+        "Combines a mix of my own writing with AI text, hence the attribution of Cyborg.",
     ("multi-scale-ethics",):
         # its Notes
         "Part I is primarily Max, Part II and III is primarily Claude; as these sections "
         "were less interesting for me to write.",
     ("complex-emergence-model",):
-        "Primarily the three decompositions – the multi-polar trap, exponential technological acceleration "
+        "Primarily AI for the three decompositions – the multi-polar trap, exponential technological acceleration "
         "and narrow-boundary problem-solving – in the section <em>Applied Metatheory: Deconfusing "
         "Schmachtenberger’s ‘Generative Dynamics’ through the Complex Emergence Model</em>.",
 }
