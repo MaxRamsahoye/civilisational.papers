@@ -148,7 +148,7 @@ def template(name):
     their contents, so browsers fetch them afresh whenever they change."""
     with open(os.path.join(ROOT, "tools", name)) as f:
         page = f.read()
-    for asset in ("site.css", "papers.css", "site.js", "library.css", "library.js", "glossary.css"):
+    for asset in ("site.css", "papers.css", "site.js", "topo.js", "library.css", "library.js", "glossary.css"):
         with open(os.path.join(ROOT, "assets", asset), "rb") as a:
             v = hashlib.sha1(a.read()).hexdigest()[:8]
         page = page.replace("assets/" + asset + '"', "assets/" + asset + "?v=" + v + '"')
