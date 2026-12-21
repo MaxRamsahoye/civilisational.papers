@@ -1136,7 +1136,25 @@ def glossary_page(path, root, terms, everything, full=False, hidden=False):
             .replace("{{TOOLS}}", tools).replace("{{COUNT}}", str(len(terms)))
             .replace("{{SECTIONS}}", "\n".join(sections)).replace("{{NAV}}", top_nav("glossary"))
             .replace("{{R}}", R))
+    if not hidden:
+        # the topographic background of the main page's top section, behind the glossary's
+        page = with_topo(page, ".gl-head")
     write(path, page)
+
+
+def with_topo(page, host):
+    """A page with the topographic background (assets/topo.js) behind its
+    top section, the element host names: from the top of the page to a little
+    below it."""
+    with open(os.path.join(ROOT, "assets", "topo.js"), "rb") as a:
+        v = hashlib.sha1(a.read()).hexdigest()[:8]
+    page = page.replace('<body class="pp gl">\n',
+                        '<body class="pp gl">\n  <div class="pp-topo pp-topo-head" data-host="' + host
+                        + '" data-below="140" aria-hidden="true"><canvas></canvas></div>\n', 1)
+    i = page.index('assets/site.js')
+    j = page.index("</script>", i) + len("</script>")
+    pre = page[:i].rsplit('<script src="', 1)[1]
+    return page[:j] + f'\n  <script src="{pre}assets/topo.js?v={v}"></script>' + page[j:]
 
 
 # ---------- ai-use/: how AI was used in each paper ----------

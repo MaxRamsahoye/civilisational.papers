@@ -336,3 +336,11 @@ pre.ct-text {
   .ct-c { flex-direction: column; gap: 8px; }
   .ct-text { font-size: 18px; }
 }
+
+/* the topographic background behind the glossary's top section (assets/topo.js,
+   as on the main page): fading out well before the first concepts */
+.gl .pp-topo-head {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 45%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0, #000 45%, transparent 100%);
+}
+.gl-main { position: relative; z-index: 1; }

@@ -6,7 +6,8 @@
 // a click on open ground pushes the land aside for a moment. Each moves only
 // while its section is on screen, and is still for those who ask for less
 // motion.
-//   <div class="pp-topo"> at the top of the page: the height of .pp-hero
+//   <div class="pp-topo"> at the top of the page: down to the foot of .pp-hero
+//     (or of the element its data-host names, and data-below pixels more)
 //   <div class="pp-topo pp-topo-in"> inside a section: the section's size
 (function () {
   var root = document.documentElement;
@@ -37,7 +38,8 @@
   function moving() { return !(reduce && reduce.matches); }
 
   function topo(wrap, n) {
-  var inside = wrap.classList.contains('pp-topo-in'), hero = document.querySelector('.pp-hero');
+  var inside = wrap.classList.contains('pp-topo-in'), hero = document.querySelector(wrap.dataset.host || '.pp-hero');
+  var below = +wrap.dataset.below || 0;
   if (!inside && !hero) return;
   var cv = wrap.querySelector('canvas'), ctx = cv.getContext('2d');
   // (each its own stretch of country)
@@ -93,7 +95,7 @@
   function start() { if (!raf && live() && moving()) raf = requestAnimationFrame(loop); }
   function size() {
     // (at the top of the page: as tall as the top section)
-    if (!inside) wrap.style.height = Math.ceil(hero.offsetTop + hero.offsetHeight) + 'px';
+    if (!inside) wrap.style.height = Math.ceil(hero.getBoundingClientRect().bottom + window.scrollY + below) + 'px';
     var w = wrap.clientWidth, h = wrap.clientHeight;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     if (w !== W || h !== H) {
