@@ -778,6 +778,8 @@ def build_library():
     base = (template("library.template.html")
             .replace("{{BOOKS}}", shelf).replace("{{ENTRIES}}", "\n".join(entries))
             .replace("{{COUNT}}", f"{len(all_p):02d}").replace("{{NAV}}", top_nav("library"))
+            # the menu folded into its button at every width, as on phones
+            .replace('<html lang="en" class="hide-scrollbar">', '<html lang="en" class="hide-scrollbar menu-fold">', 1)
             .replace("{{R}}", R))
 
     def page(start, basehref, head):
