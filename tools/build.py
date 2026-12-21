@@ -1275,6 +1275,8 @@ def build_cite():
             .replace('<p class="gl-intro">', '<p class="gl-intro ct-intro">').replace("{{INTRO}}", CITE_INTRO)
             .replace("{{TOOLS}}", CITE_TOOLS.replace("{{STYLES}}", styles))
             .replace('<main', '<main data-cite-style="default" data-cite-url="on"', 1)
+            # the whole page in the blue of the main page's author section
+            .replace('<html lang="en" class="hide-scrollbar">', '<html lang="en" class="hide-scrollbar ct-page">', 1)
             .replace("{{SECTIONS}}", "\n".join(sections)).replace("{{NAV}}", top_nav("cite"))
             .replace("{{R}}", R))
     write("cite/index.html", page)
