@@ -370,4 +370,77 @@
       if (window.innerWidth > 860 && menuPage.classList.contains('is-open')) setMenu(false);
     });
   }
+  /* ---------- sound, as on the Civilisational Map: a soft, quiet chime on
+     links and buttons (and on a click on the topography), a gentle swell on
+     reaching the end of a page; M turns it off or on ---------- */
+  var audioCtx = null;
+  var soundOn = true;
+  // pentatonic notes (C5–A5), so any sequence of clicks stays consonant
+  var NOTES = [523.25, 587.33, 659.25, 783.99, 880.00];
+  var lastNote = -1;
+  function ctx() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    audioCtx = audioCtx || new AC();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+  function chime() {
+    if (!soundOn) return;
+    try {
+      var ac = ctx(); if (!ac) return;
+      var i;
+      do { i = Math.floor(Math.random() * NOTES.length); } while (i === lastNote);
+      lastNote = i;
+      var t = ac.currentTime, out = ac.createGain(), filter = ac.createBiquadFilter();
+      filter.type = 'lowpass'; filter.frequency.value = 2200;
+      out.gain.setValueAtTime(0.0001, t);
+      out.gain.exponentialRampToValueAtTime(0.045, t + 0.012);
+      out.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
+      // the note and a faint octave: a bell-like, rounded tone
+      [[1, 1], [2, 0.18]].forEach(function (h) {
+        var osc = ac.createOscillator(), g = ac.createGain();
+        osc.type = 'sine'; osc.frequency.value = NOTES[i] * h[0]; g.gain.value = h[1];
+        osc.connect(g).connect(filter);
+        osc.start(t); osc.stop(t + 0.95);
+      });
+      filter.connect(out).connect(ac.destination);
+    } catch (e) {}
+  }
+  // the end of the page: one soft, swelling tone (C6) with its fifth faintly inside it
+  function doneChime() {
+    if (!soundOn) return;
+    try {
+      var ac = ctx(); if (!ac) return;
+      var t = ac.currentTime, out = ac.createGain(), filter = ac.createBiquadFilter();
+      filter.type = 'lowpass'; filter.frequency.value = 2400;
+      out.gain.setValueAtTime(0.0001, t);
+      out.gain.exponentialRampToValueAtTime(0.03, t + 0.09);
+      out.gain.exponentialRampToValueAtTime(0.0001, t + 1.6);
+      [[1, 1], [1.5, 0.22], [2, 0.06]].forEach(function (h) {
+        var osc = ac.createOscillator(), g = ac.createGain();
+        osc.type = 'sine'; osc.frequency.value = 1046.5 * h[0]; g.gain.value = h[1];
+        osc.connect(g).connect(filter);
+        osc.start(t); osc.stop(t + 1.65);
+      });
+      filter.connect(out).connect(ac.destination);
+    } catch (e) {}
+  }
+  window.tcpChime = chime;   // (for the topography, assets/topo.js)
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a, button')) chime();
+  });
+  var reachedEnd = false;
+  window.addEventListener('scroll', function () {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - doc.clientHeight, y = doc.scrollTop || document.body.scrollTop;
+    if (max > 40 && y >= max - 2) { if (!reachedEnd) { reachedEnd = true; doneChime(); } }
+    else if (y < max - 200) reachedEnd = false;
+  }, { passive: true });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+    var tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    if (e.key === 'm' || e.key === 'M') { soundOn = !soundOn; if (soundOn) chime(); }
+  });
 })();

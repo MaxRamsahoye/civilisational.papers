@@ -118,6 +118,7 @@
     var p = at(e);
     if (!live() || !p.inside || e.target.closest('a, button, input, h1, h2, h3, p, li, .feature, .cover, .menu-page, .top-nav')) return;
     pushes.push({ x: p.x, y: p.y, age: 0, amp: 0 }); if (pushes.length > 6) pushes.shift();
+    if (window.tcpChime) window.tcpChime();   // (a click on the land sounds as a click on a link does)
   });
   // only while the top section is in view
   if ('IntersectionObserver' in window) {
