@@ -1151,6 +1151,9 @@ def with_topo(page, host):
     page = page.replace('<body class="pp gl">\n',
                         '<body class="pp gl">\n  <div class="pp-topo pp-topo-head" data-host="' + host
                         + '" data-below="140" aria-hidden="true"><canvas></canvas></div>\n', 1)
+    # and at the foot of the page, below the last entries
+    page = page.replace('\n  <!-- from the first concepts down', '\n  <div class="gl-foot" aria-hidden="true"><div class="pp-topo pp-topo-in'
+                        ' pp-topo-foot"><canvas></canvas></div></div>\n\n  <!-- from the first concepts down', 1)
     i = page.index('assets/site.js')
     j = page.index("</script>", i) + len("</script>")
     pre = page[:i].rsplit('<script src="', 1)[1]
@@ -1283,7 +1286,7 @@ def build_cite():
             .replace("{{TOOLS}}", CITE_TOOLS.replace("{{STYLES}}", styles))
             .replace('<main', '<main data-cite-style="default" data-cite-url="on"', 1)
             # always in the dark theme
-            .replace('<html lang="en" class="hide-scrollbar">', DARK_HTML, 1)
+            .replace('<html lang="en" class="hide-scrollbar">', DARK_HTML.replace('hide-scrollbar', 'hide-scrollbar ct-page'), 1)
             .replace("{{SECTIONS}}", "\n".join(sections)).replace("{{NAV}}", top_nav("cite"))
             .replace("{{R}}", R))
     write("cite/index.html", page)

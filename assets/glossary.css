@@ -227,6 +227,19 @@
 /* (always in the dark theme, as are the AI notes: no theme toggle) */
 html[data-theme-lock] .theme-toggle { display: none; }
 
+/* the Cite page in the navy of the author band on main */
+html.ct-page,
+html.ct-page[data-theme="dark"] {
+  /* the band's navy itself: in the dark theme the band turns grey */
+  --band-bg: #0d1330;
+  --canvas-bg: #0d1330;
+  --canvas-ink: #fbf6ec;
+  --muted: #fbf6ec;
+  --link-blue: #8ab4f8;
+  --rule: rgba(251, 246, 236, 0.16);
+  --selection-bg: rgba(180, 205, 235, 0.35);
+}
+
 .gl-intro.ct-intro { width: auto; max-width: 760px; }
 
 .ct-tools { flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 24px; }
@@ -347,3 +360,10 @@ pre.ct-text {
   mask-image: linear-gradient(to bottom, #000 0, #000 45%, transparent 100%);
 }
 .gl-main { position: relative; z-index: 1; }
+/* and again at the foot of the page, rising behind the last entries and
+   running to the end */
+.gl-foot { position: relative; height: max(360px, 56vh); margin-top: -140px; }
+.gl .pp-topo.pp-topo-foot {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 45%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 45%, #000 100%);
+}
