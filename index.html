@@ -54,7 +54,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,500&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
-  <link href="assets/site.css?v=b13bef4d" rel="stylesheet">
+  <link href="assets/site.css?v=c5f7d920" rel="stylesheet">
   <link href="assets/papers.css?v=4952d5c4" rel="stylesheet">
   <link rel="canonical" href="https://maxramsahoye.github.io/civilisational.papers/">
   <script type="application/ld+json">
@@ -379,6 +379,7 @@
       <span class="sheet"></span>
       <span class="sheet"></span>
     </div>
+    <div class="loader-bar"><span></span></div>
   </div>
   <noscript><style>.loader { display: none; }</style></noscript>
   <script>
@@ -397,9 +398,22 @@
       } catch (e) {}
       root.classList.add('hero-wait');
       var start = performance.now(), MIN = 1350, MAX = 6000, finished = false;
+      // the bar along the foot of the screen: steadily across the screen's
+      // shortest time, then slowing as it nears the end while the page is
+      // still loading, and full the moment it has loaded
+      var bar = loader.querySelector('.loader-bar span');
+      (function grow() {
+        if (finished) return;
+        var t = (performance.now() - start) / MIN;
+        var x = t < 1 ? 0.85 * t : 0.85 + 0.12 * (1 - Math.exp(-(t - 1) * 0.8));
+        bar.style.transform = 'scaleX(' + x + ')';
+        requestAnimationFrame(grow);
+      })();
       function finish() {
         if (finished) return;
         finished = true;
+        bar.style.transition = 'transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1)';
+        bar.style.transform = 'scaleX(1)';
         loader.classList.add('loader-complete');
         // the mark holds a moment, the screen fades away completely, and
         // only then does the opening rise in
