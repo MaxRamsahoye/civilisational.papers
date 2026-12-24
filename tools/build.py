@@ -606,7 +606,7 @@ def top_nav(here):
     links = [("papers", "Main", main, ""),
              ("map", "Schema", ("{{R}}" if R else "") + "#map", " nav-section"),
              ("author", "Author", ("{{R}}" if R else "") + "#author", " nav-section"),
-             ("library", "Library", "{{R}}library/", ""),
+             ("library", "Library", "{{R}}library/", " nav-gap"),
              ("glossary", "Glossary", "{{R}}glossary/", ""),
              ("cite", "Cite", "{{R}}cite/", ""),
              ("ai-use", '<abbr title="Meta-Notes on AI Use">AI</abbr>', "{{R}}ai-use/", " nav-note"),

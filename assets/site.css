@@ -900,11 +900,11 @@ html {
 .top-nav a.nav-gap { margin-left: 40px; }
 /* narrower screens: the items closer together, then, once they would meet the
    site's name or the menu's button, folded into the button */
-@media (max-width: 1360px) {
+@media (max-width: 1400px) {
   .top-nav { gap: 24px; }
   .top-nav a.nav-gap { margin-left: 24px; }
 }
-@media (max-width: 1230px) {
+@media (max-width: 1260px) {
   .top-nav, .site-nav { display: none !important; }
 }
 .menu-links a.nav-gap { margin-top: 32px; border-top: 2px solid var(--canvas-ink); }
