@@ -65,7 +65,7 @@ def site_card(ps):
 PAGES = {
     "glossary": ("Glossary", "The concepts most central to the papers."),
     "cite": ("How to Cite", "Every paper in APA, Chicago and BibTeX."),
-    "ai-use": ("Meta-Notes on AI Use", "How AI was used in writing each paper."),
+    "ai-use": ("Meta-Notes on AI Use", "Documented for transparency, and only temporarily."),
 }
 
 
