@@ -591,9 +591,10 @@ def build_papers(path="index.html", root=""):
 
 
 SUBSTACK_URL = "https://globalmaximum.substack.com/"
-# the menu's two icons: the companions (two circles, overlapping) and Substack's mark
-ICON_COMPANIONS = ('<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">'
-                   '<circle cx="9" cy="12" r="6.5"/><circle cx="15" cy="12" r="6.5"/></svg>')
+# the menu's two icons: the companions (two circles, overlapping, filling the square as
+# Substack's mark does) and Substack's mark
+ICON_COMPANIONS = ('<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">'
+                   '<circle cx="8.6" cy="8.6" r="7.3"/><circle cx="15.4" cy="15.4" r="7.3"/></svg>')
 ICON_SUBSTACK = ('<svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
                  '<path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>')
 
