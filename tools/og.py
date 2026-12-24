@@ -68,8 +68,36 @@ PAGES = {
     "glossary": ("Glossary", "The concepts most central to the papers.", None),
     "cite": ("How to Cite", "Every paper in APA, Chicago and BibTeX.", ("#0d1330", "#fbf6ec")),
     "ai-use": ("Meta-Notes on AI Use", "Documented for transparency, and only temporarily.", ("#000000", "#ffffff")),
-    "companions": ("Companions", "The Civilisational Map and The Metacrisis Defined.", None),
 }
+
+
+def companions_card():
+    """Companions, as the page has them: the Map on navy and The Metacrisis
+    Defined on near-black, side by side, one land of contours across both."""
+    topo = '<div class="pp-topo pp-topo-in" data-group=".cps" aria-hidden="true"><canvas></canvas></div>'
+    half = lambda cls, n, t: (f'<div class="cph {cls}">{topo}<div class="cpi"><div class="cpn">Companion {n}</div>'
+                              f'<div class="cpt">{t}</div></div></div>')
+    style = """<style>
+html, body { background: #141414; }
+.cps { position: absolute; inset: 0; display: flex; }
+.cph { position: relative; flex: 1 1 0; overflow: hidden; color: #f3efe6; display: flex; align-items: flex-end; }
+.cp-map { background: #161e38; --canvas-ink: #dfe6f5; }
+.cp-md { background: #141414; --canvas-ink: #f3efe6; }
+.pp-topo-in { position: absolute; inset: 0; }
+.pp-topo-in canvas { display: block; width: 100%; height: 100%; }
+.cpi { position: relative; z-index: 1; padding: 0 64px 72px 72px; }
+.cp-md .cpi { padding-left: 56px; }
+.cpn { font-family: var(--mono-caps); font-weight: 500; font-size: 16px; letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
+.cpt { margin-top: 14px; font-family: var(--serif); font-size: 64px; line-height: 1.02; }
+.site, .cpk { color: #f3efe6; z-index: 2; }
+.cpk { position: absolute; right: 64px; top: 64px; font-family: var(--mono-caps); font-weight: 500; font-size: 16px;
+  letter-spacing: .14em; text-transform: uppercase; }
+</style>"""
+    return HEAD.replace("</head>", style + "</head>", 1) + f"""<div class="og">
+<div class="cps">{half("cp-map", "I", "The Civilisational Map")}{half("cp-md", "II", "The Metacrisis<br>Defined")}</div>
+<div class="site" style="font-size:30px">The<br>Civilisational<br>Papers</div>
+<div class="cpk">Companions</div></div>
+<script src="{ASSETS}topo.js"></script></body></html>"""
 
 
 def page_card(ps, name, line, colours=None):
@@ -112,6 +140,7 @@ def main():
     jobs = [(site_card(ps), os.path.join(ROOT, "og.png"))]
     jobs += [(paper_card(p), os.path.join(ROOT, "og", p["slug"] + ".png")) for p in ps]
     jobs += [(page_card(ps, n, l, c), os.path.join(ROOT, "og", f"page-{k}.png")) for k, (n, l, c) in PAGES.items()]
+    jobs += [(companions_card(), os.path.join(ROOT, "og", "page-companions.png"))]
     work = tempfile.mkdtemp()
     args = []
     for k, (doc, out) in enumerate(jobs):

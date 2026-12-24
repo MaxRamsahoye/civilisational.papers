@@ -1323,7 +1323,7 @@ COMPANIONS = [
      "A map of the concepts needed to understand civilisation – its mechanics, design, transition and alignment.",
      "Open the Map", "map"),
     (MD_URL, "The Metacrisis Defined", "",
-     "Definitions of the metacrisis from the theorists who have employed the concept, read side by side.",
+     "Definitions of the metacrisis from the theorists who have employed the concept – classified into structuralist, culturalist and holistic.",
      "Read the definitions", "md"),
 ]
 COMPANIONS_INTRO = ("Two companion projects to the papers: a map of the wider concept base, "
@@ -1345,7 +1345,7 @@ def build_companions():
     def text(n, title, line, desc, go):
         return (f'<p class="cp-n">Companion {n}</p>\n<h2 class="cp-t">{title}</h2>\n'
                 + (f'<p class="cp-s">{line}</p>\n' if line else "")
-                + f'<p class="cp-d">{desc}</p>\n'
+                + f'<p class="cp-d">{dline}</p>\n'
                 f'<span class="cp-go">{go} <span aria-hidden="true">↗</span></span>')
 
     halves, bands = [], []
@@ -1355,12 +1355,14 @@ def build_companions():
         topo = ('<div class="pp-topo pp-topo-in" data-group="{g}" aria-hidden="true"><canvas></canvas></div>')
         bars = ""
         a = f'<a class="{{c}} cp-{cls}" href="{url}" target="_blank" rel="noopener">'
+        # (the dash and what follows it on a line of their own)
+        dline = desc.replace(" – ", "<br>– ", 1)
         halves.append(a.format(c="cp-half") + topo.format(g=".cp-split") + '<div class="cp-in">' + text(n, title, line, desc, go)
                       + "</div>" + bars + "</a>")
         bands.append(a.format(c="cp-band") + topo.format(g=".cp-bands") + '<div class="cp-row">'
                      f'<div><p class="cp-n">Companion {n}</p><h2 class="cp-t">{title}</h2>{bars}</div><div>'
                      + (f'<p class="cp-s">{line}</p>' if line else "")
-                     + f'<p class="cp-d">{desc}</p><span class="cp-go">{go} <span aria-hidden="true">↗</span></span>'
+                     + f'<p class="cp-d">{dline}</p><span class="cp-go">{go} <span aria-hidden="true">↗</span></span>'
                      "</div></div></a>")
     body = ('    <div class="cp-split">\n      <h2 class="visually-hidden">Companions</h2>\n      '
             + "\n      ".join(halves) + "\n    </div>\n"
