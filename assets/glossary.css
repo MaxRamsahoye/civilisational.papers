@@ -424,6 +424,16 @@ html.cp-split-on .theme-toggle, html.cp-split-on .progress-edge { display: none;
 .cp-toggle button[aria-pressed="true"] svg { fill: currentColor; }
 .cp-toggle-phone { display: none; }
 
+/* the menu here is wider by the switch: closer together sooner, folded sooner,
+   the switch then beside the menu's button */
+@media (max-width: 1440px) {
+  html.cp-html .top-nav { gap: 24px; }
+  html.cp-html .top-nav a.nav-gap { margin-left: 24px; }
+}
+@media (max-width: 1300px) {
+  html.cp-html .top-nav { display: none !important; }
+  .cp-toggle-phone { display: inline-flex; position: absolute; top: 35px; right: 124px; z-index: 10; margin: 0; }
+}
 @media (max-width: 860px) {
   .cp-toggle-phone { display: inline-flex; position: absolute; top: 26px; right: 104px; z-index: 10; margin: 0; }
   .cp-split { position: static; display: block; width: 100vw; margin-left: -24px; }

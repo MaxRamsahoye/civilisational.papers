@@ -590,6 +590,14 @@ def build_papers(path="index.html", root=""):
     write(path, page)
 
 
+SUBSTACK_URL = "https://globalmaximum.substack.com/"
+# the menu's two icons: the companions (two circles, overlapping) and Substack's mark
+ICON_COMPANIONS = ('<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">'
+                   '<circle cx="9" cy="12" r="6.5"/><circle cx="15" cy="12" r="6.5"/></svg>')
+ICON_SUBSTACK = ('<svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
+                 '<path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>')
+
+
 def top_nav(here):
     """The menu at the top of the page: the main page, two of its sections
     (the schema and the author), the library and the glossary."""
@@ -601,19 +609,22 @@ def top_nav(here):
              ("glossary", "Glossary", "{{R}}glossary/", ""),
              ("cite", "Cite", "{{R}}cite/", ""),
              ("ai-use", '<abbr title="Meta-Notes on AI Use">AI</abbr>', "{{R}}ai-use/", " nav-note"),
-             ("companions", "Companions", "{{R}}companions/", " nav-gap")]
+             ("companions", ICON_COMPANIONS + "Companions", "{{R}}companions/", " nav-gap"),
+             ("substack", ICON_SUBSTACK + "Substack", SUBSTACK_URL, "")]
     out = []
     for key, name, href, cls in links:
         cur = ' aria-current="page"' if key == here else ""
         c = (" is-here" if cur else "") + cls
-        out.append(f'<a href="{href}"{f' class="{c.strip()}"' if c else ""}{cur}>{name}</a>')
+        ext = ' target="_blank" rel="noopener"' if href.startswith("http") else ""
+        out.append(f'<a href="{href}"{f' class="{c.strip()}"' if c else ""}{cur}{ext}>{name}</a>')
     # on phones the menu folds into a button that opens it as a page of its own
     rows = []
     for key, name, href, cls in links:
         cur = ' aria-current="page"' if key == here else ""
         rc = ((" is-here" if cur else "") + (" nav-note" if "nav-note" in cls else "")
               + (" nav-gap" if "nav-gap" in cls else "")).strip()
-        rows.append(f'<a href="{href}"{f' class="{rc}"' if rc else ""}{cur}>{name}</a>')
+        ext = ' target="_blank" rel="noopener"' if href.startswith("http") else ""
+        rows.append(f'<a href="{href}"{f' class="{rc}"' if rc else ""}{cur}{ext}>{name}</a>')
     page = (
         '\n  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-page">'
         '<svg viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">'
@@ -1314,7 +1325,7 @@ COMPANIONS = [
      "Definitions of the metacrisis from the theorists who have employed the concept, read side by side.",
      "Read the definitions", "md"),
 ]
-COMPANIONS_INTRO = ("Two companion projects to the papers: a map of the wider field, "
+COMPANIONS_INTRO = ("Two companion projects to the papers: a map of the wider concept base, "
                     "and the metacrisis as its theorists have defined it.")
 CP_BARS = '<div class="cp-bars" aria-hidden="true">' + "<i></i>" * 12 + "</div>"
 # the switch between the two layouts: the screen split in two, or two bands
@@ -1361,11 +1372,11 @@ def build_companions():
     # the layout chosen before, before the page is drawn: side by side unless the bands were chosen
     pick = ("<script>(function () { var v = 'split'; try { v = localStorage.getItem('tcp.companionsView') || v; }"
             " catch (e) {} if (v !== 'bands') document.documentElement.classList.add('cp-split-on'); })();</script>\n")
-    nav = top_nav("companions").replace('aria-current="page">Companions</a>',
-                                        'aria-current="page">Companions</a>' + CP_TOGGLE.format(extra=""), 1)
+    nav = top_nav("companions").replace("Companions</a>", "Companions</a>" + CP_TOGGLE.format(extra=""), 1)
     page = (template("glossary.template.html").replace("{{META}}", head + "\n" + pick)
             .replace('<h1 class="gl-title">Glossary</h1>', '<h1 class="gl-title">Companions</h1>')
             .replace('<main class="gl-main">', '<main class="gl-main cp-page">', 1)
+            .replace('<html lang="en" class="hide-scrollbar">', '<html lang="en" class="hide-scrollbar cp-html">', 1)
             .replace('<header class="gl-head">', '<header class="gl-head cp-head">', 1)
             .replace("{{INTRO}}", COMPANIONS_INTRO).replace("{{TOOLS}}", "")
             .replace("{{SECTIONS}}", body).replace("{{NAV}}", nav + "\n  " + CP_TOGGLE.format(extra=" cp-toggle-phone"))

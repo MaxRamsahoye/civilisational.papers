@@ -31,9 +31,8 @@ body.lib {
 .corner-title.lib-corner { white-space: nowrap; }
 /* not held between pages: its shape differs from the other pages' three lines,
    and the browser would stretch it from one to the other, a zoom on entering
-   and leaving the library. It changes with the page instead, as does the menu button */
-.corner-title.lib-corner,
-html.menu-fold .menu-btn { view-transition-name: none; }
+   and leaving the library. It changes with the page instead */
+.corner-title.lib-corner { view-transition-name: none; }
 
 /* under the site's name, top left: whose papers these are */
 .lib-byline {

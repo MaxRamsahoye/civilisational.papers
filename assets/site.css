@@ -119,6 +119,24 @@ body {
 
 .top-nav a:hover { color: var(--canvas-ink); }
 
+/* on hover, as on the author's page: a line drawn under the item, left to right */
+.top-nav a { position: relative; }
+.top-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 0;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.2s ease;
+}
+.top-nav a:hover::after { width: 100%; }
+.top-nav a.is-here::after { display: none; }
+
+/* the menu's icons, before Companions and Substack */
+.nav-icon { display: inline-block; width: 0.82em; height: 0.82em; margin-right: 0.4em; vertical-align: -0.06em; }
+
 .theme-toggle {
   position: absolute;
   top: 36px;
@@ -757,18 +775,19 @@ html.hero-in .scroll-cue { animation-delay: 1.5s; }
   html.menu-open, html.menu-open body { overflow: hidden; }
 }
 
-/* the library: the menu folded into its button at every width */
-html.menu-fold {
-  .top-nav, .site-nav { display: none !important; }
+/* the menu's button beside the theme toggle on every page and at every width,
+   opening the menu as a page of its own; on the library the menu is folded into it */
+html.menu-fold .top-nav, html.menu-fold .site-nav { display: none !important; }
+html {
 
   .menu-btn {
     position: absolute;
-    top: 30px;
-    right: 62px;
+    top: 39px;
+    right: 84px;
     z-index: 10;
     display: block;
-    width: 22px;
-    height: 16px;
+    width: 18px;
+    height: 13px;
     padding: 0;
     margin: 0;
     background: none;
@@ -779,7 +798,7 @@ html.menu-fold {
     color: var(--canvas-ink);
   }
 
-  .menu-btn svg { display: block; width: 22px; height: 16px; overflow: visible; }
+  .menu-btn svg { display: block; width: 18px; height: 13px; overflow: visible; }
 
   /* a larger area to tap than the lines themselves */
   .menu-btn::before { content: ""; position: absolute; inset: -14px -10px; }
@@ -860,15 +879,18 @@ html.menu-fold {
 }
 
 @media (min-width: 861px) {
-  html.menu-fold .menu-btn { top: 37px; right: 76px; }
-  html.menu-fold .menu-page { padding: 36px 40px 48px; }
-  html.menu-fold .menu-title { font-size: 20px; }
-  html.menu-fold .menu-close { top: 26px; right: 32px; }
-  html.menu-fold .menu-links { width: min(720px, 100%); margin: 96px auto 0; }
+  html .menu-page { padding: 36px 40px 48px; }
+  html .menu-title { font-size: 20px; }
+  html .menu-close { top: 26px; right: 32px; }
+  html .menu-links { width: min(720px, 100%); margin: 96px auto 0; }
+}
+/* on phones: beside the theme toggle there */
+@media (max-width: 860px) {
+  html .menu-btn { top: 33px; right: 60px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.menu-fold .menu-page, html.menu-fold .menu-links a { transition: none; transform: none; }
+  html .menu-page, html .menu-links a { transition: none; transform: none; }
 }
 @media (max-width: 860px) and (prefers-reduced-motion: reduce) {
   .menu-page, .menu-links a { transition: none; transform: none; }
@@ -876,7 +898,16 @@ html.menu-fold {
 
 /* Companions: last in the menu, set further apart than the others */
 .top-nav a.nav-gap { margin-left: 40px; }
-.menu-links a.nav-gap { margin-top: 32px; border-top: 1px solid var(--rule); }
+/* narrower screens: the items closer together, then, once they would meet the
+   site's name or the menu's button, folded into the button */
+@media (max-width: 1360px) {
+  .top-nav { gap: 24px; }
+  .top-nav a.nav-gap { margin-left: 24px; }
+}
+@media (max-width: 1230px) {
+  .top-nav, .site-nav { display: none !important; }
+}
+.menu-links a.nav-gap { margin-top: 32px; border-top: 2px solid var(--canvas-ink); }
 
 /* the meta-notes on AI use: set apart in the menu, smaller, with an asterisk at its top left */
 .top-nav a.nav-note, .menu-links a.nav-note { position: relative; }
@@ -893,6 +924,6 @@ html.menu-fold {
   .menu-links a.nav-note { font-size: 22px; padding-left: 0.6em; }
   .menu-links a.nav-note::before { left: 0; top: 0.75em; }
 }
-html.menu-fold .menu-links a.nav-note { font-size: 22px; padding-left: 0.6em; }
-html.menu-fold .menu-links a.nav-note::before { left: 0; top: 0.75em; }
+html .menu-links a.nav-note { font-size: 22px; padding-left: 0.6em; }
+html .menu-links a.nav-note::before { left: 0; top: 0.75em; }
 .nav-note abbr { text-decoration: none; border: 0; }
