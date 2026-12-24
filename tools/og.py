@@ -62,16 +62,26 @@ def site_card(ps):
 
 
 # the site's own pages, each with its name on the card
+# (with the page's own colours where it has them: Cite in the navy of the
+# author band on main, the AI notes in the dark theme)
 PAGES = {
-    "glossary": ("Glossary", "The concepts most central to the papers."),
-    "cite": ("How to Cite", "Every paper in APA, Chicago and BibTeX."),
-    "ai-use": ("Meta-Notes on AI Use", "Documented for transparency, and only temporarily."),
+    "glossary": ("Glossary", "The concepts most central to the papers.", None),
+    "cite": ("How to Cite", "Every paper in APA, Chicago and BibTeX.", ("#0d1330", "#fbf6ec")),
+    "ai-use": ("Meta-Notes on AI Use", "Documented for transparency, and only temporarily.", ("#000000", "#ffffff")),
 }
 
 
-def page_card(ps, name, line):
+def page_card(ps, name, line, colours=None):
     covers = "\n".join(f'<div class="bk">{build.cover(p)}</div>' for p in ps)
-    return HEAD + f"""<div class="og">
+    style = ""
+    if colours:
+        bg, ink = colours
+        # on a dark card the covers take their dark-theme colours, as on the site
+        style = (f"<style>html, body {{ background: {bg}; color: {ink}; }} .rule {{ background: {ink}; }}"
+                 " .bk .cover { background: var(--cv-bg-d, var(--cv-bg));"
+                 # a faint edge, so a cover in the card's own colour still shows
+                 f" box-shadow: inset 0 0 0 1px color-mix(in srgb, {ink} 22%, transparent); }}</style>")
+    return HEAD.replace("</head>", style + "</head>", 1) + f"""<div class="og">
 <div class="site" style="font-size:30px">The<br>Civilisational<br>Papers</div>
 <div class="pg">{name}</div>
 <div class="pl">{line}</div>
@@ -100,7 +110,7 @@ def main():
     os.makedirs(os.path.join(ROOT, "og"), exist_ok=True)
     jobs = [(site_card(ps), os.path.join(ROOT, "og.png"))]
     jobs += [(paper_card(p), os.path.join(ROOT, "og", p["slug"] + ".png")) for p in ps]
-    jobs += [(page_card(ps, n, l), os.path.join(ROOT, "og", f"page-{k}.png")) for k, (n, l) in PAGES.items()]
+    jobs += [(page_card(ps, n, l, c), os.path.join(ROOT, "og", f"page-{k}.png")) for k, (n, l, c) in PAGES.items()]
     work = tempfile.mkdtemp()
     args = []
     for k, (doc, out) in enumerate(jobs):
