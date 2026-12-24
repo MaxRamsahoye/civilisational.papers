@@ -599,10 +599,12 @@ ICON_SUBSTACK = ('<svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" 
                  '<path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>')
 
 
-# the author's website, with an M in the same square and weight as the others
+# the author's website, with a monogram: an M cut out of a disc (a letter, not an
+# envelope), solid as Substack's mark is
 MAX_URL = "https://maxramsahoye.github.io/max/"
-ICON_MAX = ('<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" '
-            'stroke-linejoin="miter" aria-hidden="true"><path d="M2.4 23V2.6L12 14.2l9.6-11.6V23"/></svg>')
+ICON_MAX = ('<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" '
+            'd="M12 0a12 12 0 1 1 0 24a12 12 0 1 1 0-24z'
+            'M5.4 18V6h2.7L12 11.7L15.9 6h2.7v12h-2.5v-8.1L12 15.6l-4.1-5.7V18z"/></svg>')
 
 
 def top_nav(here):
