@@ -367,3 +367,71 @@ pre.ct-text {
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 45%, #000 100%);
   mask-image: linear-gradient(to bottom, transparent 0, #000 45%, #000 100%);
 }
+
+/* ---------- companions/: the screen split in two (each half in its site's
+   own look), or, switched, the heading and two bands one above the other ---------- */
+
+.cp-page { padding-bottom: 0; }
+html.cp-split-on .cp-head, html.cp-split-on .cp-bands, html.cp-split-on .pp-topo-head { display: none; }
+html:not(.cp-split-on) .cp-split { display: none; }
+
+.cp-half, .cp-band { position: relative; overflow: hidden; color: #f3efe6; text-decoration: none; }
+.cp-map { background: #161e38; --canvas-ink: #dfe6f5; }
+.cp-md { background: #141414; }
+.cp-n { margin: 0 0 20px; font-family: var(--mono-caps); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
+.cp-t { margin: 0; font-family: var(--serif); font-weight: 400; line-height: 1.03; }
+.cp-s { margin: 18px 0 0; font-family: var(--serif); font-style: italic; font-size: 22px; line-height: 1.3; }
+.cp-d { margin: 16px 0 0; font-family: var(--serif); font-size: 19px; line-height: 1.45; opacity: .82; }
+.cp-go { display: inline-block; margin-top: 30px; font-family: var(--mono-caps); font-size: 13px; letter-spacing: .12em;
+  text-transform: uppercase; padding-bottom: 3px; border-bottom: 1px solid currentColor; transition: opacity .2s ease; }
+.cp-half:hover .cp-go, .cp-band:hover .cp-go { opacity: .7; }
+.cp-bars { display: flex; gap: 14px; }
+.cp-bars i { width: 7px; height: 42px; background: #f3efe6; opacity: .85; }
+
+/* side by side: the whole screen, the halves widening under the cursor */
+.cp-split { position: fixed; inset: 0; z-index: 1; display: flex; }
+.cp-half { flex: 1 1 0; display: flex; align-items: center; transition: flex-grow .6s cubic-bezier(.2, .7, .2, 1); }
+.cp-split:hover .cp-half { flex-grow: .85; }
+.cp-split .cp-half:hover { flex-grow: 1.25; }
+.cp-in { position: relative; z-index: 1; padding: 0 clamp(40px, 6vw, 96px); max-width: 560px; }
+.cp-half .cp-t { font-size: clamp(40px, 4.4vw, 64px); }
+.cp-half .cp-bars { position: absolute; left: clamp(40px, 6vw, 96px); bottom: 12vh; }
+/* over the dark halves: the site's name and the menu in their light ink, no theme toggle */
+html.cp-split-on .corner-title,
+html.cp-split-on .top-nav a,
+html.cp-split-on .menu-btn,
+html.cp-split-on .cp-toggle { color: #f3efe6; }
+html.cp-split-on .top-nav a.is-here { border-bottom-color: #f3efe6; }
+html.cp-split-on .theme-toggle, html.cp-split-on .progress-edge { display: none; }
+
+/* one above the other: full-width bands below the heading */
+.cp-head { padding-bottom: 72px; }
+.cp-bands { width: 100vw; margin-left: calc(50% - 50vw); }
+.cp-band { display: block; }
+.cp-row { position: relative; z-index: 1; width: min(980px, 100vw - 80px); margin: 0 auto; padding: 96px 0;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+.cp-band .cp-t { font-size: clamp(38px, 4vw, 56px); }
+.cp-band .cp-s, .cp-band .cp-d:first-child { margin-top: 34px; }
+.cp-band .cp-bars { margin-top: 36px; gap: 12px; }
+.cp-band .cp-bars i { width: 6px; height: 34px; }
+
+/* the switch, beside Companions in the menu (on phones, beside the menu button) */
+.cp-toggle { display: inline-flex; align-items: center; gap: 4px; margin-left: -18px; color: var(--canvas-ink); }
+.cp-toggle button { display: flex; padding: 3px; background: none; border: 0; color: inherit; cursor: pointer; opacity: .4;
+  transition: opacity .2s ease; }
+.cp-toggle button:hover, .cp-toggle button[aria-pressed="true"] { opacity: 1; }
+.cp-toggle svg { width: 18px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.cp-toggle button[aria-pressed="true"] svg { fill: currentColor; }
+.cp-toggle-phone { display: none; }
+
+@media (max-width: 860px) {
+  .cp-toggle-phone { display: inline-flex; position: absolute; top: 26px; right: 104px; z-index: 10; margin: 0; }
+  .cp-split { position: static; display: block; width: 100vw; margin-left: -24px; }
+  .cp-half { display: block; padding: 150px 0 72px; }
+  .cp-md { padding: 72px 0; }
+  .cp-in { padding: 0 24px; }
+  .cp-half .cp-bars { position: static; margin: 40px 24px 0; gap: 12px; }
+  .cp-half .cp-bars i { width: 6px; height: 34px; }
+  html.cp-split-on .cp-page { padding-top: 0; }
+  .cp-row { grid-template-columns: 1fr; gap: 0; padding: 64px 0; width: calc(100vw - 48px); }
+}

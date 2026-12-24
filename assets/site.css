@@ -874,6 +874,10 @@ html.menu-fold {
   .menu-page, .menu-links a { transition: none; transform: none; }
 }
 
+/* Companions: last in the menu, set further apart than the others */
+.top-nav a.nav-gap { margin-left: 40px; }
+.menu-links a.nav-gap { margin-top: 32px; border-top: 1px solid var(--rule); }
+
 /* the meta-notes on AI use: set apart in the menu, smaller, with an asterisk at its top left */
 .top-nav a.nav-note, .menu-links a.nav-note { position: relative; }
 .top-nav a.nav-note { font-size: 13px; align-self: center; }

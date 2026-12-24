@@ -600,7 +600,8 @@ def top_nav(here):
              ("library", "Library", "{{R}}library/", ""),
              ("glossary", "Glossary", "{{R}}glossary/", ""),
              ("cite", "Cite", "{{R}}cite/", ""),
-             ("ai-use", '<abbr title="Meta-Notes on AI Use">AI</abbr>', "{{R}}ai-use/", " nav-note")]
+             ("ai-use", '<abbr title="Meta-Notes on AI Use">AI</abbr>', "{{R}}ai-use/", " nav-note"),
+             ("companions", "Companions", "{{R}}companions/", " nav-gap")]
     out = []
     for key, name, href, cls in links:
         cur = ' aria-current="page"' if key == here else ""
@@ -610,7 +611,8 @@ def top_nav(here):
     rows = []
     for key, name, href, cls in links:
         cur = ' aria-current="page"' if key == here else ""
-        rc = ((" is-here" if cur else "") + (" nav-note" if "nav-note" in cls else "")).strip()
+        rc = ((" is-here" if cur else "") + (" nav-note" if "nav-note" in cls else "")
+              + (" nav-gap" if "nav-gap" in cls else "")).strip()
         rows.append(f'<a href="{href}"{f' class="{rc}"' if rc else ""}{cur}>{name}</a>')
     page = (
         '\n  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-page">'
@@ -729,7 +731,7 @@ def breadcrumbs(p):
 def build_sitemap():
     """sitemap.xml: the main page, the library and each paper's page in it.
     Submit it once in Google Search Console (and Bing Webmaster Tools)."""
-    urls = [SITE, SITE + "library/", SITE + "glossary/", SITE + "cite/", SITE + "ai-use/"] + [f"{SITE}library/{p['slug']}/" for p in papers()]
+    urls = [SITE, SITE + "library/", SITE + "glossary/", SITE + "cite/", SITE + "ai-use/", SITE + "companions/"] + [f"{SITE}library/{p['slug']}/" for p in papers()]
     body = "\n".join(f"  <url><loc>{u}</loc></url>" for u in urls)
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n'
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "\n</urlset>\n")
@@ -1298,6 +1300,79 @@ def build_cite():
     write("cite/index.html", with_topo(page, ".gl-head"))
 
 
+
+# ---------- companions/: the two companion projects, in two layouts ----------
+
+MD_URL = BASE + "themetacrisisdefined/"
+COMPANIONS = [
+    # (link, title, line, description, button, the site's own colour)
+    (MAP_URL, "The Civilisational Map",
+     "A conceptual adaptive system for a complex adaptive world-system.",
+     "A map of the concepts needed to understand civilisation – its mechanics, design, transition and alignment.",
+     "Open the Map", "map"),
+    (MD_URL, "The Metacrisis Defined", "",
+     "Definitions of the metacrisis from the theorists who have employed the concept, read side by side.",
+     "Read the definitions", "md"),
+]
+COMPANIONS_INTRO = ("Two companion projects to the papers: a map of the wider field, "
+                    "and the metacrisis as its theorists have defined it.")
+CP_BARS = '<div class="cp-bars" aria-hidden="true">' + "<i></i>" * 12 + "</div>"
+# the switch between the two layouts: the screen split in two, or two bands
+CP_TOGGLE = ('<span class="cp-toggle{extra}" role="group" aria-label="Layout">'
+             '<button type="button" data-cp-view="split" aria-label="Side by side" title="Side by side">'
+             '<svg viewBox="0 0 18 14" aria-hidden="true"><rect x="0.75" y="0.75" width="7" height="12.5"/>'
+             '<rect x="10.25" y="0.75" width="7" height="12.5"/></svg></button>'
+             '<button type="button" data-cp-view="bands" aria-label="One above the other" title="One above the other">'
+             '<svg viewBox="0 0 18 14" aria-hidden="true"><rect x="0.75" y="0.75" width="16.5" height="5.25"/>'
+             '<rect x="0.75" y="8" width="16.5" height="5.25"/></svg></button></span>')
+
+
+def build_companions():
+    global R
+    R = "../"
+
+    def text(n, title, line, desc, go):
+        return (f'<p class="cp-n">Companion {n}</p>\n<h2 class="cp-t">{title}</h2>\n'
+                + (f'<p class="cp-s">{line}</p>\n' if line else "")
+                + f'<p class="cp-d">{desc}</p>\n'
+                f'<span class="cp-go">{go} <span aria-hidden="true">↗</span></span>')
+
+    halves, bands = [], []
+    for k, (url, title, line, desc, go, cls) in enumerate(COMPANIONS):
+        n = "I" * (k + 1)
+        topo = '<div class="pp-topo pp-topo-in" aria-hidden="true"><canvas></canvas></div>' if cls == "map" else ""
+        bars = CP_BARS if cls == "md" else ""
+        a = f'<a class="{{c}} cp-{cls}" href="{url}" target="_blank" rel="noopener">'
+        halves.append(a.format(c="cp-half") + topo + '<div class="cp-in">' + text(n, title, line, desc, go)
+                      + "</div>" + bars + "</a>")
+        bands.append(a.format(c="cp-band") + topo + '<div class="cp-row">'
+                     f'<div><p class="cp-n">Companion {n}</p><h2 class="cp-t">{title}</h2>{bars}</div><div>'
+                     + (f'<p class="cp-s">{line}</p>' if line else "")
+                     + f'<p class="cp-d">{desc}</p><span class="cp-go">{go} <span aria-hidden="true">↗</span></span>'
+                     "</div></div></a>")
+    body = ('    <div class="cp-split">\n      <h2 class="visually-hidden">Companions</h2>\n      '
+            + "\n      ".join(halves) + "\n    </div>\n"
+            '    <div class="cp-bands">\n      ' + "\n      ".join(bands) + "\n    </div>")
+    url = SITE + "companions/"
+    desc = ("The companions to The Civilisational Papers by Max Ramsahoye: "
+            "The Civilisational Map and The Metacrisis Defined.")
+    head = meta("Companions · The Civilisational Papers", desc, url, "og/page-companions.png",
+                "Companions, from The Civilisational Papers by Max Ramsahoye.")
+    # the layout chosen before, before the page is drawn: side by side unless the bands were chosen
+    pick = ("<script>(function () { var v = 'split'; try { v = localStorage.getItem('tcp.companionsView') || v; }"
+            " catch (e) {} if (v !== 'bands') document.documentElement.classList.add('cp-split-on'); })();</script>\n")
+    nav = top_nav("companions").replace('aria-current="page">Companions</a>',
+                                        'aria-current="page">Companions</a>' + CP_TOGGLE.format(extra=""), 1)
+    page = (template("glossary.template.html").replace("{{META}}", head + "\n" + pick)
+            .replace('<h1 class="gl-title">Glossary</h1>', '<h1 class="gl-title">Companions</h1>')
+            .replace('<main class="gl-main">', '<main class="gl-main cp-page">', 1)
+            .replace('<header class="gl-head">', '<header class="gl-head cp-head">', 1)
+            .replace("{{INTRO}}", COMPANIONS_INTRO).replace("{{TOOLS}}", "")
+            .replace("{{SECTIONS}}", body).replace("{{NAV}}", nav + "\n  " + CP_TOGGLE.format(extra=" cp-toggle-phone"))
+            .replace("{{R}}", R))
+    write("companions/index.html", with_topo(page, ".gl-head", foot_at="\x00"))
+
+
 if __name__ == "__main__":
     build_index()
     build_papers()
@@ -1305,4 +1380,5 @@ if __name__ == "__main__":
     build_glossary()
     build_ai_use()
     build_cite()
+    build_companions()
     build_sitemap()

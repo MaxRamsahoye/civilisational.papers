@@ -443,4 +443,21 @@
     if (tag === 'INPUT' || tag === 'TEXTAREA') return;
     if (e.key === 'm' || e.key === 'M') { soundOn = !soundOn; if (soundOn) chime(); }
   });
+  /* companions/: side by side or one above the other, remembered */
+  var cpBtns = document.querySelectorAll('[data-cp-view]');
+  if (cpBtns.length) {
+    var cpShow = function (v) {
+      document.documentElement.classList.toggle('cp-split-on', v === 'split');
+      cpBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-cp-view') === v ? 'true' : 'false'); });
+    };
+    cpShow(document.documentElement.classList.contains('cp-split-on') ? 'split' : 'bands');
+    cpBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = b.getAttribute('data-cp-view');
+        cpShow(v);
+        try { localStorage.setItem('tcp.companionsView', v); } catch (e) {}
+        window.dispatchEvent(new Event('resize'));   // (the topography redraws at its new size)
+      });
+    });
+  }
 })();

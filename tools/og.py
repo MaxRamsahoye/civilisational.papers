@@ -68,6 +68,7 @@ PAGES = {
     "glossary": ("Glossary", "The concepts most central to the papers.", None),
     "cite": ("How to Cite", "Every paper in APA, Chicago and BibTeX.", ("#0d1330", "#fbf6ec")),
     "ai-use": ("Meta-Notes on AI Use", "Documented for transparency, and only temporarily.", ("#000000", "#ffffff")),
+    "companions": ("Companions", "The Civilisational Map and The Metacrisis Defined.", None),
 }
 
 
