@@ -390,6 +390,13 @@ html:not(.cp-split-on) .cp-split { display: none; }
 .cp-split { position: fixed; inset: 0; z-index: 1; display: flex; }
 .cp-half { flex: 1 1 0; display: flex; align-items: center; transition: flex-grow .6s cubic-bezier(.2, .7, .2, 1); }
 .cp-split:hover .cp-half { flex-grow: .85; }
+/* each half's land as wide as the page and pinned to that half's outer edge, so
+   it is never redrawn as the halves widen and narrow: they show more or less of
+   it, and the two lie on as one */
+@media (min-width: 861px) {
+  .cp-split .cp-map .pp-topo-in { inset: 0 auto 0 0; width: 100vw; }
+  .cp-split .cp-md .pp-topo-in { inset: 0 0 0 auto; width: 100vw; }
+}
 .cp-split .cp-half:hover { flex-grow: 1.25; }
 /* (as wide as its half, less its margins, whatever the length of its text) */
 .cp-in { position: relative; z-index: 1; box-sizing: border-box; width: 100%; max-width: 900px; padding: 0 clamp(40px, 5vw, 72px); }
