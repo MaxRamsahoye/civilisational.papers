@@ -44,11 +44,16 @@
   var cv = wrap.querySelector('canvas'), ctx = cv.getContext('2d');
   // (each its own stretch of country)
   var OX = n * 41.7, OY = n * 23.3;
+  // (or, with data-group, one stretch shared with the others in that element:
+  // each placed at its own offset in it, on one clock, so the land runs on
+  // unbroken from one to the next)
+  var group = wrap.dataset.group ? wrap.closest(wrap.dataset.group) : null, GX = 0, GY = 0;
+  if (group) { OX = 7 * 41.7; OY = 7 * 23.3; }
   var W = 0, H = 0, dpr = 1, clock = 0, prev = 0, frame = 0, raf = 0, seen = true, grid = null, cols = 0, rows = 0;
   var hover = { x: 0, y: 0, on: false, h: 0 }, pushes = [];
   function draw() {
     if (!W || !H) return;
-    var t = clock * 0.025, S = 1 / 230, n = pushes.length, i, j, k;
+    var t = (group && moving() ? performance.now() / 1000 : clock) * 0.025, S = 1 / 230, n = pushes.length, i, j, k;
     for (j = 0; j <= rows; j++) for (i = 0; i <= cols; i++) {
       var x = i * CELL, y = j * CELL, sx = x, sy = y, z = 0;
       for (k = 0; k < n; k++) {
@@ -58,7 +63,7 @@
         sx -= dx / d * Math.min(m, d * 0.9); sy -= dy / d * Math.min(m, d * 0.9);
       }
       if (hover.h > 0.001) { var hx = x - hover.x, hy = y - hover.y; z = HILL * hover.h * Math.exp(-(hx * hx + hy * hy) / (HILL_R * HILL_R)); }
-      grid[j * (cols + 1) + i] = field(sx * S + OX, sy * S + OY, t) + z;
+      grid[j * (cols + 1) + i] = field((sx + GX) * S + OX, (sy + GY) * S + OY, t) + z;
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
@@ -96,6 +101,7 @@
   function size() {
     // (at the top of the page: as tall as the top section)
     if (!inside) wrap.style.height = Math.ceil(hero.getBoundingClientRect().bottom + window.scrollY + below) + 'px';
+    if (group) { var gr = group.getBoundingClientRect(), wr = wrap.getBoundingClientRect(); GX = wr.left - gr.left; GY = wr.top - gr.top; }
     var w = wrap.clientWidth, h = wrap.clientHeight;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     if (w !== W || h !== H) {

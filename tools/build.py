@@ -1328,7 +1328,6 @@ COMPANIONS = [
 ]
 COMPANIONS_INTRO = ("Two companion projects to the papers: a map of the wider concept base, "
                     "and the metacrisis as its theorists have defined it.")
-CP_BARS = '<div class="cp-bars" aria-hidden="true">' + "<i></i>" * 12 + "</div>"
 # the switch between the two layouts: the screen split in two, or two bands
 CP_TOGGLE = ('<span class="cp-toggle{extra}" role="group" aria-label="Layout">'
              '<button type="button" data-cp-view="split" aria-label="Side by side" title="Side by side">'
@@ -1352,12 +1351,13 @@ def build_companions():
     halves, bands = [], []
     for k, (url, title, line, desc, go, cls) in enumerate(COMPANIONS):
         n = "I" * (k + 1)
-        topo = '<div class="pp-topo pp-topo-in" aria-hidden="true"><canvas></canvas></div>' if cls == "map" else ""
-        bars = CP_BARS if cls == "md" else ""
+        # the topography behind both, one land running on from the first into the second
+        topo = ('<div class="pp-topo pp-topo-in" data-group="{g}" aria-hidden="true"><canvas></canvas></div>')
+        bars = ""
         a = f'<a class="{{c}} cp-{cls}" href="{url}" target="_blank" rel="noopener">'
-        halves.append(a.format(c="cp-half") + topo + '<div class="cp-in">' + text(n, title, line, desc, go)
+        halves.append(a.format(c="cp-half") + topo.format(g=".cp-split") + '<div class="cp-in">' + text(n, title, line, desc, go)
                       + "</div>" + bars + "</a>")
-        bands.append(a.format(c="cp-band") + topo + '<div class="cp-row">'
+        bands.append(a.format(c="cp-band") + topo.format(g=".cp-bands") + '<div class="cp-row">'
                      f'<div><p class="cp-n">Companion {n}</p><h2 class="cp-t">{title}</h2>{bars}</div><div>'
                      + (f'<p class="cp-s">{line}</p>' if line else "")
                      + f'<p class="cp-d">{desc}</p><span class="cp-go">{go} <span aria-hidden="true">↗</span></span>'
@@ -1371,13 +1371,15 @@ def build_companions():
     head = meta("Companions · The Civilisational Papers", desc, url, "og/page-companions.png",
                 "Companions, from The Civilisational Papers by Max Ramsahoye.")
     # the layout chosen before, before the page is drawn: side by side unless the bands were chosen
-    pick = ("<script>(function () { var v = 'split'; try { v = localStorage.getItem('tcp.companionsView') || v; }"
-            " catch (e) {} if (v !== 'bands') document.documentElement.classList.add('cp-split-on'); })();</script>\n")
+    # (the bands, one above the other, are switched off for now, and with them the
+    # switch: the page is always side by side. To bring them back, read the choice
+    # again: var v = localStorage.getItem('tcp.companionsView'), and add the class
+    # only when v !== 'bands'; and delete the rule hiding .cp-toggle in glossary.css)
+    pick = "<script>document.documentElement.classList.add('cp-split-on');</script>\n"
     nav = top_nav("companions").replace("Companions</a>", "Companions</a>" + CP_TOGGLE.format(extra=""), 1)
     page = (template("glossary.template.html").replace("{{META}}", head + "\n" + pick)
             .replace('<h1 class="gl-title">Glossary</h1>', '<h1 class="gl-title">Companions</h1>')
             .replace('<main class="gl-main">', '<main class="gl-main cp-page">', 1)
-            .replace('<html lang="en" class="hide-scrollbar">', '<html lang="en" class="hide-scrollbar cp-html">', 1)
             .replace('<header class="gl-head">', '<header class="gl-head cp-head">', 1)
             .replace("{{INTRO}}", COMPANIONS_INTRO).replace("{{TOOLS}}", "")
             .replace("{{SECTIONS}}", body).replace("{{NAV}}", nav + "\n  " + CP_TOGGLE.format(extra=" cp-toggle-phone"))
