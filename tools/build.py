@@ -1315,7 +1315,7 @@ def build_cite():
 
 # ---------- companions/: the two companion projects, in two layouts ----------
 
-MD_URL = BASE + "themetacrisisdefined/"
+MD_URL = BASE + "themetacrisis.defined/"
 COMPANIONS = [
     # (link, title, line, description, button, the site's own colour)
     (MAP_URL, "The Civilisational Map",
