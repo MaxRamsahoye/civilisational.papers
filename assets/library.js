@@ -53,9 +53,12 @@
   }
 
   // a copy of a book's cover, as a card
+  // (a link to the paper's site, as its cover is on the main page, where it has one)
   function makeCard(i) {
-    var c = document.createElement('div');
+    var href = books[i].getAttribute('data-href');
+    var c = document.createElement(href ? 'a' : 'div');
     c.className = 'lib-card';
+    if (href) { c.href = href; c.tabIndex = -1; c.setAttribute('aria-label', books[i].getAttribute('aria-label')); }
     c.appendChild(books[i].querySelector('.cover').cloneNode(true));
     return c;
   }

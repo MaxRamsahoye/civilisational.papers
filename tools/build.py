@@ -768,7 +768,7 @@ def build_library():
                 + (f';--cv-bg-d:{DARK_BG[p["slug"]]}' if p["slug"] in DARK_BG else "") + '"') if p["bg"] else ""
         blank = "" if p["bg"] else " is-blank"
         books.append(f'''        <li class="lib-item" style="--k:{i}">
-          <button class="lib-book{blank}" type="button" data-i="{i}" data-slug="{p["slug"]}"{tint} aria-label="{plain(p["title"])}">
+          <button class="lib-book{blank}" type="button" data-i="{i}" data-slug="{p["slug"]}"{f' data-href="{p["url"]}"' if p["url"] else ""}{tint} aria-label="{plain(p["title"])}">
             <span class="lib-spine"></span>
             {cover(p, "cover-shelf")}
           </button>
