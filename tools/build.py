@@ -599,6 +599,12 @@ ICON_SUBSTACK = ('<svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" 
                  '<path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>')
 
 
+# the author's website, with an M in the same square and weight as the others
+MAX_URL = "https://maxramsahoye.github.io/max/"
+ICON_MAX = ('<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" '
+            'stroke-linejoin="miter" aria-hidden="true"><path d="M2.4 23V2.6L12 14.2l9.6-11.6V23"/></svg>')
+
+
 def top_nav(here):
     """The menu at the top of the page: the main page, two of its sections
     (the schema and the author), the library and the glossary."""
@@ -611,7 +617,8 @@ def top_nav(here):
              ("cite", "Cite", "{{R}}cite/", ""),
              ("ai-use", '<abbr title="Meta-Notes on AI Use">AI</abbr>', "{{R}}ai-use/", " nav-note"),
              ("companions", ICON_COMPANIONS + "Companions", "{{R}}companions/", " nav-gap"),
-             ("substack", ICON_SUBSTACK + "Substack", SUBSTACK_URL, "")]
+             ("substack", ICON_SUBSTACK + "Substack", SUBSTACK_URL, ""),
+             ("max", ICON_MAX + "Max", MAX_URL, "")]
     out = []
     for key, name, href, cls in links:
         cur = ' aria-current="page"' if key == here else ""
