@@ -391,7 +391,8 @@ html:not(.cp-split-on) .cp-split { display: none; }
 .cp-half { flex: 1 1 0; display: flex; align-items: center; transition: flex-grow .6s cubic-bezier(.2, .7, .2, 1); }
 .cp-split:hover .cp-half { flex-grow: .85; }
 .cp-split .cp-half:hover { flex-grow: 1.25; }
-.cp-in { position: relative; z-index: 1; padding: 0 clamp(40px, 5vw, 80px); max-width: 680px; }
+/* (as wide as its half, less its margins, whatever the length of its text) */
+.cp-in { position: relative; z-index: 1; box-sizing: border-box; width: 100%; max-width: 900px; padding: 0 clamp(40px, 5vw, 72px); }
 .cp-half .cp-t { font-size: clamp(40px, 4.4vw, 64px); }
 /* over the dark halves: the site's name and the menu in their light ink, no theme toggle */
 html.cp-split-on .corner-title,
