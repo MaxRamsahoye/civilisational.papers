@@ -136,6 +136,7 @@ body {
 
 /* the menu's icons, before Companions and Substack */
 .nav-icon { display: inline-block; width: 0.82em; height: 0.82em; margin-right: 0.4em; vertical-align: -0.06em; }
+.nav-icon.nav-m { width: auto; height: auto; font-family: var(--serif); font-size: 1.22em; line-height: 0; vertical-align: -0.04em; margin-right: 0.3em; }
 
 .theme-toggle {
   position: absolute;
