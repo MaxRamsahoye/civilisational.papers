@@ -621,7 +621,9 @@ def top_nav(here):
     out = []
     for key, name, href, cls in links:
         cur = ' aria-current="page"' if key == here else ""
-        c = (" is-here" if cur else "") + cls
+        # (the third group, Companions, Substack and Max, is hidden from the top
+        # menu for now and kept in the menu behind the button)
+        c = (" is-here" if cur else "") + cls + (" nav-third" if key in ("companions", "substack", "max") else "")
         ext = ' target="_blank" rel="noopener"' if href.startswith("http") else ""
         out.append(f'<a href="{href}"{f' class="{c.strip()}"' if c else ""}{cur}{ext}>{name}</a>')
     # on phones the menu folds into a button that opens it as a page of its own

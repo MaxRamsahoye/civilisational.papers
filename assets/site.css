@@ -905,9 +905,8 @@ html {
   .top-nav { gap: 24px; }
   .top-nav a.nav-gap { margin-left: 24px; }
 }
-@media (max-width: 1330px) {
-  .top-nav, .site-nav { display: none !important; }
-}
+/* the third group hidden from the top menu for now: delete this line to show it again */
+.top-nav a.nav-third { display: none; }
 .menu-links a.nav-gap { margin-top: 32px; border-top: 2px solid var(--canvas-ink); }
 
 /* the meta-notes on AI use: set apart in the menu, smaller, with an asterisk at its top left */
