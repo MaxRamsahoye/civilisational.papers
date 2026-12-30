@@ -385,7 +385,7 @@
     if (audioCtx.state === 'suspended') audioCtx.resume();
     return audioCtx;
   }
-  // (short: a link to another page, a quicker fade, so the page needn't wait long)
+  // (short: a link to another page, a quick fade (0.25 s), so the page needn't wait long)
   function chime(short) {
     if (!soundOn) return;
     try {
@@ -397,7 +397,7 @@
       filter.type = 'lowpass'; filter.frequency.value = 2200;
       out.gain.setValueAtTime(0.0001, t);
       out.gain.exponentialRampToValueAtTime(0.045, t + 0.012);
-      var len = short ? 0.4 : 0.9;
+      var len = short ? 0.25 : 0.9;
       out.gain.exponentialRampToValueAtTime(0.0001, t + len);
       // the note and a faint octave: a bell-like, rounded tone
       [[1, 1], [2, 0.18]].forEach(function (h) {
