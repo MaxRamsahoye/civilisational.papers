@@ -457,8 +457,9 @@
     var href = el.getAttribute('href') || '';
     if (!href || href.charAt(0) === '#' || el.hasAttribute('download') ||
         (el.target && el.target !== '_self') || !/^https?:$/.test(el.protocol)) leaving = false;
-    // (only the address's #part differs: it stays on this page)
-    if (leaving && el.pathname === location.pathname && el.search === location.search && el.host === location.host) leaving = false;
+    // (a link to a place on this same page only scrolls, so it stays; one to
+    // this page itself, with no #place, reloads it, and so waits as well)
+    if (leaving && el.hash && el.pathname === location.pathname && el.search === location.search && el.host === location.host) leaving = false;
     chime(leaving);
     if (!leaving || !soundOn) return;
     e.preventDefault();
