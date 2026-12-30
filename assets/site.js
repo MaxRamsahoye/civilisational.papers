@@ -405,8 +405,12 @@
         osc.start(t); osc.stop(t + 0.95);
       });
       filter.connect(out).connect(ac.destination);
+      // when it has rung out, in the audio's own time and through the speakers
+      // (their delay included, as on Bluetooth headphones)
+      chimeEnd = t + 0.95 + (ac.outputLatency || ac.baseLatency || 0);
     } catch (e) {}
   }
+  var chimeEnd = 0;
   // the end of the page: one soft, swelling tone (C6) with its fifth faintly inside it
   function doneChime() {
     if (!soundOn) return;
@@ -427,9 +431,22 @@
     } catch (e) {}
   }
   window.tcpChime = chime;   // (for the topography, assets/topo.js)
-  // (a link to another page, in this tab, waits before leaving until the
-  // chime has rung out (it ends at 0.95 s), so the page switch never cuts it off)
-  var LEAVE_AFTER = 950;
+  // (the sound starts on the press rather than the release, so the chime
+  // begins as soon as possible)
+  document.addEventListener('pointerdown', function () { if (soundOn) ctx(); }, true);
+  // (a link to another page, in this tab, leaves only once its chime has rung
+  // out: by the audio's own clock, as the audio can take a moment to start;
+  // at most 2.5 s, and at once if the audio never starts)
+  function leaveAfterChime(href) {
+    var since = Date.now();
+    (function check() {
+      var ac = audioCtx, waited = Date.now() - since;
+      var done = !ac || ac.state === 'closed' || waited > 2500 ||
+        (ac.state !== 'running' && waited > 600) ||
+        (ac.state === 'running' && ac.currentTime >= chimeEnd + 0.08);
+      if (done) location.href = href; else setTimeout(check, 30);
+    })();
+  }
   document.addEventListener('click', function (e) {
     var el = e.target.closest && e.target.closest('a, button');
     if (!el) return;
@@ -442,7 +459,7 @@
     // (only the address's #part differs: it stays on this page)
     if (el.pathname === location.pathname && el.search === location.search && el.host === location.host) return;
     e.preventDefault();
-    setTimeout(function () { location.href = el.href; }, LEAVE_AFTER);
+    leaveAfterChime(el.href);
   });
   var reachedEnd = false;
   window.addEventListener('scroll', function () {
@@ -457,15 +474,15 @@
     if (tag === 'INPUT' || tag === 'TEXTAREA') return;
     if (e.key === 'm' || e.key === 'M') { soundOn = !soundOn; if (soundOn) chime(); }
   });
-  /* the library: the top menu shows for two seconds, then fades into an
-     arrow; hovering the arrow (or tabbing to it) opens the menu again, and
+  /* the library: the top menu shows for two seconds, then fades into a
+     three-line arrow (matching the menu button's three lines); hovering the arrow (or tabbing to it) opens the menu again, and
      it folds once the pointer has left it */
   var peekNav = document.documentElement.classList.contains('menu-peek') && document.querySelector('.top-nav');
   if (peekNav) {
     var rootEl = document.documentElement, foldTimer = null;
     var peek = document.createElement('button');
     peek.type = 'button'; peek.className = 'nav-peek'; peek.setAttribute('aria-label', 'Show the menu');
-    peek.innerHTML = '<svg viewBox="0 0 16 9" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M1 1l7 7 7-7"/></svg>';
+    peek.innerHTML = '<svg viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l10 4 10-4M1 6l10 4 10-4M1 11l10 4 10-4"/></svg>';
     peekNav.parentNode.insertBefore(peek, peekNav.nextSibling);
     var fold = function () { rootEl.classList.add('nav-folded'); };
     var unfold = function () { clearTimeout(foldTimer); rootEl.classList.remove('nav-folded'); };
