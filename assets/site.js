@@ -385,7 +385,8 @@
     if (audioCtx.state === 'suspended') audioCtx.resume();
     return audioCtx;
   }
-  function chime() {
+  // (short: a link to another page, a quicker fade, so the page needn't wait long)
+  function chime(short) {
     if (!soundOn) return;
     try {
       var ac = ctx(); if (!ac) return;
@@ -396,18 +397,19 @@
       filter.type = 'lowpass'; filter.frequency.value = 2200;
       out.gain.setValueAtTime(0.0001, t);
       out.gain.exponentialRampToValueAtTime(0.045, t + 0.012);
-      out.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
+      var len = short ? 0.4 : 0.9;
+      out.gain.exponentialRampToValueAtTime(0.0001, t + len);
       // the note and a faint octave: a bell-like, rounded tone
       [[1, 1], [2, 0.18]].forEach(function (h) {
         var osc = ac.createOscillator(), g = ac.createGain();
         osc.type = 'sine'; osc.frequency.value = NOTES[i] * h[0]; g.gain.value = h[1];
         osc.connect(g).connect(filter);
-        osc.start(t); osc.stop(t + 0.95);
+        osc.start(t); osc.stop(t + len + 0.05);
       });
       filter.connect(out).connect(ac.destination);
       // when it has rung out, in the audio's own time and through the speakers
       // (their delay included, as on Bluetooth headphones)
-      chimeEnd = t + 0.95 + (ac.outputLatency || ac.baseLatency || 0);
+      chimeEnd = t + len + 0.05 + (ac.outputLatency || ac.baseLatency || 0);
     } catch (e) {}
   }
   var chimeEnd = 0;
@@ -450,14 +452,15 @@
   document.addEventListener('click', function (e) {
     var el = e.target.closest && e.target.closest('a, button');
     if (!el) return;
-    chime();
-    if (!soundOn || el.tagName !== 'A' || e.defaultPrevented || e.button !== 0 ||
-        e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var leaving = el.tagName === 'A' && !e.defaultPrevented && e.button === 0 &&
+      !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
     var href = el.getAttribute('href') || '';
     if (!href || href.charAt(0) === '#' || el.hasAttribute('download') ||
-        (el.target && el.target !== '_self') || !/^https?:$/.test(el.protocol)) return;
+        (el.target && el.target !== '_self') || !/^https?:$/.test(el.protocol)) leaving = false;
     // (only the address's #part differs: it stays on this page)
-    if (el.pathname === location.pathname && el.search === location.search && el.host === location.host) return;
+    if (leaving && el.pathname === location.pathname && el.search === location.search && el.host === location.host) leaving = false;
+    chime(leaving);
+    if (!leaving || !soundOn) return;
     e.preventDefault();
     leaveAfterChime(el.href);
   });
