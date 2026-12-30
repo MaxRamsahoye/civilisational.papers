@@ -427,8 +427,23 @@
     } catch (e) {}
   }
   window.tcpChime = chime;   // (for the topography, assets/topo.js)
+  // (a link to another page, in this tab, waits a moment before leaving, so
+  // the chime is heard rather than cut off by the page switch: by then it has
+  // all but faded)
+  var LEAVE_AFTER = 350;
   document.addEventListener('click', function (e) {
-    if (e.target.closest && e.target.closest('a, button')) chime();
+    var el = e.target.closest && e.target.closest('a, button');
+    if (!el) return;
+    chime();
+    if (!soundOn || el.tagName !== 'A' || e.defaultPrevented || e.button !== 0 ||
+        e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var href = el.getAttribute('href') || '';
+    if (!href || href.charAt(0) === '#' || el.hasAttribute('download') ||
+        (el.target && el.target !== '_self') || !/^https?:$/.test(el.protocol)) return;
+    // (only the address's #part differs: it stays on this page)
+    if (el.pathname === location.pathname && el.search === location.search && el.host === location.host) return;
+    e.preventDefault();
+    setTimeout(function () { location.href = el.href; }, LEAVE_AFTER);
   });
   var reachedEnd = false;
   window.addEventListener('scroll', function () {
