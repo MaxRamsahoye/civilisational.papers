@@ -379,7 +379,6 @@
   // C major pentatonic, C4 to E5
   var pianoNotes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
   var noteIndex = 2;
-  var chimeEnd = 0;   // when the last note has rung out, in the audio's own time
   function ctx() {
     var AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
@@ -398,12 +397,8 @@
       osc.connect(g).connect(ac.destination);
       osc.start(when); osc.stop(when + d);
     });
-    // (their delay included, as on Bluetooth headphones)
-    chimeEnd = Math.max(chimeEnd, when + decay + (ac.outputLatency || ac.baseLatency || 0));
   }
-  // short: a click that leaves for another page, a quick note (0.18 s), so
-  // the page need not wait long for it
-  function chime(short) {
+  function chime() {
     if (!soundOn) return;
     try {
       var ac = ctx(); if (!ac) return;
@@ -412,9 +407,9 @@
       if (next < 0 || next >= pianoNotes.length) next = noteIndex - (next - noteIndex);
       noteIndex = next;
       var now = ac.currentTime;
-      softTone(ac, pianoNotes[noteIndex], now, short ? 0.08 : 0.045, short ? 0.18 : 2.8);
+      softTone(ac, pianoNotes[noteIndex], now, 0.045, 2.8);
       var answer = pianoNotes[Math.min(noteIndex + 2, pianoNotes.length - 1)];
-      if (answer !== pianoNotes[noteIndex]) softTone(ac, answer, now + (short ? 0.04 : 0.16), short ? 0.032 : 0.018, short ? 0.13 : 2.4);
+      if (answer !== pianoNotes[noteIndex]) softTone(ac, answer, now + 0.16, 0.018, 2.4);
     } catch (e) {}
   }
   // the theme: three notes rising to light, falling to dark
@@ -439,20 +434,6 @@
   // (the sound starts on the press rather than the release, so the note
   // begins as soon as possible)
   document.addEventListener('pointerdown', function () { if (soundOn) ctx(); }, true);
-  // (a link to another page, in this tab, leaves once its note has rung out,
-  // by the audio's own clock, as the audio can take a moment to start; after
-  // 200 ms at least, as on the papers' sites; at most 1.4 s, and soon if the
-  // audio never starts)
-  function leaveAfterChime(href) {
-    var since = Date.now();
-    (function check() {
-      var ac = audioCtx, waited = Date.now() - since;
-      var done = waited >= 200 && (!ac || ac.state === 'closed' || waited > 1400 ||
-        (ac.state !== 'running' && waited > 600) ||
-        (ac.state === 'running' && ac.currentTime >= chimeEnd + 0.02));
-      if (done) location.href = href; else setTimeout(check, 30);
-    })();
-  }
   document.addEventListener('click', function (e) {
     var el = e.target.closest && e.target.closest('a, button');
     if (!el) return;
@@ -466,10 +447,9 @@
     // (a link to a place on this same page only scrolls, so it stays; one to
     // this page itself, with no #place, reloads it, and so waits as well)
     if (leaving && el.hash && el.pathname === location.pathname && el.search === location.search && el.host === location.host) leaving = false;
-    chime(leaving);
-    if (!leaving || !soundOn) return;
-    e.preventDefault();
-    leaveAfterChime(el.href);
+    // (a click that leaves for another page makes no sound: the page change
+    // would only cut it off)
+    if (!leaving) chime();
   });
   var reachedEnd = false;
   window.addEventListener('scroll', function () {
