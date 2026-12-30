@@ -412,9 +412,9 @@
       if (next < 0 || next >= pianoNotes.length) next = noteIndex - (next - noteIndex);
       noteIndex = next;
       var now = ac.currentTime;
-      softTone(ac, pianoNotes[noteIndex], now, 0.045, short ? 0.18 : 2.8);
+      softTone(ac, pianoNotes[noteIndex], now, short ? 0.08 : 0.045, short ? 0.18 : 2.8);
       var answer = pianoNotes[Math.min(noteIndex + 2, pianoNotes.length - 1)];
-      if (answer !== pianoNotes[noteIndex]) softTone(ac, answer, now + (short ? 0.04 : 0.16), 0.018, short ? 0.13 : 2.4);
+      if (answer !== pianoNotes[noteIndex]) softTone(ac, answer, now + (short ? 0.04 : 0.16), short ? 0.032 : 0.018, short ? 0.13 : 2.4);
     } catch (e) {}
   }
   // the theme: three notes rising to light, falling to dark
