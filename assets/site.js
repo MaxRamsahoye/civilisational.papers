@@ -370,14 +370,16 @@
       if (window.innerWidth > 860 && menuPage.classList.contains('is-open')) setMenu(false);
     });
   }
-  /* ---------- sound, as on the Civilisational Map: a soft, quiet chime on
-     links and buttons (and on a click on the topography), a gentle swell on
-     reaching the end of a page; M turns it off or on ---------- */
+  /* ---------- sound, the same as on the papers' sites: a soft piano-like
+     note on links and buttons (walking the C major pentatonic a step or two
+     at a time, with a quieter answering note), a rising chord on the theme,
+     an arpeggio on reaching the end of a page; M turns it off or on ---------- */
   var audioCtx = null;
   var soundOn = true;
-  // pentatonic notes (C5–A5), so any sequence of clicks stays consonant
-  var NOTES = [523.25, 587.33, 659.25, 783.99, 880.00];
-  var lastNote = -1;
+  // C major pentatonic, C4 to E5
+  var pianoNotes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
+  var noteIndex = 2;
+  var chimeEnd = 0;   // when the last note has rung out, in the audio's own time
   function ctx() {
     var AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
@@ -385,73 +387,77 @@
     if (audioCtx.state === 'suspended') audioCtx.resume();
     return audioCtx;
   }
-  // (short: a link to another page, a quick fade (0.25 s), so the page needn't wait long)
+  // a soft sine tone with a gentle swell and a long fade, and a faint octave
+  function softTone(ac, freq, when, peak, decay) {
+    [[1, 1, 1], [2, 0.12, 0.6]].forEach(function (h) {
+      var osc = ac.createOscillator(), g = ac.createGain(), d = decay * h[2];
+      osc.type = 'sine'; osc.frequency.value = freq * h[0];
+      g.gain.setValueAtTime(0, when);
+      g.gain.linearRampToValueAtTime(peak * h[1], when + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, when + d);
+      osc.connect(g).connect(ac.destination);
+      osc.start(when); osc.stop(when + d);
+    });
+    // (their delay included, as on Bluetooth headphones)
+    chimeEnd = Math.max(chimeEnd, when + decay + (ac.outputLatency || ac.baseLatency || 0));
+  }
+  // short: a click that leaves for another page, a quick note (0.18 s), so
+  // the page need not wait long for it
   function chime(short) {
     if (!soundOn) return;
     try {
       var ac = ctx(); if (!ac) return;
-      var i;
-      do { i = Math.floor(Math.random() * NOTES.length); } while (i === lastNote);
-      lastNote = i;
-      var t = ac.currentTime, out = ac.createGain(), filter = ac.createBiquadFilter();
-      filter.type = 'lowpass'; filter.frequency.value = 2200;
-      out.gain.setValueAtTime(0.0001, t);
-      out.gain.exponentialRampToValueAtTime(0.045, t + 0.012);
-      var len = short ? 0.25 : 0.9;
-      out.gain.exponentialRampToValueAtTime(0.0001, t + len);
-      // the note and a faint octave: a bell-like, rounded tone
-      [[1, 1], [2, 0.18]].forEach(function (h) {
-        var osc = ac.createOscillator(), g = ac.createGain();
-        osc.type = 'sine'; osc.frequency.value = NOTES[i] * h[0]; g.gain.value = h[1];
-        osc.connect(g).connect(filter);
-        osc.start(t); osc.stop(t + len + 0.05);
-      });
-      filter.connect(out).connect(ac.destination);
-      // when it has rung out, in the audio's own time and through the speakers
-      // (their delay included, as on Bluetooth headphones)
-      chimeEnd = t + len + 0.05 + (ac.outputLatency || ac.baseLatency || 0);
+      var steps = [-2, -1, 1, 2];
+      var next = noteIndex + steps[Math.floor(Math.random() * steps.length)];
+      if (next < 0 || next >= pianoNotes.length) next = noteIndex - (next - noteIndex);
+      noteIndex = next;
+      var now = ac.currentTime;
+      softTone(ac, pianoNotes[noteIndex], now, 0.045, short ? 0.18 : 2.8);
+      var answer = pianoNotes[Math.min(noteIndex + 2, pianoNotes.length - 1)];
+      if (answer !== pianoNotes[noteIndex]) softTone(ac, answer, now + (short ? 0.04 : 0.16), 0.018, short ? 0.13 : 2.4);
     } catch (e) {}
   }
-  var chimeEnd = 0;
-  // the end of the page: one soft, swelling tone (C6) with its fifth faintly inside it
+  // the theme: three notes rising to light, falling to dark
+  function themeSound(toDark) {
+    if (!soundOn) return;
+    try {
+      var ac = ctx(); if (!ac) return;
+      var notes = toDark ? [392.00, 329.63, 261.63] : [261.63, 329.63, 392.00], start = ac.currentTime;
+      notes.forEach(function (f, i) { softTone(ac, f, start + i * 0.17, 0.05, 2.2); });
+    } catch (e) {}
+  }
+  // the end of the page: a rising arpeggio
   function doneChime() {
     if (!soundOn) return;
     try {
       var ac = ctx(); if (!ac) return;
-      var t = ac.currentTime, out = ac.createGain(), filter = ac.createBiquadFilter();
-      filter.type = 'lowpass'; filter.frequency.value = 2400;
-      out.gain.setValueAtTime(0.0001, t);
-      out.gain.exponentialRampToValueAtTime(0.03, t + 0.09);
-      out.gain.exponentialRampToValueAtTime(0.0001, t + 1.6);
-      [[1, 1], [1.5, 0.22], [2, 0.06]].forEach(function (h) {
-        var osc = ac.createOscillator(), g = ac.createGain();
-        osc.type = 'sine'; osc.frequency.value = 1046.5 * h[0]; g.gain.value = h[1];
-        osc.connect(g).connect(filter);
-        osc.start(t); osc.stop(t + 1.65);
-      });
-      filter.connect(out).connect(ac.destination);
+      var start = ac.currentTime;
+      [261.63, 329.63, 392.00, 523.25].forEach(function (f, i) { softTone(ac, f, start + i * 0.22, 0.04, 2.6); });
     } catch (e) {}
   }
-  window.tcpChime = chime;   // (for the topography, assets/topo.js)
-  // (the sound starts on the press rather than the release, so the chime
+  window.tcpChime = function () { chime(); };   // (for the topography, assets/topo.js)
+  // (the sound starts on the press rather than the release, so the note
   // begins as soon as possible)
   document.addEventListener('pointerdown', function () { if (soundOn) ctx(); }, true);
-  // (a link to another page, in this tab, leaves only once its chime has rung
-  // out: by the audio's own clock, as the audio can take a moment to start;
-  // at most 2.5 s, and at once if the audio never starts)
+  // (a link to another page, in this tab, leaves once its note has rung out,
+  // by the audio's own clock, as the audio can take a moment to start; after
+  // 200 ms at least, as on the papers' sites; at most 1.4 s, and soon if the
+  // audio never starts)
   function leaveAfterChime(href) {
     var since = Date.now();
     (function check() {
       var ac = audioCtx, waited = Date.now() - since;
-      var done = !ac || ac.state === 'closed' || waited > 2500 ||
+      var done = waited >= 200 && (!ac || ac.state === 'closed' || waited > 1400 ||
         (ac.state !== 'running' && waited > 600) ||
-        (ac.state === 'running' && ac.currentTime >= chimeEnd + 0.08);
+        (ac.state === 'running' && ac.currentTime >= chimeEnd + 0.02));
       if (done) location.href = href; else setTimeout(check, 30);
     })();
   }
   document.addEventListener('click', function (e) {
     var el = e.target.closest && e.target.closest('a, button');
     if (!el) return;
+    // the theme toggle has its own sound (its own handler has already switched the theme)
+    if (el.classList.contains('theme-toggle')) { themeSound(root.getAttribute('data-theme') === 'dark'); return; }
     var leaving = el.tagName === 'A' && !e.defaultPrevented && e.button === 0 &&
       !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
     var href = el.getAttribute('href') || '';
