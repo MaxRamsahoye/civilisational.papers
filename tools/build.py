@@ -800,8 +800,8 @@ def build_library():
     base = (template("library.template.html")
             .replace("{{BOOKS}}", shelf).replace("{{ENTRIES}}", "\n".join(entries))
             .replace("{{COUNT}}", f"{len(all_p):02d}").replace("{{NAV}}", top_nav("library"))
-            # the menu folded into its button at every width, as on phones
-            .replace('<html lang="en" class="hide-scrollbar">', '<html lang="en" class="hide-scrollbar menu-fold">', 1)
+            # the top menu fading into an arrow after two seconds (hover to open it again)
+            .replace('<html lang="en" class="hide-scrollbar">', '<html lang="en" class="hide-scrollbar menu-peek">', 1)
             .replace("{{R}}", R))
     # the topographic background behind its top section, as on the glossary
     base = with_topo(base, ".lib-byline", '<body class="pp lib" data-start="{{START}}">', 220,

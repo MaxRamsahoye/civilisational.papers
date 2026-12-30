@@ -779,6 +779,37 @@ html.hero-in .scroll-cue { animation-delay: 1.5s; }
 /* the menu's button beside the theme toggle on every page and at every width,
    opening the menu as a page of its own; on the library the menu is folded into it */
 html.menu-fold .top-nav, html.menu-fold .site-nav { display: none !important; }
+
+/* the library: the top menu fades after two seconds into an arrow, and
+   hovering the arrow opens it again (assets/site.js) */
+.nav-peek { display: none; }
+@media (min-width: 861px) {
+  html.menu-peek .top-nav { transition: opacity 0.5s ease, visibility 0s linear 0s; }
+  html.menu-peek.nav-folded .top-nav { opacity: 0; visibility: hidden; transition: opacity 0.6s ease, visibility 0s linear 0.6s; }
+  html.menu-peek .nav-peek {
+    display: block;
+    position: absolute;
+    top: 38px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 11;
+    width: 16px;
+    height: 9px;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--muted);
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, color 0.2s ease;
+  }
+  html.menu-peek .nav-peek svg { display: block; width: 16px; height: 9px; overflow: visible; }
+  /* a generous area to hover, so the arrow is easy to find */
+  html.menu-peek .nav-peek::before { content: ""; position: absolute; inset: -16px -48px; }
+  html.menu-peek.nav-folded .nav-peek { opacity: 1; pointer-events: auto; transition: opacity 0.6s ease 0.4s, color 0.2s ease; }
+  html.menu-peek .nav-peek:hover { color: var(--canvas-ink); }
+}
 html {
 
   .menu-btn {

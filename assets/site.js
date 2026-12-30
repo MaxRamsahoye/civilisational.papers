@@ -427,10 +427,9 @@
     } catch (e) {}
   }
   window.tcpChime = chime;   // (for the topography, assets/topo.js)
-  // (a link to another page, in this tab, waits a moment before leaving, so
-  // the chime is heard rather than cut off by the page switch: by then it has
-  // all but faded)
-  var LEAVE_AFTER = 350;
+  // (a link to another page, in this tab, waits before leaving until the
+  // chime has rung out (it ends at 0.95 s), so the page switch never cuts it off)
+  var LEAVE_AFTER = 950;
   document.addEventListener('click', function (e) {
     var el = e.target.closest && e.target.closest('a, button');
     if (!el) return;
@@ -458,6 +457,28 @@
     if (tag === 'INPUT' || tag === 'TEXTAREA') return;
     if (e.key === 'm' || e.key === 'M') { soundOn = !soundOn; if (soundOn) chime(); }
   });
+  /* the library: the top menu shows for two seconds, then fades into an
+     arrow; hovering the arrow (or tabbing to it) opens the menu again, and
+     it folds once the pointer has left it */
+  var peekNav = document.documentElement.classList.contains('menu-peek') && document.querySelector('.top-nav');
+  if (peekNav) {
+    var rootEl = document.documentElement, foldTimer = null;
+    var peek = document.createElement('button');
+    peek.type = 'button'; peek.className = 'nav-peek'; peek.setAttribute('aria-label', 'Show the menu');
+    peek.innerHTML = '<svg viewBox="0 0 16 9" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M1 1l7 7 7-7"/></svg>';
+    peekNav.parentNode.insertBefore(peek, peekNav.nextSibling);
+    var fold = function () { rootEl.classList.add('nav-folded'); };
+    var unfold = function () { clearTimeout(foldTimer); rootEl.classList.remove('nav-folded'); };
+    var foldSoon = function (ms) { clearTimeout(foldTimer); foldTimer = setTimeout(fold, ms); };
+    foldSoon(2000);
+    peek.addEventListener('mouseenter', unfold);
+    peek.addEventListener('click', unfold);
+    peekNav.addEventListener('mouseenter', function () { clearTimeout(foldTimer); });
+    peekNav.addEventListener('mouseleave', function () { foldSoon(600); });
+    peekNav.addEventListener('focusin', unfold);
+    peekNav.addEventListener('focusout', function () { foldSoon(600); });
+    peek.addEventListener('focus', function () { unfold(); var a = peekNav.querySelector('a'); if (a) a.focus(); });
+  }
   /* companions/: side by side or one above the other, remembered */
   var cpBtns = document.querySelectorAll('[data-cp-view]');
   if (cpBtns.length) {
